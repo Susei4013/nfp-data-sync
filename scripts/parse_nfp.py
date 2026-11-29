@@ -66,6 +66,19 @@ SEC_KEYWORDS = (
     "ловкост",
 )
 
+WORD_NUMBERS: list[tuple[str, float]] = [
+    (r"\b(?:десять|десяти)\b", 10.0),
+    (r"\b(?:девять|девяти)\b", 9.0),
+    (r"\b(?:восемь|восьми)\b", 8.0),
+    (r"\b(?:семь|семи)\b", 7.0),
+    (r"\b(?:шесть|шести)\b", 6.0),
+    (r"\b(?:пять|пяти)\b", 5.0),
+    (r"\b(?:четыре|четырех|четырёх)\b", 4.0),
+    (r"\b(?:три|трех|трёх)\b", 3.0),
+    (r"\b(?:два|две|двух)\b", 2.0),
+    (r"\b(?:один|одна|одно|одного|одной)\b", 1.0),
+]
+
 
 def create_session() -> requests.Session:
     session = requests.Session()
@@ -231,6 +244,10 @@ def detect_unit_and_time(
     ):
         return "оценка (3-5)", False
 
+    # 0.5. Попадания (метание ножей, малых пехотных лопат, гранат — Упр. N 54, 55, 69)
+    if "попадан" in low_header or any("попадан" in c.lower() for c in sample_cells):
+        return "попад.", False
+
     # 1. Явный формат времени в ячейках ("2 мин 50 с" или "12:30")
     if any(re.search(r"\d+\s*мин\b", c.lower()) or ":" in c for c in sample_cells):
         return "мин:сек", True
@@ -284,7 +301,7 @@ def parse_result_value(raw: str, is_time: bool) -> float | None:
     if not cleaned or cleaned in ("-", "—", "–"):
         return None
 
-    # Поддержка словесных оценок в таблицах (рукопашный бой, гимнастика и т.п.)
+    # Словесные оценки ("отлично" / "хорошо" / "удовлетворительно")
     if "отличн" in cleaned:
         return 5.0
     if "хорош" in cleaned:
@@ -314,8 +331,17 @@ def parse_result_value(raw: str, is_time: bool) -> float | None:
         only_num = re.search(r"\d+(?:[.,]\d+)?", cleaned)
         return float(only_num.group(0).replace(",", ".")) if only_num else None
 
+    # Сначала ищем обычные цифры
     match = re.search(r"\d+(?:[.,]\d+)?", cleaned)
-    return float(match.group(0).replace(",", ".")) if match else None
+    if match:
+        return float(match.group(0).replace(",", "."))
+
+    # Если цифр нет — проверяем числительные словами ("Три попадания", "Два попадания", "Одно попадание")
+    for pattern, num_val in WORD_NUMBERS:
+        if re.search(pattern, cleaned):
+            return num_val
+
+    return None
 
 
 def _is_column_number_row(row: list[str]) -> bool:
