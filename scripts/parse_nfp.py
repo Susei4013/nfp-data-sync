@@ -79,6 +79,12 @@ WORD_NUMBERS: list[tuple[str, float]] = [
 ]
 
 
+HAND_TO_HAND_FALLBACK_URL = urljoin(
+    BASE_URL,
+    "prilozhenie/prilozhenie-n-5/spetsialnye-fizicheskie-uprazhneniia/proverka-i-otsenka-voennosluzhashchego-po/",
+)
+
+
 @dataclass
 class TocExercise:
     num: str
@@ -824,6 +830,92 @@ def print_coverage_audit(
                 )
 
 
+HAND_TO_HAND_FALLBACK_URL = urljoin(
+    BASE_URL,
+    "prilozhenie/prilozhenie-n-5/spetsialnye-fizicheskie-uprazhneniia/proverka-i-otsenka-voennosluzhashchego-po/",
+)
+
+
+def parse_hand_to_hand_exercise(
+    fetcher: Fetcher,
+    main_soup: BeautifulSoup,
+    toc_by_num: dict[str, TocExercise],
+) -> dict | None:
+    """
+    Парсит горизонтальную таблицу перевода оценок ("5"/"4"/"3" -> 100/70/40 баллов)
+    со страницы 'Проверка и оценка военнослужащего по рукопашному бою'.
+    """
+    target_url = HAND_TO_HAND_FALLBACK_URL
+    container_toc = main_soup.select_one("td.h-col1") or main_soup
+    for a in container_toc.find_all("a", href=True):
+        href = str(a["href"])
+        if "proverka-i-otsenka-voennosluzhashchego-po" in href.lower():
+            target_url = urljoin(BASE_URL, href).split("#")[0].split("?")[0]
+            break
+
+    soup = fetcher.get_soup(target_url, delay=0.2)
+    container = soup.select_one("td.h-col1") or soup
+    tables = [t for t in container.find_all("table") if t.find("table") is None]
+
+    for table in tables:
+        matrix = table_to_matrix(table)
+        if len(matrix) < 2:
+            continue
+
+        for r_idx, row in enumerate(matrix):
+            # Ищем горизонтальную строку с баллами: ['100 баллов', '70 баллов', '40 баллов', ...]
+            pts_by_col: dict[int, int] = {}
+            for c_idx, cell in enumerate(row):
+                m = re.search(r"(\d+)\s*балл", cell.lower())
+                if m:
+                    pts_by_col[c_idx] = int(m.group(1))
+
+            if len(pts_by_col) < 3:
+                continue
+
+            # Ищем соседнюю строку с оценками "5", "4", "3", "2"
+            for neighbor_idx in (r_idx + 1, r_idx - 1):
+                if not (0 <= neighbor_idx < len(matrix)):
+                    continue
+                grade_row = matrix[neighbor_idx]
+                score_by_points: dict[int, float] = {}
+
+                for c_idx, pts in pts_by_col.items():
+                    if pts <= 0 or c_idx >= len(grade_row):
+                        continue
+                    g_m = re.search(r"\b([345])\b", grade_row[c_idx])
+                    if g_m:
+                        score_by_points[pts] = float(int(g_m.group(1)))
+
+                if len(score_by_points) >= 3:
+                    sorted_rows = [
+                        {"value": val, "points": pts}
+                        for pts, val in sorted(
+                            score_by_points.items(),
+                            key=lambda x: x[0],
+                            reverse=True,
+                        )
+                    ]
+                    meta = toc_by_num.get("53")
+                    title = (
+                        meta.title
+                        if meta
+                        else "Упражнение N 53. Комплекс приемов и действий рукопашного боя"
+                    )
+                    return {
+                        "id": "ex_53",
+                        "name": title,
+                        "group": "special",
+                        "gender": "any",
+                        "unit": "оценка (3-5)",
+                        "isTime": False,
+                        "higherIsBetter": True,
+                        "table": sorted_rows,
+                    }
+
+    return None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Парсер нормативов НФП-2023 (Приказ № 230)"
@@ -886,6 +978,20 @@ def main() -> None:
                     exercises.append(ex)
         except Exception as err:
             skipped.append((item.title, str(err)))
+
+    if "ex_53" not in used_ids:
+        try:
+            ex_53 = parse_hand_to_hand_exercise(fetcher, main_soup, toc_by_num)
+            if ex_53 is not None:
+                used_ids.add(ex_53["id"])
+                exercises.append(ex_53)
+                skipped = [
+                    (t, r)
+                    for t, r in skipped
+                    if not re.search(r"упражнен\w*\s*(?:n|№)\s*53\b", t, re.IGNORECASE)
+                ]
+        except Exception as err:
+            print(f"WARN: не удалось распарсить Упр. 53: {err}", file=sys.stderr)
 
     # Подмешиваем нетабличные упражнения из data/manual_exercises.json (например, Упр. N 53)
     manual_raw = load_json_file(MANUAL_FILE)
