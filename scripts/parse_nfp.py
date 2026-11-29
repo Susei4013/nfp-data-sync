@@ -352,60 +352,97 @@ def parse_exercise_page(
 
 def parse_grade_rules(session: requests.Session) -> list[dict]:
     """
-    Парсит Приложение № 6 (Таблица оценки уровня физической подготовленности).
-    Ищет строки с пороговыми суммами баллов (3/4/5 упражнений).
+    Парсит Приложение № 6 (таблицы оценки уровня физподготовленности).
+    Определяет колонку с количеством упражнений (3/4/5) по шапке таблицы.
     """
-    soup = fetch_soup(session, APPENDIX_6_URL)
+    root_soup = fetch_soup(session, APPENDIX_6_URL)
+    soups = [root_soup]
+
+    # Если Приложение № 6 разбито на подстраницы — обходим и их
+    seen = {APPENDIX_6_URL}
+    for a in root_soup.find_all("a", href=True):
+        href = str(a["href"])
+        if "prilozhenie-n-6" in href:
+            full = urljoin(BASE_URL, href)
+            if full not in seen:
+                seen.add(full)
+                try:
+                    soups.append(fetch_soup(session, full))
+                except Exception:
+                    pass
+
     rules: list[dict] = []
     rule_idx = 0
 
-    for table in soup.find_all("table"):
-        matrix = table_to_matrix(table)
-        if len(matrix) < 5:
-            continue
-
-        for row in matrix[2:]:
-            # Извлекаем все целые числа из строки
-            nums = [int(m) for m in re.findall(r"\b\d{2,3}\b", " ".join(row))]
-            # Строка с порогами оценок обычно содержит минимум 4 числа >= 100
-            thresholds = [n for n in nums if 100 <= n <= 500]
-            if len(thresholds) < 3:
+    for soup in soups:
+        for table in soup.find_all("table"):
+            matrix = table_to_matrix(table)
+            if len(matrix) < 4:
                 continue
 
-            # Пытаемся определить число упражнений (3, 4 или 5) из первых колонок
-            ex_count_match = re.search(r"\b([345])\b", " ".join(row[:4]))
-            ex_count = int(ex_count_match.group(1)) if ex_count_match else 3
+            # Ищем колонку "Количество упражнений" в первых 3 строках шапки
+            ex_count_col: int | None = None
+            data_start = 2
+            for r_idx in range(min(3, len(matrix))):
+                for c_idx, cell in enumerate(matrix[r_idx]):
+                    low = cell.lower()
+                    if "упражн" in low or "кол-во" in low or "количество" in low:
+                        ex_count_col = c_idx
+                        data_start = max(data_start, r_idx + 1)
 
-            # Сортируем уникальные пороги по возрастанию:
-            # удовл < хор < отл <= уровни квалификации
-            sorted_th = sorted(set(thresholds))
-            if len(sorted_th) < 3:
-                continue
+            for row in matrix[data_start:]:
+                # Пороговые суммы баллов (обычно в правой части таблицы)
+                threshold_cells = (
+                    row[ex_count_col + 1 :] if ex_count_col is not None else row[2:]
+                )
+                nums = [
+                    int(m)
+                    for m in re.findall(r"\b\d{2,3}\b", " ".join(threshold_cells))
+                ]
+                thresholds = [n for n in nums if 100 <= n <= 500]
+                if len(thresholds) < 3:
+                    continue
 
-            label_parts = [cell for cell in row[:3] if cell and not cell.isdigit()]
-            label_prefix = (
-                ", ".join(dict.fromkeys(label_parts)) or f"Группа {rule_idx + 1}"
-            )
+                ex_count = 3
+                if ex_count_col is not None and ex_count_col < len(row):
+                    m_cnt = re.search(r"\b([345])\b", row[ex_count_col])
+                    if m_cnt:
+                        ex_count = int(m_cnt.group(1))
+                else:
+                    # Фолбэк по величине порога "Отлично": для 4 упр. обычно >= 260, для 5 >= 330
+                    if max(thresholds) >= 350:
+                        ex_count = 5
+                    elif max(thresholds) >= 285:
+                        ex_count = 4
 
-            rule_idx += 1
-            rule = {
-                "id": f"rule_{rule_idx}",
-                "title": f"{label_prefix} ({ex_count} упр.)",
-                "exercisesCount": ex_count,
-                "minPerExercise": 35 if ex_count == 3 else 30,
-                "satisfactory": sorted_th[0],
-                "good": sorted_th[1],
-                "excellent": sorted_th[2],
-                "level3": sorted_th[2]
-                if len(sorted_th) == 3
-                else sorted_th[-4]
-                if len(sorted_th) >= 4
-                else None,
-                "level2": sorted_th[-3] if len(sorted_th) >= 5 else None,
-                "level1": sorted_th[-2] if len(sorted_th) >= 5 else None,
-                "levelHighest": sorted_th[-1] if len(sorted_th) >= 4 else None,
-            }
-            rules.append(rule)
+                sorted_th = sorted(set(thresholds))
+                if len(sorted_th) < 3:
+                    continue
+
+                meta_end = ex_count_col if ex_count_col is not None else 3
+                label_parts = [c for c in row[:meta_end] if c]
+                label_prefix = (
+                    ", ".join(dict.fromkeys(label_parts)) or f"Группа {rule_idx + 1}"
+                )
+
+                rule_idx += 1
+                rules.append(
+                    {
+                        "id": f"rule_{rule_idx}",
+                        "title": f"{label_prefix} ({ex_count} упр.)",
+                        "exercisesCount": ex_count,
+                        "minPerExercise": 35 if ex_count == 3 else 30,
+                        "satisfactory": sorted_th[0],
+                        "good": sorted_th[1],
+                        "excellent": sorted_th[2],
+                        "level3": sorted_th[-4]
+                        if len(sorted_th) >= 4
+                        else sorted_th[2],
+                        "level2": sorted_th[-3] if len(sorted_th) >= 5 else None,
+                        "level1": sorted_th[-2] if len(sorted_th) >= 5 else None,
+                        "levelHighest": sorted_th[-1] if len(sorted_th) >= 4 else None,
+                    }
+                )
 
     return rules
 
