@@ -1,8 +1,10 @@
 import argparse
+import hashlib
 import json
 import re
 import sys
 import time
+from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -10,9 +12,10 @@ import requests
 from bs4 import BeautifulSoup, Tag
 
 BASE_URL = "https://sudact.ru/law/prikaz-ministra-oborony-rf-ot-20042023-n_1/"
-APPENDIX_5_URL = urljoin(BASE_URL, "prilozhenie/prilozhenie-n-5/")
 APPENDIX_6_URL = urljoin(BASE_URL, "prilozhenie/prilozhenie-n-6/")
 OUTPUT_FILE = Path("data/nfp_data.json")
+MANUAL_FILE = Path("data/manual_exercises.json")
+CACHE_DIR = Path(".cache_html")
 
 HEADERS = {
     "User-Agent": (
@@ -23,22 +26,10 @@ HEADERS = {
     "Accept-Language": "ru-RU,ru;q=0.9",
 }
 
-GENERIC_HEADER_WORDS = (
-    "возраст",
-    "весовые категории",
-    "секунды",
-    "минуты",
-    "минуты, секунды",
-    "количество раз",
-    "количество комплексов",
-    "результат",
-    "баллы",
-    "балл",
-)
-
 MIN_SEC_KEYWORDS = (
     "400 м",
     "500 м",
+    "800 м",
     "1 км",
     "3 км",
     "5 км",
@@ -48,22 +39,30 @@ MIN_SEC_KEYWORDS = (
     "марш",
     "полос",
     "кросс",
-    "бег на 1",
-    "бег на 3",
-    "бег на 5",
-    "бег с преодолением",
     "вис на перекладине",
-    "нырян",
-    "восхождение",
+    "упор лежа на предплечьях",
 )
 
 SEC_KEYWORDS = (
     "60 м",
     "100 м",
     "челночн",
-    "ускорен",
     "квадрат",
     "ловкост",
+)
+
+GENERIC_HEADER_WORDS = (
+    "возраст",
+    "весовые категории",
+    "секунды",
+    "минуты",
+    "минуты, секунды",
+    "метры",
+    "количество раз",
+    "количество комплексов",
+    "результат",
+    "баллы",
+    "балл",
 )
 
 WORD_NUMBERS: list[tuple[str, float]] = [
@@ -80,41 +79,168 @@ WORD_NUMBERS: list[tuple[str, float]] = [
 ]
 
 
-def create_session() -> requests.Session:
-    session = requests.Session()
-    session.headers.update(HEADERS)
-    return session
+@dataclass
+class TocExercise:
+    num: str
+    title: str
+    url: str
+    group: str
 
 
-def fetch_soup(session: requests.Session, url: str, retries: int = 3) -> BeautifulSoup:
-    last_err: Exception | None = None
-    for attempt in range(1, retries + 1):
-        try:
-            resp = session.get(url, timeout=30)
-            resp.raise_for_status()
-            return BeautifulSoup(resp.text, "lxml")
-        except Exception as err:
-            last_err = err
-            time.sleep(1.5 * attempt)
-    raise RuntimeError(f"Не удалось загрузить {url}: {last_err}")
+class Fetcher:
+    """Загрузчик страниц с локальным HTML-кэшем для мгновенных повторных прогонов."""
+
+    def __init__(self, use_cache: bool = False, save_cache: bool = False) -> None:
+        self.use_cache = use_cache
+        self.save_cache = save_cache
+        self.session = requests.Session()
+        self.session.headers.update(HEADERS)
+        if self.save_cache:
+            CACHE_DIR.mkdir(parents=True, exist_ok=True)
+
+    def _cache_path(self, url: str) -> Path:
+        digest = hashlib.md5(url.encode("utf-8")).hexdigest()
+        return CACHE_DIR / f"{digest}.html"
+
+    def get_soup(self, url: str, retries: int = 3, delay: float = 0.0) -> BeautifulSoup:
+        path = self._cache_path(url)
+        if self.use_cache and path.exists():
+            return BeautifulSoup(path.read_text(encoding="utf-8"), "lxml")
+
+        last_err: Exception | None = None
+        for attempt in range(1, retries + 1):
+            try:
+                resp = self.session.get(url, timeout=30)
+                resp.raise_for_status()
+                html = resp.text
+                if self.save_cache:
+                    path.write_text(html, encoding="utf-8")
+                if delay > 0:
+                    time.sleep(delay)
+                return BeautifulSoup(html, "lxml")
+            except Exception as err:
+                last_err = err
+                time.sleep(1.5 * attempt)
+        raise RuntimeError(f"Не удалось загрузить {url}: {last_err}")
 
 
 def extract_revision_date(soup: BeautifulSoup) -> str:
-    text = soup.get_text(" ", strip=True)
-    match = re.search(r"ред\.\s*от\s*(\d{2}\.\d{2}\.\d{4})", text)
-    return match.group(1) if match else "20.04.2023"
+    # 1. Из заголовка H1 / текста документа: "(ред. от 08.12.2025)"
+    h1 = soup.find("h1")
+    search_text = h1.get_text(" ", strip=True) if h1 else soup.get_text(" ", strip=True)
+    match = re.search(r"ред\.\s*от\s*(\d{2}\.\d{2}\.\d{4})", search_text)
+    if match:
+        return match.group(1)
+
+    # 2. Фолбэк из JSON-LD ("datePublished": "2025-12-08")
+    for script in soup.find_all("script", type="application/ld+json"):
+        raw = script.string or ""
+        m = re.search(r'"datePublished"\s*:\s*"(\d{4})-(\d{2})-(\d{2})"', raw)
+        if m:
+            return f"{m.group(3)}.{m.group(2)}.{m.group(1)}"
+
+    return "20.04.2023"
+
+
+def collect_exercises_from_toc(main_soup: BeautifulSoup) -> list[TocExercise]:
+    """
+    Читает готовое дерево Приложения № 5 прямо с главной страницы документа
+    (div.m_level_3 .. div.m_level_6 внутри td.h-col1).
+    """
+    container = main_soup.select_one("td.h-col1") or main_soup
+
+    exercises: list[TocExercise] = []
+    seen_urls: set[str] = set()
+
+    in_appendix_5 = False
+    in_special = False
+    current_group = "other"
+
+    for div in container.find_all("div", class_=re.compile(r"\bm_level_\d+\b")):
+        classes = div.get("class") or []
+        level: int | None = None
+        for cls in classes:
+            m = re.fullmatch(r"m_level_(\d+)", str(cls))
+            if m:
+                level = int(m.group(1))
+                break
+        if level is None:
+            continue
+
+        a = div.find("a", href=True)
+        if not a:
+            continue
+
+        href = str(a["href"])
+        full_url = urljoin(BASE_URL, href).split("#")[0].split("?")[0]
+        text = " ".join(a.get_text(" ", strip=True).split())
+        low_text = text.lower()
+
+        if level <= 3:
+            in_appendix_5 = "prilozhenie-n-5" in href.lower()
+            in_special = False
+            current_group = "other"
+            continue
+
+        if not in_appendix_5:
+            continue
+
+        if level == 4:
+            if "spetsialnye" in href.lower() or "специальн" in low_text:
+                in_special = True
+                current_group = "special"
+            else:
+                in_special = False
+                current_group = "other"
+            continue
+
+        if level == 5:
+            if in_special:
+                current_group = "special"
+            elif "сила" in low_text:
+                current_group = "strength"
+            elif "быстрота" in low_text:
+                current_group = "speed"
+            elif "выносливость" in low_text:
+                current_group = "endurance"
+            elif "ловкость" in low_text:
+                current_group = "agility"
+            continue
+
+        if level == 6:
+            num_m = re.search(
+                r"упражнен\w*\s*(?:n|№)\s*(\d+(?:\.\d+)?)", text, re.IGNORECASE
+            )
+            if not num_m:
+                num_m = re.search(r"uprazhnenie-n-(\d+)", href)
+            if not num_m:
+                continue
+
+            if full_url in seen_urls:
+                continue
+            seen_urls.add(full_url)
+
+            exercises.append(
+                TocExercise(
+                    num=num_m.group(1),
+                    title=text,
+                    url=full_url,
+                    group=current_group if current_group != "other" else "special",
+                )
+            )
+
+    return exercises
 
 
 def _safe_span(raw: object) -> int:
     try:
-        val = int(str(raw).strip())
-        return max(val, 1)
+        return max(int(str(raw).strip()), 1)
     except (ValueError, TypeError):
         return 1
 
 
 def table_to_matrix(table: Tag) -> list[list[str]]:
-    """Разворачивает HTML-таблицу с rowspan/colspan без искажения строк времени."""
+    """Преобразует HTML-таблицу в ровную прямоугольную матрицу строк."""
     matrix: list[list[str]] = []
     spans: dict[tuple[int, int], str] = {}
 
@@ -143,75 +269,14 @@ def table_to_matrix(table: Tag) -> list[list[str]]:
         if row:
             matrix.append(row)
 
+    if not matrix:
+        return []
+
+    max_cols = max(len(r) for r in matrix)
+    for row in matrix:
+        if len(row) < max_cols:
+            row.extend([""] * (max_cols - len(row)))
     return matrix
-
-
-def detect_exercise_group(soup: BeautifulSoup, url: str, title: str) -> str:
-    low_url = url.lower()
-    if "spetsialnye" in low_url:
-        return "special"
-
-    breadcrumb_parts: list[str] = []
-    for sel in (
-        ".b-breadcrumbs",
-        ".breadcrumbs",
-        "nav",
-        ".law-breadcrumbs",
-        ".doc-path",
-    ):
-        for el in soup.select(sel):
-            breadcrumb_parts.append(el.get_text(" ", strip=True))
-    h1 = soup.find("h1")
-    if h1:
-        for prev in h1.find_all_previous("a", limit=8):
-            breadcrumb_parts.append(prev.get_text(" ", strip=True))
-
-    crumb_text = " ".join(breadcrumb_parts).lower()
-
-    if "специальн" in crumb_text or "военно-приклад" in crumb_text:
-        return "special"
-    if "силы" in crumb_text or "силов" in crumb_text:
-        return "strength"
-    if "быстрот" in crumb_text:
-        return "speed"
-    if "выносливост" in crumb_text:
-        return "endurance"
-    if "ловкост" in crumb_text:
-        return "agility"
-
-    if "napravlennye-na-razvitie_3" in low_url:
-        return "agility"
-    if "napravlennye-na-razvitie_2" in low_url:
-        return "endurance"
-    if "napravlennye-na-razvitie_1" in low_url:
-        return "speed"
-    if "napravlennye-na-razvitie/" in low_url:
-        return "strength"
-
-    low_t = title.lower()
-    if any(
-        k in low_t
-        for k in (
-            "подтягив",
-            "отжим",
-            "сгибан",
-            "гир",
-            "штанг",
-            "силой",
-            "переворот",
-            "брусь",
-            "комбинирован",
-        )
-    ):
-        return "strength"
-    if any(k in low_t for k in ("60 м", "100 м", "челноч")):
-        return "speed"
-    if any(k in low_t for k in ("1 км", "3 км", "5 км", "лыж", "400 м", "500 м")):
-        return "endurance"
-    if any(k in low_t for k in ("ловкост", "прыж", "кувыр", "передвижен")):
-        return "agility"
-
-    return "special"
 
 
 def detect_table_gender(table: Tag, header_text: str, page_title: str) -> str:
@@ -237,49 +302,54 @@ def detect_unit_and_time(
     low_title = title.lower()
     low_header = header_text.lower()
 
-    # 0. Качественная оценка ("отлично", "хорошо", "удовлетворительно")
+    # 1. Приоритет по фактическому формату ячеек
     if any(
         any(w in c.lower() for w in ("отличн", "хорош", "удовлетвор"))
         for c in sample_cells
     ):
         return "оценка (3-5)", False
 
-    # 0.5. Попадания (метание ножей, малых пехотных лопат, гранат — Упр. N 54, 55, 69)
     if "попадан" in low_header or any("попадан" in c.lower() for c in sample_cells):
         return "попад.", False
 
-    # 1. Явный формат времени в ячейках ("2 мин 50 с" или "12:30")
     if any(re.search(r"\d+\s*мин\b", c.lower()) or ":" in c for c in sample_cells):
         return "мин:сек", True
 
-    # 2. Комплексы (например, Упражнение N 7: "Количество комплексов")
+    # 2. Приоритет по шапке самой таблицы
     if "комплекс" in low_header:
         return "компл.", False
 
-    # 3. Явное указание "Количество раз" в шапке
     if "количество раз" in low_header or re.search(
         r"(?:^|[\s(,./])раз(?:$|[\s),./])", low_header
     ):
         return "раз", False
 
-    # 4. Отдельная единица "мин" / "мин." в шапке (без срабатывания на "Министра" и "минимум")
-    if re.search(r"(?:^|[\s(,./])мин(?:\.|(?=$|[\s),./]))", low_header):
+    if "метр" in low_header or re.search(
+        r"(?:^|[\s(,./])м(?:\.|(?=$|[\s),./]))", low_header
+    ):
+        return "м", False
+
+    if "минут" in low_header or re.search(
+        r"(?:^|[\s(,./])мин(?:\.|(?=$|[\s),./]))", low_header
+    ):
         return "мин:сек", True
 
-    # 5. Длинные дистанции по названию
-    if any(k in low_title for k in MIN_SEC_KEYWORDS):
-        return "мин:сек", True
-
-    # 6. Короткие дистанции и секунды
-    if any(k in low_title for k in SEC_KEYWORDS) or re.search(
+    if "секунд" in low_header or re.search(
         r"(?:^|[\s(,./])(сек|с)(?:\.|(?=$|[\s),./]))", low_header
     ):
         return "сек", False
 
-    # 7. Дробные числа в ячейках (12,4) — секунды или метры
+    # 3. Фолбэк по названию упражнения и формату чисел
+    if any(k in low_title for k in ("в длину", "на дальность")):
+        return "м", False
+
+    if any(k in low_title for k in MIN_SEC_KEYWORDS):
+        return "мин:сек", True
+
+    if any(k in low_title for k in SEC_KEYWORDS):
+        return "сек", False
+
     if any(re.search(r"\d+[.,]\d+", c) for c in sample_cells):
-        if re.search(r"(?:^|[\s(,./])м(?:\.|(?=$|[\s),./]))", low_header):
-            return "м", False
         return "сек", False
 
     return "раз", False
@@ -301,7 +371,6 @@ def parse_result_value(raw: str, is_time: bool) -> float | None:
     if not cleaned or cleaned in ("-", "—", "–"):
         return None
 
-    # Словесные оценки ("отлично" / "хорошо" / "удовлетворительно")
     if "отличн" in cleaned:
         return 5.0
     if "хорош" in cleaned:
@@ -331,12 +400,10 @@ def parse_result_value(raw: str, is_time: bool) -> float | None:
         only_num = re.search(r"\d+(?:[.,]\d+)?", cleaned)
         return float(only_num.group(0).replace(",", ".")) if only_num else None
 
-    # Сначала ищем обычные цифры
     match = re.search(r"\d+(?:[.,]\d+)?", cleaned)
     if match:
         return float(match.group(0).replace(",", "."))
 
-    # Если цифр нет — проверяем числительные словами ("Три попадания", "Два попадания", "Одно попадание")
     for pattern, num_val in WORD_NUMBERS:
         if re.search(pattern, cleaned):
             return num_val
@@ -345,16 +412,11 @@ def parse_result_value(raw: str, is_time: bool) -> float | None:
 
 
 def _is_column_number_row(row: list[str]) -> bool:
-    """Распознает служебную строку нумерации колонок вида ['1', '2', '3', '4']."""
-    if len(row) < 3:
+    non_empty = [c.strip() for c in row if c.strip()]
+    if len(non_empty) < 3 or not all(c.isdigit() for c in non_empty):
         return False
-    nums: list[int] = []
-    for cell in row:
-        c = cell.strip()
-        if not c.isdigit():
-            return False
-        nums.append(int(c))
-    return nums == list(range(1, len(row) + 1))
+    nums = [int(c) for c in non_empty]
+    return nums == list(range(1, len(nums) + 1))
 
 
 def _build_col_label(header_rows: list[list[str]], col_idx: int) -> str:
@@ -374,144 +436,81 @@ def _build_col_label(header_rows: list[list[str]], col_idx: int) -> str:
 def extract_table_series(
     matrix: list[list[str]],
 ) -> tuple[list[tuple[str, list[tuple[int, int]]]], int]:
-    """
-    Универсальный разбор таблиц баллов НФП-2023:
-      - 2-колоночные блоки: [Результат | Баллы] × N (Упр. 1, 3, 7...)
-      - 3-колоночные блоки: [До 35 лет | 35 лет и старше | Баллы] × N (Упр. 17, 18, 19...)
-      - 4-колоночные блоки: [Вес 1 | Вес 2 | Вес 3 | Баллы] × N (Упр. 10, 11, 12...)
-      - Одна общая колонка Баллы слева + несколько колонок категорий.
-    """
+    """Геометрический разбор таблиц с колонкой 'Баллы' справа или слева."""
     if len(matrix) < 2:
         return [], 1
 
-    # 1. Ищем первую строку с реальными данными (где в колонках "Баллы" уже стоят числа)
+    num_cols = len(matrix[0])
     pts_cols: list[int] = []
-    data_start_row = 1
+    last_pts_header_row = -1
 
     for r_idx in range(min(8, len(matrix))):
-        row = matrix[r_idx]
-        found_pts_in_row = [i for i, c in enumerate(row) if "балл" in c.lower()]
-        if found_pts_in_row:
-            pts_cols = found_pts_in_row
-            data_start_row = r_idx + 1
-            continue
-
-        if pts_cols and not _is_column_number_row(row):
-            has_points_val = any(
-                p < len(row) and parse_points(row[p]) is not None for p in pts_cols
-            )
-            if has_points_val:
-                data_start_row = r_idx
-                break
-
-    if data_start_row < len(matrix) and _is_column_number_row(matrix[data_start_row]):
-        data_start_row += 1
+        found = [i for i, c in enumerate(matrix[r_idx]) if "балл" in c.lower()]
+        if found:
+            if len(found) >= len(pts_cols):
+                pts_cols = found
+            last_pts_header_row = r_idx
 
     if not pts_cols:
-        if len(matrix[0]) >= 2 and len(matrix[0]) % 2 == 0:
-            pairs = [(i, i + 1) for i in range(0, len(matrix[0]), 2)]
-            return [("", pairs)], 1
+        return [], 1
+
+    data_start_row = -1
+    for r_idx in range(last_pts_header_row + 1, len(matrix)):
+        row = matrix[r_idx]
+        if _is_column_number_row(row):
+            continue
+        if any(parse_points(row[p]) is not None for p in pts_cols):
+            data_start_row = r_idx
+            break
+
+    if data_start_row == -1:
         return [], 1
 
     header_rows = matrix[:data_start_row]
 
-    # Случай А: одна общая колонка "Баллы" слева (col 0)
-    if len(pts_cols) == 1 and pts_cols[0] == 0:
-        col_count = len(matrix[0])
-        other_cols = [
-            c
-            for c in range(1, col_count)
-            if not re.fullmatch(r"(?:№|n)?\s*п/?п\.?", matrix[0][c].strip().lower())
-        ]
-        if len(other_cols) == 1:
-            return [("", [(other_cols[0], 0)])], data_start_row
-        return [
-            (_build_col_label(header_rows, c) or f"вариант {idx}", [(c, 0)])
-            for idx, c in enumerate(other_cols, start=1)
-        ], data_start_row
+    def is_index_col(col_idx: int) -> bool:
+        lbl = " ".join(r[col_idx].strip().lower() for r in header_rows)
+        return bool(re.search(r"(?:№|n)\s*п/?п", lbl))
 
-    # Случай Б: один или несколько повторяющихся блоков [...результаты... | Баллы]
-    blocks: list[tuple[int, int]] = []
-    block_start = 0
-    for p_col in pts_cols:
-        if p_col > block_start:
-            blocks.append((block_start, p_col))
-        block_start = p_col + 1
+    left_meaningful = [c for c in range(pts_cols[0]) if not is_index_col(c)]
+    points_on_left = len(left_meaningful) == 0
+
+    blocks: list[tuple[list[int], int]] = []
+    if points_on_left:
+        for idx, p_col in enumerate(pts_cols):
+            end_col = pts_cols[idx + 1] if idx + 1 < len(pts_cols) else num_cols
+            res_cols = [c for c in range(p_col + 1, end_col) if not is_index_col(c)]
+            if res_cols:
+                blocks.append((res_cols, p_col))
+    else:
+        start_col = 0
+        for p_col in pts_cols:
+            res_cols = [c for c in range(start_col, p_col) if not is_index_col(c)]
+            if res_cols:
+                blocks.append((res_cols, p_col))
+            start_col = p_col + 1
 
     if not blocks:
         return [], data_start_row
 
-    widths = [p - s for s, p in blocks]
-    block_width = min(widths)
-
+    block_width = min(len(res_cols) for res_cols, _ in blocks)
     if block_width == 1:
-        pairs = [(s, p) for s, p in blocks]
+        pairs = [(res_cols[0], p_col) for res_cols, p_col in blocks]
         return [("", pairs)], data_start_row
 
-    # Несколько подколонок в каждом блоке (возраст: 2 колонки, весовые категории: 3 колонки)
     series: list[tuple[str, list[tuple[int, int]]]] = []
     for offset in range(block_width):
-        col_idx = blocks[0][0] + offset
-        label = _build_col_label(header_rows, col_idx) or f"вариант {offset + 1}"
-        pairs = [(s + offset, p) for s, p in blocks if s + offset < p]
+        sample_col = blocks[0][0][offset]
+        label = _build_col_label(header_rows, sample_col) or f"вариант {offset + 1}"
+        pairs = [(res_cols[offset], p_col) for res_cols, p_col in blocks]
         series.append((label, pairs))
 
     return series, data_start_row
 
 
-def _is_exercise_link(href: str, text: str) -> bool:
-    low_href = href.lower()
-    if "prilozhenie-n-5" not in low_href:
-        return False
-    if "uprazhnenie-n-" in low_href:
-        return True
-    return bool(re.search(r"упражнен\w*\s*(?:n|№)\s*\d+", text, re.IGNORECASE))
-
-
-def collect_exercise_links(session: requests.Session) -> list[tuple[str, str]]:
-    """Собирает ссылки на все упражнения Приложения № 5 (включая вложенные разделы)."""
-    root_soup = fetch_soup(session, APPENDIX_5_URL)
-    links: list[tuple[str, str]] = []
-    seen_ex_urls: set[str] = set()
-    section_urls: list[str] = []
-    seen_sections: set[str] = {APPENDIX_5_URL.rstrip("/")}
-
-    def scan_soup(soup: BeautifulSoup, collect_subsections: bool) -> None:
-        for a in soup.find_all("a", href=True):
-            href = str(a["href"])
-            if "prilozhenie-n-5" not in href.lower():
-                continue
-            full_url = urljoin(BASE_URL, href).split("#")[0]
-            norm_url = full_url.rstrip("/")
-            title = " ".join(a.get_text(" ", strip=True).split())
-
-            if _is_exercise_link(full_url, title):
-                if norm_url not in seen_ex_urls:
-                    seen_ex_urls.add(norm_url)
-                    links.append((title, full_url))
-            elif collect_subsections and norm_url not in seen_sections:
-                # Подразделы (например, "Общие физические упражнения", "Специальные...")
-                seen_sections.add(norm_url)
-                section_urls.append(full_url)
-
-    scan_soup(root_soup, collect_subsections=True)
-
-    # Обходим найденные подразделы Приложения № 5 (до 15 штук), чтобы не упустить вложенные упражнения
-    for sec_url in section_urls[:15]:
-        try:
-            sec_soup = fetch_soup(session, sec_url)
-            scan_soup(sec_soup, collect_subsections=False)
-            time.sleep(0.2)
-        except Exception:
-            pass
-
-    return links
-
-
 def detect_table_exercise_num(table: Tag) -> str | None:
-    """Ищет в 1–3 абзацах перед таблицей номер упражнения, например 'упражнения N 17'."""
     prev = table
-    for _ in range(4):
+    for _ in range(5):
         prev = prev.find_previous(["p", "h2", "h3", "h4", "div", "caption"])
         if prev is None:
             break
@@ -529,35 +528,17 @@ def detect_table_exercise_num(table: Tag) -> str | None:
 
 
 def parse_exercise_page(
-    session: requests.Session,
-    fallback_title: str,
-    url: str,
-    title_by_num: dict[str, str],
+    fetcher: Fetcher,
+    toc_item: TocExercise,
+    toc_by_num: dict[str, TocExercise],
 ) -> tuple[list[dict], str | None]:
-    soup = fetch_soup(session, url)
+    soup = fetcher.get_soup(toc_item.url, delay=0.2)
+    container = soup.select_one("td.h-col1") or soup
 
-    h1 = soup.find("h1")
-    page_title = (
-        " ".join(h1.get_text(" ", strip=True).split()) if h1 else fallback_title
-    )
-    page_title = re.split(r"Приказ Министра обороны", page_title)[0].strip()
-
-    title_num = re.search(
-        r"упражнен\w*\s*(?:n|№)\s*(\d+(?:\.\d+)?)", page_title, re.IGNORECASE
-    )
-    url_num = re.search(r"uprazhnenie-n-(\d+)", url)
-    page_ex_num = (
-        title_num.group(1) if title_num else (url_num.group(1) if url_num else "0")
-    )
-
-    group = detect_exercise_group(soup, url, page_title)
-
-    tables = [t for t in soup.find_all("table") if t.find("table") is None]
+    # Только листовые таблицы внутри основного контента td.h-col1
+    tables = [t for t in container.find_all("table") if t.find("table") is None]
     if not tables:
-        return (
-            [],
-            "нет HTML-таблиц на странице (возможно, таблица перенесена в соседнее упражнение)",
-        )
+        return [], "нет HTML-таблиц на странице"
 
     parsed_exercises: list[dict] = []
 
@@ -570,29 +551,26 @@ def parse_exercise_page(
         if not series_list:
             continue
 
-        # Определяем, к какому именно упражнению относится эта таблица
-        table_ex_num = detect_table_exercise_num(table) or page_ex_num
-        effective_title = title_by_num.get(table_ex_num, page_title)
+        table_ex_num = detect_table_exercise_num(table) or toc_item.num
+        meta = toc_by_num.get(table_ex_num, toc_item)
 
         header_text = " ".join(" ".join(r) for r in matrix[:start_row])
-        gender = detect_table_gender(table, header_text, effective_title)
+        gender = detect_table_gender(table, header_text, meta.title)
 
         for s_idx, (series_label, pairs) in enumerate(series_list):
             sample_results: list[str] = []
             for row in matrix[start_row:]:
                 for res_col, _ in pairs:
-                    if res_col < len(row) and row[res_col]:
+                    if row[res_col]:
                         sample_results.append(row[res_col])
 
             unit, is_time = detect_unit_and_time(
-                effective_title, f"{header_text} {series_label}", sample_results
+                meta.title, f"{header_text} {series_label}", sample_results
             )
 
             score_by_points: dict[int, float] = {}
             for row in matrix[start_row:]:
                 for res_col, pts_col in pairs:
-                    if res_col >= len(row) or pts_col >= len(row):
-                        continue
                     pts = parse_points(row[pts_col])
                     if pts is None:
                         continue
@@ -616,7 +594,7 @@ def parse_exercise_page(
             suffix_parts: list[str] = []
             if series_label:
                 suffix_parts.append(series_label)
-            if len(tables) > 1 and table_ex_num == page_ex_num:
+            if len(tables) > 1 and table_ex_num == toc_item.num:
                 if gender == "female":
                     suffix_parts.append("женщины")
                 elif gender == "male":
@@ -632,8 +610,8 @@ def parse_exercise_page(
             parsed_exercises.append(
                 {
                     "id": ex_id,
-                    "name": f"{effective_title}{suffix}",
-                    "group": group,
+                    "name": f"{meta.title}{suffix}",
+                    "group": meta.group,
                     "gender": gender,
                     "unit": unit,
                     "isTime": is_time,
@@ -643,10 +621,7 @@ def parse_exercise_page(
             )
 
     if not parsed_exercises:
-        return (
-            [],
-            f"найдено таблиц: {len(tables)}, но не распознаны колонки результат/баллы",
-        )
+        return [], f"таблиц: {len(tables)}, но нет колонки 'Баллы'"
     return parsed_exercises, None
 
 
@@ -669,18 +644,16 @@ def _parse_categories(raw: str) -> list[int]:
     return sorted(set(cats))
 
 
-def parse_grade_rules(session: requests.Session) -> list[dict]:
-    soup = fetch_soup(session, APPENDIX_6_URL)
+def parse_grade_rules(fetcher: Fetcher) -> list[dict]:
+    soup = fetcher.get_soup(APPENDIX_6_URL)
+    container = soup.select_one("td.h-col1") or soup
+
     rules: list[dict] = []
     seen_ids: set[str] = set()
 
-    for table in [t for t in soup.find_all("table") if t.find("table") is None]:
+    for table in [t for t in container.find_all("table") if t.find("table") is None]:
         matrix = table_to_matrix(table)
-        if len(matrix) < 5:
-            continue
-
-        max_cols = max(len(r) for r in matrix)
-        if max_cols < 16:
+        if len(matrix) < 5 or len(matrix[0]) < 16:
             continue
 
         current_gender = "male"
@@ -690,13 +663,8 @@ def parse_grade_rules(session: requests.Session) -> list[dict]:
         last_min_pts: int = 30
 
         for row in matrix:
-            if len(row) < 16:
-                continue
-
             row_text = " ".join(row).lower()
-            if "минимум баллов" in row_text or (
-                row[0].strip() == "1" and row[1].strip() == "2"
-            ):
+            if "минимум баллов" in row_text or _is_column_number_row(row):
                 continue
 
             col1 = row[1].strip()
@@ -799,23 +767,61 @@ def parse_grade_rules(session: requests.Session) -> list[dict]:
     return rules
 
 
-def load_existing_data() -> dict | None:
-    if not OUTPUT_FILE.exists():
+def load_json_file(path: Path) -> dict | list | None:
+    if not path.exists():
         return None
     try:
-        return json.loads(OUTPUT_FILE.read_text(encoding="utf-8"))
+        return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
         return None
 
 
-def validate_dataset(exercises: list[dict], grade_rules: list[dict]) -> None:
-    if len(exercises) < 15:
-        raise ValueError(f"Собрано слишком мало упражнений ({len(exercises)}).")
-    if len(grade_rules) < 10:
-        raise ValueError(f"Собрано слишком мало правил оценок ({len(grade_rules)}).")
-    for ex in exercises:
-        if len(ex["table"]) < 2:
-            raise ValueError(f"Пустая или битая таблица баллов для: {ex['name']}")
+def _base_ex_num(ex_id: str) -> int | None:
+    m = re.match(r"ex_(\d+)", ex_id)
+    return int(m.group(1)) if m else None
+
+
+def print_coverage_audit(
+    exercises: list[dict],
+    toc_items: list[TocExercise],
+    existing: dict | None,
+    allow_drop: bool,
+) -> None:
+    expected_nums = sorted(
+        {int(t.num.split(".")[0]) for t in toc_items if t.num.split(".")[0].isdigit()}
+    )
+    new_nums = sorted(
+        {n for e in exercises if (n := _base_ex_num(e["id"])) is not None}
+    )
+    missing = [n for n in expected_nums if n not in set(new_nums)]
+
+    print(
+        f"\n=== АУДИТ ПОКРЫТИЯ (ожидалось {len(expected_nums)} упр. из оглавления) ==="
+    )
+    print(
+        f"Собрано уникальных номеров: {len(new_nums)} (всего таблиц/вариантов: {len(exercises)})"
+    )
+    print(f"Отсутствующие номера: {missing if missing else 'НЕТ — 100% покрытие!'}")
+
+    if (
+        existing
+        and isinstance(existing.get("exercises"), list)
+        and len(existing["exercises"]) >= 15
+    ):
+        old_nums = {
+            n for e in existing["exercises"] if (n := _base_ex_num(e["id"])) is not None
+        }
+        dropped = sorted(old_nums - set(new_nums))
+        added = sorted(set(new_nums) - old_nums)
+        if added:
+            print(f"+ Добавлены номера: {added}")
+        if dropped:
+            print(f"- ПРОПАЛИ ранее работавшие номера: {dropped}", file=sys.stderr)
+            if not allow_drop:
+                raise RuntimeError(
+                    f"Защита от регрессии: пропали упражнения {dropped}. "
+                    "Передайте --allow-drop, если удаление намеренное."
+                )
 
 
 def main() -> None:
@@ -823,83 +829,92 @@ def main() -> None:
         description="Парсер нормативов НФП-2023 (Приказ № 230)"
     )
     parser.add_argument("--force", action="store_true", help="Обновить принудительно")
+    parser.add_argument("--limit", type=int, default=0, help="Ограничить число страниц")
     parser.add_argument(
-        "--limit", type=int, default=0, help="Ограничить число упражнений"
+        "--save-cache", action="store_true", help="Сохранять HTML в .cache_html/"
+    )
+    parser.add_argument(
+        "--use-cache", action="store_true", help="Читать HTML из .cache_html/"
+    )
+    parser.add_argument(
+        "--allow-drop", action="store_true", help="Разрешить уменьшение набора"
     )
     args = parser.parse_args()
 
-    session = create_session()
-    existing = load_existing_data()
+    fetcher = Fetcher(use_cache=args.use_cache, save_cache=args.save_cache)
+    existing = load_json_file(OUTPUT_FILE)
+    existing_dict = existing if isinstance(existing, dict) else None
 
-    print(f"Проверяем редакцию документа: {BASE_URL}")
-    main_soup = fetch_soup(session, BASE_URL)
+    main_soup = fetcher.get_soup(BASE_URL)
     revision = extract_revision_date(main_soup)
-    print(f"Обнаружена редакция: {revision}")
+    print(f"Редакция документа: {revision}")
 
-    if not args.force and existing and existing.get("revisionDate") == revision:
+    if (
+        not args.force
+        and not args.use_cache
+        and existing_dict
+        and existing_dict.get("revisionDate") == revision
+    ):
         print(f"Редакция {revision} уже актуальна. Выход.")
         return
 
-    links = collect_exercise_links(session)
-    print(f"Найдено ссылок на упражнения в Приложении № 5: {len(links)}")
-    if args.limit > 0:
-        links = links[: args.limit]
+    toc_items = collect_exercises_from_toc(main_soup)
+    print(f"Найдено упражнений в оглавлении главной страницы: {len(toc_items)}")
+    toc_by_num = {item.num: item for item in toc_items}
+
+    items_to_parse = toc_items[: args.limit] if args.limit > 0 else toc_items
 
     exercises: list[dict] = []
     used_ids: set[str] = set()
-    skipped: list[tuple[str, str, str]] = []
+    skipped: list[tuple[str, str]] = []
 
-    for idx, (title, url) in enumerate(links, start=1):
-        title_by_num: dict[str, str] = {}
-        for link_title, link_url in links:
-            m = re.search(
-                r"упражнен\w*\s*(?:n|№)\s*(\d+(?:\.\d+)?)", link_title, re.IGNORECASE
-            )
-            if not m:
-                m = re.search(r"uprazhnenie-n-(\d+)", link_url)
-            if m:
-                title_by_num[m.group(1)] = link_title
+    for item in items_to_parse:
         try:
-            items, skip_reason = parse_exercise_page(session, title, url, title_by_num)
-            if not items:
-                skipped.append((title, url, skip_reason or "пустой результат"))
-                print(f"[{idx}/{len(links)}] SKIP: {title} — {skip_reason}")
+            parsed, skip_reason = parse_exercise_page(fetcher, item, toc_by_num)
+            if not parsed:
+                skipped.append((item.title, skip_reason or "пустой результат"))
             else:
-                for item in items:
-                    base_id = item["id"]
+                for ex in parsed:
+                    base_id = ex["id"]
                     unique_id = base_id
                     n = 2
                     while unique_id in used_ids:
                         unique_id = f"{base_id}_{n}"
                         n += 1
                     used_ids.add(unique_id)
-                    item["id"] = unique_id
-                    exercises.append(item)
-                groups = ",".join(i["group"] for i in items)
-                print(
-                    f"[{idx}/{len(links)}] OK: {title} (+{len(items)} табл., группы: {groups})"
-                )
+                    ex["id"] = unique_id
+                    exercises.append(ex)
         except Exception as err:
-            skipped.append((title, url, str(err)))
-            print(f"[{idx}/{len(links)}] WARN ({title}): {err}", file=sys.stderr)
-        time.sleep(0.35)
+            skipped.append((item.title, str(err)))
+
+    # Подмешиваем нетабличные упражнения из data/manual_exercises.json (например, Упр. N 53)
+    manual_raw = load_json_file(MANUAL_FILE)
+    if isinstance(manual_raw, list):
+        added_manual = 0
+        for m_item in manual_raw:
+            if isinstance(m_item, dict) and m_item.get("id") not in used_ids:
+                used_ids.add(m_item["id"])
+                exercises.append(m_item)
+                added_manual += 1
+        if added_manual:
+            print(f"Добавлено из {MANUAL_FILE}: {added_manual} упр.")
 
     if skipped:
-        print("\n=== ПРОПУЩЕННЫЕ СТРАНИЦЫ ===")
-        for title, url, reason in skipped:
-            print(f"- {title} | {reason} | {url}")
-        print(f"Всего пропущено: {len(skipped)}\n")
+        print("\n=== СТРАНИЦЫ БЕЗ ТАБЛИЦЫ БАЛЛОВ ===")
+        for title, reason in skipped:
+            print(f"- {title} | {reason}")
 
-    print("Парсим Приложение № 6 (таблица оценок по категориям и возрастам)...")
-    grade_rules = parse_grade_rules(session)
-    print(f"Собрано правил из Приложения № 6: {len(grade_rules)}")
-
-    if not grade_rules and existing and existing.get("gradeRules"):
-        print("WARN: Приложение № 6 не распарсилось — оставляем прошлые gradeRules.")
-        grade_rules = existing["gradeRules"]
+    grade_rules = parse_grade_rules(fetcher)
+    print(f"\nСобрано правил из Приложения № 6: {len(grade_rules)}")
+    if not grade_rules and existing_dict and existing_dict.get("gradeRules"):
+        grade_rules = existing_dict["gradeRules"]
 
     if args.limit == 0:
-        validate_dataset(exercises, grade_rules)
+        if len(exercises) < 15 or len(grade_rules) < 10:
+            raise ValueError("Слишком мало данных для сохранения.")
+        print_coverage_audit(
+            exercises, toc_items, existing_dict, allow_drop=args.allow_drop
+        )
 
     payload = {
         "revisionDate": revision,
@@ -913,12 +928,12 @@ def main() -> None:
         json.dumps(payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    print(f"Готово! Сохранено {len(exercises)} упражнений и {len(grade_rules)} правил.")
+    print(f"Готово! Сохранено {len(exercises)} таблиц и {len(grade_rules)} правил.")
 
 
 if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
-        print(f"Критическая ошибка парсинга: {exc}", file=sys.stderr)
+        print(f"Ошибка: {exc}", file=sys.stderr)
         sys.exit(1)
