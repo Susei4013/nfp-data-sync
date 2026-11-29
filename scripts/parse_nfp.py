@@ -216,21 +216,36 @@ def detect_table_gender(table: Tag, header_text: str, page_title: str) -> str:
 def detect_unit_and_time(
     title: str, header_text: str, sample_cells: list[str]
 ) -> tuple[str, bool]:
-    combined = f"{title} {header_text}".lower()
+    low_title = title.lower()
+    low_header = header_text.lower()
 
-    if any(k in combined for k in MIN_SEC_KEYWORDS) or "мин" in header_text.lower():
+    # 1. Явный формат времени в самих ячейках ("2 мин 50 с" или "12:30")
+    if any(re.search(r"\d+\s*мин\b", c.lower()) or ":" in c for c in sample_cells):
         return "мин:сек", True
 
-    if any(":" in c or "мин" in c.lower() for c in sample_cells):
+    # 2. Если в шапке прямо указано "Количество раз" — это точно повторения
+    if "количество раз" in low_header or re.search(
+        r"(?:^|[\s(,./])раз(?:$|[\s),./])", low_header
+    ):
+        return "раз", False
+
+    # 3. Отдельная единица "мин" / "мин." в шапке (не сработает на "Министра" или "минимум")
+    if re.search(r"(?:^|[\s(,./])мин(?:\.|(?=$|[\s),./]))", low_header):
         return "мин:сек", True
 
-    if any(k in combined for k in SEC_KEYWORDS) or re.search(
-        r"\bсек\b|\bс\b", header_text.lower()
+    # 4. Длинные дистанции по названию упражнения
+    if any(k in low_title for k in MIN_SEC_KEYWORDS):
+        return "мин:сек", True
+
+    # 5. Короткие дистанции и секунды
+    if any(k in low_title for k in SEC_KEYWORDS) or re.search(
+        r"(?:^|[\s(,./])(сек|с)(?:\.|(?=$|[\s),./]))", low_header
     ):
         return "сек", False
 
+    # 6. Дробные числа в ячейках (например, 12,4) — секунды или метры
     if any(re.search(r"\d+[.,]\d+", c) for c in sample_cells):
-        if "м" in header_text.lower() and "мин" not in header_text.lower():
+        if re.search(r"(?:^|[\s(,./])м(?:\.|(?=$|[\s),./]))", low_header):
             return "м", False
         return "сек", False
 
@@ -353,7 +368,7 @@ def parse_exercise_page(
     group = detect_exercise_group(soup, url, page_title)
 
     parsed_exercises: list[dict] = []
-    tables = soup.find_all("table")
+    tables = [t for t in soup.find_all("table") if t.find("table") is None]
 
     for t_idx, table in enumerate(tables):
         matrix = table_to_matrix(table)
@@ -463,7 +478,7 @@ def parse_grade_rules(session: requests.Session) -> list[dict]:
     rules: list[dict] = []
     seen_ids: set[str] = set()
 
-    for table in soup.find_all("table"):
+    for table in [t for t in soup.find_all("table") if t.find("table") is None]:
         matrix = table_to_matrix(table)
         if len(matrix) < 5:
             continue
