@@ -23,6 +23,19 @@ HEADERS = {
     "Accept-Language": "ru-RU,ru;q=0.9",
 }
 
+GENERIC_HEADER_WORDS = (
+    "возраст",
+    "весовые категории",
+    "секунды",
+    "минуты",
+    "минуты, секунды",
+    "количество раз",
+    "количество комплексов",
+    "результат",
+    "баллы",
+    "балл",
+)
+
 MIN_SEC_KEYWORDS = (
     "400 м",
     "500 м",
@@ -256,7 +269,7 @@ def detect_unit_and_time(
 
 
 def parse_points(raw: str) -> int | None:
-    cleaned = raw.strip().replace("\xa0", "")
+    cleaned = raw.strip().replace("\xa0", "").rstrip(".")
     if not cleaned or cleaned in ("-", "—", "–"):
         return None
     if re.fullmatch(r"\d{1,3}", cleaned):
@@ -318,80 +331,106 @@ def _is_column_number_row(row: list[str]) -> bool:
     return nums == list(range(1, len(row) + 1))
 
 
+def _build_col_label(header_rows: list[list[str]], col_idx: int) -> str:
+    parts: list[str] = []
+    for row in header_rows:
+        if col_idx >= len(row):
+            continue
+        cell = row[col_idx].strip()
+        low = cell.lower().rstrip(".")
+        if not cell or low in GENERIC_HEADER_WORDS or "балл" in low:
+            continue
+        if cell not in parts:
+            parts.append(cell)
+    return ", ".join(parts)
+
+
 def extract_table_series(
     matrix: list[list[str]],
 ) -> tuple[list[tuple[str, list[tuple[int, int]]]], int]:
     """
-    Определяет структуру таблицы баллов и возвращает:
-      ([(label_suffix, [(res_col, pts_col), ...]), ...], data_start_row)
-
-    Поддерживает:
-      1) Парные колонки (в т.ч. горизонтальные таблицы из 2 строк, как Упр. N 7):
-         [Количество комплексов | Баллы | Количество комплексов | Баллы ...]
-      2) Многоколоночные таблицы с общей колонкой "Баллы" (например, весовые категории):
-         [Баллы | до 70 кг | до 80 кг | свыше 80 кг]
+    Универсальный разбор таблиц баллов НФП-2023:
+      - 2-колоночные блоки: [Результат | Баллы] × N (Упр. 1, 3, 7...)
+      - 3-колоночные блоки: [До 35 лет | 35 лет и старше | Баллы] × N (Упр. 17, 18, 19...)
+      - 4-колоночные блоки: [Вес 1 | Вес 2 | Вес 3 | Баллы] × N (Упр. 10, 11, 12...)
+      - Одна общая колонка Баллы слева + несколько колонок категорий.
     """
     if len(matrix) < 2:
         return [], 1
 
-    max_header_scan = min(4, len(matrix) - 1)
-    header_row_idx: int | None = None
+    # 1. Ищем первую строку с реальными данными (где в колонках "Баллы" уже стоят числа)
+    pts_cols: list[int] = []
+    data_start_row = 1
 
-    for r_idx in range(max_header_scan):
-        if any("балл" in c.lower() for c in matrix[r_idx]):
-            header_row_idx = r_idx
+    for r_idx in range(min(8, len(matrix))):
+        row = matrix[r_idx]
+        found_pts_in_row = [i for i, c in enumerate(row) if "балл" in c.lower()]
+        if found_pts_in_row:
+            pts_cols = found_pts_in_row
+            data_start_row = r_idx + 1
+            continue
 
-    if header_row_idx is None:
-        # Фолбэк для таблиц без слова "Баллы" в шапке
+        if pts_cols and not _is_column_number_row(row):
+            has_points_val = any(
+                p < len(row) and parse_points(row[p]) is not None for p in pts_cols
+            )
+            if has_points_val:
+                data_start_row = r_idx
+                break
+
+    if data_start_row < len(matrix) and _is_column_number_row(matrix[data_start_row]):
+        data_start_row += 1
+
+    if not pts_cols:
         if len(matrix[0]) >= 2 and len(matrix[0]) % 2 == 0:
             pairs = [(i, i + 1) for i in range(0, len(matrix[0]), 2)]
             return [("", pairs)], 1
         return [], 1
 
-    data_start_row = header_row_idx + 1
-    if data_start_row < len(matrix) and _is_column_number_row(matrix[data_start_row]):
-        data_start_row += 1
+    header_rows = matrix[:data_start_row]
 
-    header_row = matrix[header_row_idx]
-    pts_cols = [i for i, c in enumerate(header_row) if "балл" in c.lower()]
-
-    # Случай 1: парная раскладка (несколько колонок "Баллы" ИЛИ простая 2-колоночная таблица)
-    if len(pts_cols) >= 2 or (len(pts_cols) == 1 and len(header_row) == 2):
-        pairs: list[tuple[int, int]] = []
-        c = 0
-        while c + 1 < len(header_row):
-            left_pts = c in pts_cols
-            right_pts = (c + 1) in pts_cols
-            if right_pts and not left_pts:
-                pairs.append((c, c + 1))
-                c += 2
-            elif left_pts and not right_pts:
-                pairs.append((c + 1, c))
-                c += 2
-            else:
-                c += 1
-        return ([("", pairs)] if pairs else []), data_start_row
-
-    # Случай 2: одна общая колонка "Баллы" + несколько колонок категорий (веса, группы и т.д.)
-    if len(pts_cols) == 1 and len(header_row) >= 3:
-        p_col = pts_cols[0]
+    # Случай А: одна общая колонка "Баллы" слева (col 0)
+    if len(pts_cols) == 1 and pts_cols[0] == 0:
+        col_count = len(matrix[0])
         other_cols = [
-            i
-            for i, h in enumerate(header_row)
-            if i != p_col and not re.fullmatch(r"(?:№|n)?\s*п/?п\.?", h.strip().lower())
+            c
+            for c in range(1, col_count)
+            if not re.fullmatch(r"(?:№|n)?\s*п/?п\.?", matrix[0][c].strip().lower())
         ]
         if len(other_cols) == 1:
-            return [("", [(other_cols[0], p_col)])], data_start_row
+            return [("", [(other_cols[0], 0)])], data_start_row
+        return [
+            (_build_col_label(header_rows, c) or f"вариант {idx}", [(c, 0)])
+            for idx, c in enumerate(other_cols, start=1)
+        ], data_start_row
 
-        series: list[tuple[str, list[tuple[int, int]]]] = []
-        for idx, col in enumerate(other_cols, start=1):
-            label = header_row[col].strip()
-            if not label or label.lower() in ("результат", "количество раз"):
-                label = f"вариант {idx}"
-            series.append((label, [(col, p_col)]))
-        return series, data_start_row
+    # Случай Б: один или несколько повторяющихся блоков [...результаты... | Баллы]
+    blocks: list[tuple[int, int]] = []
+    block_start = 0
+    for p_col in pts_cols:
+        if p_col > block_start:
+            blocks.append((block_start, p_col))
+        block_start = p_col + 1
 
-    return [], data_start_row
+    if not blocks:
+        return [], data_start_row
+
+    widths = [p - s for s, p in blocks]
+    block_width = min(widths)
+
+    if block_width == 1:
+        pairs = [(s, p) for s, p in blocks]
+        return [("", pairs)], data_start_row
+
+    # Несколько подколонок в каждом блоке (возраст: 2 колонки, весовые категории: 3 колонки)
+    series: list[tuple[str, list[tuple[int, int]]]] = []
+    for offset in range(block_width):
+        col_idx = blocks[0][0] + offset
+        label = _build_col_label(header_rows, col_idx) or f"вариант {offset + 1}"
+        pairs = [(s + offset, p) for s, p in blocks if s + offset < p]
+        series.append((label, pairs))
+
+    return series, data_start_row
 
 
 def _is_exercise_link(href: str, text: str) -> bool:
@@ -443,10 +482,32 @@ def collect_exercise_links(session: requests.Session) -> list[tuple[str, str]]:
     return links
 
 
+def detect_table_exercise_num(table: Tag) -> str | None:
+    """Ищет в 1–3 абзацах перед таблицей номер упражнения, например 'упражнения N 17'."""
+    prev = table
+    for _ in range(4):
+        prev = prev.find_previous(["p", "h2", "h3", "h4", "div", "caption"])
+        if prev is None:
+            break
+        text = " ".join(prev.get_text(" ", strip=True).split())
+        if len(text) > 250:
+            continue
+        m = re.search(
+            r"таблиц\w*.*упражнен\w*\s*(?:n|№)\s*(\d+(?:\.\d+)?)",
+            text,
+            re.IGNORECASE,
+        )
+        if m:
+            return m.group(1)
+    return None
+
+
 def parse_exercise_page(
-    session: requests.Session, fallback_title: str, url: str
+    session: requests.Session,
+    fallback_title: str,
+    url: str,
+    title_by_num: dict[str, str],
 ) -> tuple[list[dict], str | None]:
-    """Возвращает (список упражнений, причина пропуска если список пуст)."""
     soup = fetch_soup(session, url)
 
     h1 = soup.find("h1")
@@ -455,19 +516,22 @@ def parse_exercise_page(
     )
     page_title = re.split(r"Приказ Министра обороны", page_title)[0].strip()
 
-    # Извлекаем номер упражнения сначала из заголовка, затем из URL
     title_num = re.search(
         r"упражнен\w*\s*(?:n|№)\s*(\d+(?:\.\d+)?)", page_title, re.IGNORECASE
     )
     url_num = re.search(r"uprazhnenie-n-(\d+)", url)
-    ex_num = title_num.group(1) if title_num else (url_num.group(1) if url_num else "0")
+    page_ex_num = (
+        title_num.group(1) if title_num else (url_num.group(1) if url_num else "0")
+    )
 
     group = detect_exercise_group(soup, url, page_title)
 
-    # Берем только листовые таблицы (игнорируем таблицы-обертки верстки sudact.ru)
     tables = [t for t in soup.find_all("table") if t.find("table") is None]
     if not tables:
-        return [], "нет HTML-таблиц на странице"
+        return (
+            [],
+            "нет HTML-таблиц на странице (возможно, таблица перенесена в соседнее упражнение)",
+        )
 
     parsed_exercises: list[dict] = []
 
@@ -480,8 +544,12 @@ def parse_exercise_page(
         if not series_list:
             continue
 
+        # Определяем, к какому именно упражнению относится эта таблица
+        table_ex_num = detect_table_exercise_num(table) or page_ex_num
+        effective_title = title_by_num.get(table_ex_num, page_title)
+
         header_text = " ".join(" ".join(r) for r in matrix[:start_row])
-        gender = detect_table_gender(table, header_text, page_title)
+        gender = detect_table_gender(table, header_text, effective_title)
 
         for s_idx, (series_label, pairs) in enumerate(series_list):
             sample_results: list[str] = []
@@ -491,7 +559,7 @@ def parse_exercise_page(
                         sample_results.append(row[res_col])
 
             unit, is_time = detect_unit_and_time(
-                page_title, f"{header_text} {series_label}", sample_results
+                effective_title, f"{header_text} {series_label}", sample_results
             )
 
             score_by_points: dict[int, float] = {}
@@ -507,7 +575,6 @@ def parse_exercise_page(
                         continue
                     score_by_points[pts] = val
 
-            # Разрешаем короткие таблицы (от 2 градаций баллов, включая Упр. N 7)
             if len(score_by_points) < 2:
                 continue
 
@@ -523,7 +590,7 @@ def parse_exercise_page(
             suffix_parts: list[str] = []
             if series_label:
                 suffix_parts.append(series_label)
-            if len(tables) > 1:
+            if len(tables) > 1 and table_ex_num == page_ex_num:
                 if gender == "female":
                     suffix_parts.append("женщины")
                 elif gender == "male":
@@ -532,16 +599,14 @@ def parse_exercise_page(
                     suffix_parts.append(f"табл. {t_idx + 1}")
 
             suffix = f" ({', '.join(suffix_parts)})" if suffix_parts else ""
-            ex_id = f"ex_{ex_num.replace('.', '_')}"
-            if t_idx > 0:
-                ex_id += f"_t{t_idx + 1}"
+            ex_id = f"ex_{table_ex_num.replace('.', '_')}"
             if s_idx > 0 or series_label:
                 ex_id += f"_s{s_idx + 1}"
 
             parsed_exercises.append(
                 {
                     "id": ex_id,
-                    "name": f"{page_title}{suffix}",
+                    "name": f"{effective_title}{suffix}",
                     "group": group,
                     "gender": gender,
                     "unit": unit,
@@ -554,7 +619,7 @@ def parse_exercise_page(
     if not parsed_exercises:
         return (
             [],
-            f"найдено таблиц: {len(tables)}, но не распознаны пары результат/баллы",
+            f"найдено таблиц: {len(tables)}, но не распознаны колонки результат/баллы",
         )
     return parsed_exercises, None
 
@@ -759,8 +824,17 @@ def main() -> None:
     skipped: list[tuple[str, str, str]] = []
 
     for idx, (title, url) in enumerate(links, start=1):
+        title_by_num: dict[str, str] = {}
+        for link_title, link_url in links:
+            m = re.search(
+                r"упражнен\w*\s*(?:n|№)\s*(\d+(?:\.\d+)?)", link_title, re.IGNORECASE
+            )
+            if not m:
+                m = re.search(r"uprazhnenie-n-(\d+)", link_url)
+            if m:
+                title_by_num[m.group(1)] = link_title
         try:
-            items, skip_reason = parse_exercise_page(session, title, url)
+            items, skip_reason = parse_exercise_page(session, title, url, title_by_num)
             if not items:
                 skipped.append((title, url, skip_reason or "пустой результат"))
                 print(f"[{idx}/{len(links)}] SKIP: {title} — {skip_reason}")
