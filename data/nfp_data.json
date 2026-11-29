@@ -21693,6 +21693,29 @@
           "points": 8
         }
       ]
+    },
+    {
+      "id": "ex_53",
+      "name": "Упражнение N 53. Комплекс приемов и действий рукопашного боя",
+      "group": "special",
+      "gender": "any",
+      "unit": "оценка (3-5)",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 5.0,
+          "points": 100
+        },
+        {
+          "value": 4.0,
+          "points": 70
+        },
+        {
+          "value": 3.0,
+          "points": 40
+        }
+      ]
     }
   ],
   "gradeRules": [
