@@ -885,6 +885,37 @@
       ]
     },
     {
+      "id": "ex_7",
+      "name": "Упражнение N 7. Комбинированное силовое упражнение на перекладине",
+      "group": "strength",
+      "gender": "any",
+      "unit": "компл.",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 5.0,
+          "points": 100
+        },
+        {
+          "value": 4.0,
+          "points": 80
+        },
+        {
+          "value": 3.0,
+          "points": 60
+        },
+        {
+          "value": 2.0,
+          "points": 40
+        },
+        {
+          "value": 1.0,
+          "points": 20
+        }
+      ]
+    },
+    {
       "id": "ex_8",
       "name": "Упражнение N 8. Сгибание и разгибание рук в упоре на брусьях",
       "group": "strength",
@@ -8004,6 +8035,75 @@
       ]
     },
     {
+      "id": "ex_33",
+      "name": "Упражнение N 33. Комбинированное упражнение на брусьях",
+      "group": "agility",
+      "gender": "any",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 3.0,
+          "points": 100
+        },
+        {
+          "value": 2.0,
+          "points": 70
+        },
+        {
+          "value": 1.0,
+          "points": 40
+        }
+      ]
+    },
+    {
+      "id": "ex_34",
+      "name": "Упражнение N 34. Комбинированное упражнение на перекладине",
+      "group": "agility",
+      "gender": "any",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 3.0,
+          "points": 100
+        },
+        {
+          "value": 2.0,
+          "points": 70
+        },
+        {
+          "value": 1.0,
+          "points": 40
+        }
+      ]
+    },
+    {
+      "id": "ex_35",
+      "name": "Упражнение N 35. Упражнения в опорных прыжках",
+      "group": "agility",
+      "gender": "any",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 3.0,
+          "points": 100
+        },
+        {
+          "value": 2.0,
+          "points": 70
+        },
+        {
+          "value": 1.0,
+          "points": 40
+        }
+      ]
+    },
+    {
       "id": "ex_36",
       "name": "Упражнение N 36. Контрольное упражнение с баскетбольным мячом",
       "group": "agility",
@@ -9660,7 +9760,7 @@
       "gender": "any",
       "unit": "мин:сек",
       "isTime": true,
-      "higherIsBetter": true,
+      "higherIsBetter": false,
       "table": [
         {
           "value": 175.0,
@@ -9925,18 +10025,6 @@
         {
           "value": 240.0,
           "points": 8
-        },
-        {
-          "value": 5.0,
-          "points": 6
-        },
-        {
-          "value": 3.0,
-          "points": 4
-        },
-        {
-          "value": 1.0,
-          "points": 2
         }
       ]
     },
@@ -9947,7 +10035,7 @@
       "gender": "any",
       "unit": "мин:сек",
       "isTime": true,
-      "higherIsBetter": true,
+      "higherIsBetter": false,
       "table": [
         {
           "value": 1380.0,
@@ -10312,22 +10400,6 @@
         {
           "value": 2040.0,
           "points": 10
-        },
-        {
-          "value": 7.0,
-          "points": 8
-        },
-        {
-          "value": 5.0,
-          "points": 6
-        },
-        {
-          "value": 3.0,
-          "points": 4
-        },
-        {
-          "value": 1.0,
-          "points": 2
         }
       ]
     },
@@ -10338,7 +10410,7 @@
       "gender": "any",
       "unit": "мин:сек",
       "isTime": true,
-      "higherIsBetter": true,
+      "higherIsBetter": false,
       "table": [
         {
           "value": 1610.0,
@@ -10707,18 +10779,6 @@
         {
           "value": 2520.0,
           "points": 8
-        },
-        {
-          "value": 5.0,
-          "points": 6
-        },
-        {
-          "value": 3.0,
-          "points": 4
-        },
-        {
-          "value": 1.0,
-          "points": 2
         }
       ]
     },
@@ -15706,6 +15766,29 @@
         {
           "value": 90.0,
           "points": 9
+        }
+      ]
+    },
+    {
+      "id": "ex_65_t2",
+      "name": "Упражнение N 65. Упражнение на батуте (табл. 2)",
+      "group": "special",
+      "gender": "any",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 3.0,
+          "points": 100
+        },
+        {
+          "value": 2.0,
+          "points": 70
+        },
+        {
+          "value": 1.0,
+          "points": 40
         }
       ]
     },
