@@ -94,21 +94,25 @@ class TocExercise:
 
 
 class Fetcher:
-    """Загрузчик страниц с локальным HTML-кэшем для мгновенных повторных прогонов."""
+    """Загрузчик страниц с локальным HTML-кэшем и защитой от обрывов SSL."""
 
     def __init__(self, use_cache: bool = False, save_cache: bool = False) -> None:
         self.use_cache = use_cache
         self.save_cache = save_cache
-        self.session = requests.Session()
-        self.session.headers.update(HEADERS)
+        self.session = self._new_session()
         if self.save_cache:
             CACHE_DIR.mkdir(parents=True, exist_ok=True)
+
+    def _new_session(self) -> requests.Session:
+        session = requests.Session()
+        session.headers.update(HEADERS)
+        return session
 
     def _cache_path(self, url: str) -> Path:
         digest = hashlib.md5(url.encode("utf-8")).hexdigest()
         return CACHE_DIR / f"{digest}.html"
 
-    def get_soup(self, url: str, retries: int = 3, delay: float = 0.0) -> BeautifulSoup:
+    def get_soup(self, url: str, retries: int = 5, delay: float = 0.0) -> BeautifulSoup:
         path = self._cache_path(url)
         if self.use_cache and path.exists():
             return BeautifulSoup(path.read_text(encoding="utf-8"), "lxml")
@@ -126,7 +130,10 @@ class Fetcher:
                 return BeautifulSoup(html, "lxml")
             except Exception as err:
                 last_err = err
-                time.sleep(1.5 * attempt)
+                # Сбрасываем битый SSL-пул соединений перед повтором
+                self.session.close()
+                self.session = self._new_session()
+                time.sleep(2.0 * attempt)
         raise RuntimeError(f"Не удалось загрузить {url}: {last_err}")
 
 
@@ -828,12 +835,6 @@ def print_coverage_audit(
                     f"Защита от регрессии: пропали упражнения {dropped}. "
                     "Передайте --allow-drop, если удаление намеренное."
                 )
-
-
-HAND_TO_HAND_FALLBACK_URL = urljoin(
-    BASE_URL,
-    "prilozhenie/prilozhenie-n-5/spetsialnye-fizicheskie-uprazhneniia/proverka-i-otsenka-voennosluzhashchego-po/",
-)
 
 
 def parse_hand_to_hand_exercise(
