@@ -7,217 +7,6 @@
       "name": "Упражнение N 1. Сгибание и разгибание рук в упоре лежа",
       "group": "strength",
       "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": true,
-      "table": [
-        {
-          "value": 100.0,
-          "points": 50
-        },
-        {
-          "value": 98.0,
-          "points": 49
-        },
-        {
-          "value": 96.0,
-          "points": 48
-        },
-        {
-          "value": 94.0,
-          "points": 47
-        },
-        {
-          "value": 92.0,
-          "points": 46
-        },
-        {
-          "value": 90.0,
-          "points": 45
-        },
-        {
-          "value": 88.0,
-          "points": 44
-        },
-        {
-          "value": 86.0,
-          "points": 43
-        },
-        {
-          "value": 84.0,
-          "points": 42
-        },
-        {
-          "value": 82.0,
-          "points": 41
-        },
-        {
-          "value": 80.0,
-          "points": 40
-        },
-        {
-          "value": 78.0,
-          "points": 39
-        },
-        {
-          "value": 76.0,
-          "points": 38
-        },
-        {
-          "value": 74.0,
-          "points": 37
-        },
-        {
-          "value": 72.0,
-          "points": 36
-        },
-        {
-          "value": 70.0,
-          "points": 35
-        },
-        {
-          "value": 68.0,
-          "points": 34
-        },
-        {
-          "value": 66.0,
-          "points": 33
-        },
-        {
-          "value": 64.0,
-          "points": 32
-        },
-        {
-          "value": 62.0,
-          "points": 31
-        },
-        {
-          "value": 60.0,
-          "points": 30
-        },
-        {
-          "value": 58.0,
-          "points": 29
-        },
-        {
-          "value": 56.0,
-          "points": 28
-        },
-        {
-          "value": 54.0,
-          "points": 27
-        },
-        {
-          "value": 52.0,
-          "points": 26
-        },
-        {
-          "value": 50.0,
-          "points": 25
-        },
-        {
-          "value": 48.0,
-          "points": 24
-        },
-        {
-          "value": 46.0,
-          "points": 23
-        },
-        {
-          "value": 44.0,
-          "points": 22
-        },
-        {
-          "value": 42.0,
-          "points": 21
-        },
-        {
-          "value": 40.0,
-          "points": 20
-        },
-        {
-          "value": 38.0,
-          "points": 19
-        },
-        {
-          "value": 36.0,
-          "points": 18
-        },
-        {
-          "value": 34.0,
-          "points": 17
-        },
-        {
-          "value": 32.0,
-          "points": 16
-        },
-        {
-          "value": 30.0,
-          "points": 15
-        },
-        {
-          "value": 27.0,
-          "points": 14
-        },
-        {
-          "value": 24.0,
-          "points": 13
-        },
-        {
-          "value": 22.0,
-          "points": 12
-        },
-        {
-          "value": 20.0,
-          "points": 11
-        },
-        {
-          "value": 18.0,
-          "points": 10
-        },
-        {
-          "value": 16.0,
-          "points": 9
-        },
-        {
-          "value": 14.0,
-          "points": 8
-        },
-        {
-          "value": 12.0,
-          "points": 7
-        },
-        {
-          "value": 10.0,
-          "points": 6
-        },
-        {
-          "value": 8.0,
-          "points": 5
-        },
-        {
-          "value": 6.0,
-          "points": 4
-        },
-        {
-          "value": 4.0,
-          "points": 3
-        },
-        {
-          "value": 2.0,
-          "points": 2
-        },
-        {
-          "value": 1.0,
-          "points": 1
-        }
-      ]
-    },
-    {
-      "id": "ex_1_t2",
-      "name": "Упражнение N 1. Сгибание и разгибание рук в упоре лежа (табл. 2)",
-      "group": "strength",
-      "gender": "any",
       "unit": "раз",
       "isTime": false,
       "higherIsBetter": true,
@@ -427,253 +216,6 @@
     {
       "id": "ex_2",
       "name": "Упражнение N 2. Наклон туловища вперед",
-      "group": "strength",
-      "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": true,
-      "table": [
-        {
-          "value": 100.0,
-          "points": 60
-        },
-        {
-          "value": 97.0,
-          "points": 59
-        },
-        {
-          "value": 94.0,
-          "points": 58
-        },
-        {
-          "value": 91.0,
-          "points": 57
-        },
-        {
-          "value": 88.0,
-          "points": 56
-        },
-        {
-          "value": 85.0,
-          "points": 55
-        },
-        {
-          "value": 82.0,
-          "points": 54
-        },
-        {
-          "value": 79.0,
-          "points": 53
-        },
-        {
-          "value": 76.0,
-          "points": 52
-        },
-        {
-          "value": 73.0,
-          "points": 51
-        },
-        {
-          "value": 70.0,
-          "points": 50
-        },
-        {
-          "value": 67.0,
-          "points": 49
-        },
-        {
-          "value": 64.0,
-          "points": 48
-        },
-        {
-          "value": 61.0,
-          "points": 47
-        },
-        {
-          "value": 58.0,
-          "points": 46
-        },
-        {
-          "value": 55.0,
-          "points": 45
-        },
-        {
-          "value": 52.0,
-          "points": 44
-        },
-        {
-          "value": 49.0,
-          "points": 43
-        },
-        {
-          "value": 46.0,
-          "points": 42
-        },
-        {
-          "value": 43.0,
-          "points": 41
-        },
-        {
-          "value": 40.0,
-          "points": 40
-        },
-        {
-          "value": 39.0,
-          "points": 39
-        },
-        {
-          "value": 38.0,
-          "points": 38
-        },
-        {
-          "value": 37.0,
-          "points": 37
-        },
-        {
-          "value": 36.0,
-          "points": 36
-        },
-        {
-          "value": 35.0,
-          "points": 35
-        },
-        {
-          "value": 34.0,
-          "points": 34
-        },
-        {
-          "value": 33.0,
-          "points": 33
-        },
-        {
-          "value": 32.0,
-          "points": 32
-        },
-        {
-          "value": 31.0,
-          "points": 31
-        },
-        {
-          "value": 30.0,
-          "points": 30
-        },
-        {
-          "value": 29.0,
-          "points": 29
-        },
-        {
-          "value": 28.0,
-          "points": 28
-        },
-        {
-          "value": 27.0,
-          "points": 27
-        },
-        {
-          "value": 26.0,
-          "points": 26
-        },
-        {
-          "value": 25.0,
-          "points": 25
-        },
-        {
-          "value": 24.0,
-          "points": 24
-        },
-        {
-          "value": 23.0,
-          "points": 23
-        },
-        {
-          "value": 22.0,
-          "points": 22
-        },
-        {
-          "value": 21.0,
-          "points": 21
-        },
-        {
-          "value": 20.0,
-          "points": 20
-        },
-        {
-          "value": 19.0,
-          "points": 19
-        },
-        {
-          "value": 18.0,
-          "points": 18
-        },
-        {
-          "value": 17.0,
-          "points": 17
-        },
-        {
-          "value": 16.0,
-          "points": 16
-        },
-        {
-          "value": 15.0,
-          "points": 15
-        },
-        {
-          "value": 14.0,
-          "points": 14
-        },
-        {
-          "value": 13.0,
-          "points": 13
-        },
-        {
-          "value": 12.0,
-          "points": 12
-        },
-        {
-          "value": 11.0,
-          "points": 11
-        },
-        {
-          "value": 10.0,
-          "points": 10
-        },
-        {
-          "value": 9.0,
-          "points": 9
-        },
-        {
-          "value": 8.0,
-          "points": 8
-        },
-        {
-          "value": 7.0,
-          "points": 7
-        },
-        {
-          "value": 6.0,
-          "points": 6
-        },
-        {
-          "value": 5.0,
-          "points": 5
-        },
-        {
-          "value": 4.0,
-          "points": 4
-        },
-        {
-          "value": 3.0,
-          "points": 3
-        },
-        {
-          "value": 2.0,
-          "points": 2
-        }
-      ]
-    },
-    {
-      "id": "ex_2_t2",
-      "name": "Упражнение N 2. Наклон туловища вперед (табл. 2)",
       "group": "strength",
       "gender": "any",
       "unit": "раз",
@@ -923,117 +465,6 @@
       "name": "Упражнение N 3. Подтягивание на перекладине",
       "group": "strength",
       "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": true,
-      "table": [
-        {
-          "value": 100.0,
-          "points": 25
-        },
-        {
-          "value": 95.0,
-          "points": 24
-        },
-        {
-          "value": 91.0,
-          "points": 23
-        },
-        {
-          "value": 87.0,
-          "points": 22
-        },
-        {
-          "value": 83.0,
-          "points": 21
-        },
-        {
-          "value": 80.0,
-          "points": 20
-        },
-        {
-          "value": 78.0,
-          "points": 19
-        },
-        {
-          "value": 76.0,
-          "points": 18
-        },
-        {
-          "value": 74.0,
-          "points": 17
-        },
-        {
-          "value": 72.0,
-          "points": 16
-        },
-        {
-          "value": 70.0,
-          "points": 15
-        },
-        {
-          "value": 66.0,
-          "points": 14
-        },
-        {
-          "value": 62.0,
-          "points": 13
-        },
-        {
-          "value": 58.0,
-          "points": 12
-        },
-        {
-          "value": 54.0,
-          "points": 11
-        },
-        {
-          "value": 50.0,
-          "points": 10
-        },
-        {
-          "value": 46.0,
-          "points": 9
-        },
-        {
-          "value": 42.0,
-          "points": 8
-        },
-        {
-          "value": 38.0,
-          "points": 7
-        },
-        {
-          "value": 34.0,
-          "points": 6
-        },
-        {
-          "value": 30.0,
-          "points": 5
-        },
-        {
-          "value": 26.0,
-          "points": 4
-        },
-        {
-          "value": 22.0,
-          "points": 3
-        },
-        {
-          "value": 16.0,
-          "points": 2
-        },
-        {
-          "value": 8.0,
-          "points": 1
-        }
-      ]
-    },
-    {
-      "id": "ex_3_t2",
-      "name": "Упражнение N 3. Подтягивание на перекладине (табл. 2)",
-      "group": "strength",
-      "gender": "any",
       "unit": "раз",
       "isTime": false,
       "higherIsBetter": true,
@@ -1143,137 +574,6 @@
     {
       "id": "ex_4",
       "name": "Упражнение N 4. Поднимание ног к перекладине",
-      "group": "strength",
-      "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": true,
-      "table": [
-        {
-          "value": 100.0,
-          "points": 30
-        },
-        {
-          "value": 98.0,
-          "points": 29
-        },
-        {
-          "value": 96.0,
-          "points": 28
-        },
-        {
-          "value": 94.0,
-          "points": 27
-        },
-        {
-          "value": 92.0,
-          "points": 26
-        },
-        {
-          "value": 90.0,
-          "points": 25
-        },
-        {
-          "value": 88.0,
-          "points": 24
-        },
-        {
-          "value": 86.0,
-          "points": 23
-        },
-        {
-          "value": 84.0,
-          "points": 22
-        },
-        {
-          "value": 82.0,
-          "points": 21
-        },
-        {
-          "value": 80.0,
-          "points": 20
-        },
-        {
-          "value": 76.0,
-          "points": 19
-        },
-        {
-          "value": 72.0,
-          "points": 18
-        },
-        {
-          "value": 68.0,
-          "points": 17
-        },
-        {
-          "value": 64.0,
-          "points": 16
-        },
-        {
-          "value": 60.0,
-          "points": 15
-        },
-        {
-          "value": 56.0,
-          "points": 14
-        },
-        {
-          "value": 52.0,
-          "points": 13
-        },
-        {
-          "value": 47.0,
-          "points": 12
-        },
-        {
-          "value": 42.0,
-          "points": 11
-        },
-        {
-          "value": 37.0,
-          "points": 10
-        },
-        {
-          "value": 33.0,
-          "points": 9
-        },
-        {
-          "value": 29.0,
-          "points": 8
-        },
-        {
-          "value": 25.0,
-          "points": 7
-        },
-        {
-          "value": 21.0,
-          "points": 6
-        },
-        {
-          "value": 17.0,
-          "points": 5
-        },
-        {
-          "value": 13.0,
-          "points": 4
-        },
-        {
-          "value": 9.0,
-          "points": 3
-        },
-        {
-          "value": 5.0,
-          "points": 2
-        },
-        {
-          "value": 2.0,
-          "points": 1
-        }
-      ]
-    },
-    {
-      "id": "ex_4_t2",
-      "name": "Упражнение N 4. Поднимание ног к перекладине (табл. 2)",
       "group": "strength",
       "gender": "any",
       "unit": "раз",
@@ -1407,117 +707,6 @@
       "name": "Упражнение N 5. Подъем переворотом на перекладине",
       "group": "strength",
       "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": true,
-      "table": [
-        {
-          "value": 100.0,
-          "points": 25
-        },
-        {
-          "value": 95.0,
-          "points": 24
-        },
-        {
-          "value": 91.0,
-          "points": 23
-        },
-        {
-          "value": 87.0,
-          "points": 22
-        },
-        {
-          "value": 83.0,
-          "points": 21
-        },
-        {
-          "value": 80.0,
-          "points": 20
-        },
-        {
-          "value": 78.0,
-          "points": 19
-        },
-        {
-          "value": 76.0,
-          "points": 18
-        },
-        {
-          "value": 74.0,
-          "points": 17
-        },
-        {
-          "value": 72.0,
-          "points": 16
-        },
-        {
-          "value": 70.0,
-          "points": 15
-        },
-        {
-          "value": 66.0,
-          "points": 14
-        },
-        {
-          "value": 62.0,
-          "points": 13
-        },
-        {
-          "value": 58.0,
-          "points": 12
-        },
-        {
-          "value": 54.0,
-          "points": 11
-        },
-        {
-          "value": 50.0,
-          "points": 10
-        },
-        {
-          "value": 46.0,
-          "points": 9
-        },
-        {
-          "value": 42.0,
-          "points": 8
-        },
-        {
-          "value": 38.0,
-          "points": 7
-        },
-        {
-          "value": 34.0,
-          "points": 6
-        },
-        {
-          "value": 30.0,
-          "points": 5
-        },
-        {
-          "value": 26.0,
-          "points": 4
-        },
-        {
-          "value": 22.0,
-          "points": 3
-        },
-        {
-          "value": 16.0,
-          "points": 2
-        },
-        {
-          "value": 8.0,
-          "points": 1
-        }
-      ]
-    },
-    {
-      "id": "ex_5_t2",
-      "name": "Упражнение N 5. Подъем переворотом на перекладине (табл. 2)",
-      "group": "strength",
-      "gender": "any",
       "unit": "раз",
       "isTime": false,
       "higherIsBetter": true,
@@ -1629,77 +818,6 @@
       "name": "Упражнение N 6. Подъем силой на перекладине",
       "group": "strength",
       "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": true,
-      "table": [
-        {
-          "value": 100.0,
-          "points": 15
-        },
-        {
-          "value": 98.0,
-          "points": 14
-        },
-        {
-          "value": 95.0,
-          "points": 13
-        },
-        {
-          "value": 92.0,
-          "points": 12
-        },
-        {
-          "value": 89.0,
-          "points": 11
-        },
-        {
-          "value": 86.0,
-          "points": 10
-        },
-        {
-          "value": 83.0,
-          "points": 9
-        },
-        {
-          "value": 78.0,
-          "points": 8
-        },
-        {
-          "value": 73.0,
-          "points": 7
-        },
-        {
-          "value": 65.0,
-          "points": 6
-        },
-        {
-          "value": 56.0,
-          "points": 5
-        },
-        {
-          "value": 47.0,
-          "points": 4
-        },
-        {
-          "value": 38.0,
-          "points": 3
-        },
-        {
-          "value": 29.0,
-          "points": 2
-        },
-        {
-          "value": 20.0,
-          "points": 1
-        }
-      ]
-    },
-    {
-      "id": "ex_6_t2",
-      "name": "Упражнение N 6. Подъем силой на перекладине (табл. 2)",
-      "group": "strength",
-      "gender": "any",
       "unit": "раз",
       "isTime": false,
       "higherIsBetter": true,
@@ -1767,218 +885,8 @@
       ]
     },
     {
-      "id": "ex_7",
-      "name": "Упражнение N 7. Комбинированное силовое упражнение на перекладине",
-      "group": "strength",
-      "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": true,
-      "table": [
-        {
-          "value": 100.0,
-          "points": 5
-        },
-        {
-          "value": 80.0,
-          "points": 4
-        },
-        {
-          "value": 60.0,
-          "points": 3
-        },
-        {
-          "value": 40.0,
-          "points": 2
-        },
-        {
-          "value": 20.0,
-          "points": 1
-        }
-      ]
-    },
-    {
       "id": "ex_8",
       "name": "Упражнение N 8. Сгибание и разгибание рук в упоре на брусьях",
-      "group": "strength",
-      "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": true,
-      "table": [
-        {
-          "value": 100.0,
-          "points": 42
-        },
-        {
-          "value": 98.0,
-          "points": 41
-        },
-        {
-          "value": 96.0,
-          "points": 40
-        },
-        {
-          "value": 94.0,
-          "points": 39
-        },
-        {
-          "value": 92.0,
-          "points": 38
-        },
-        {
-          "value": 90.0,
-          "points": 37
-        },
-        {
-          "value": 88.0,
-          "points": 36
-        },
-        {
-          "value": 85.0,
-          "points": 35
-        },
-        {
-          "value": 82.0,
-          "points": 34
-        },
-        {
-          "value": 79.0,
-          "points": 33
-        },
-        {
-          "value": 76.0,
-          "points": 32
-        },
-        {
-          "value": 73.0,
-          "points": 31
-        },
-        {
-          "value": 70.0,
-          "points": 30
-        },
-        {
-          "value": 68.0,
-          "points": 29
-        },
-        {
-          "value": 66.0,
-          "points": 28
-        },
-        {
-          "value": 64.0,
-          "points": 27
-        },
-        {
-          "value": 62.0,
-          "points": 26
-        },
-        {
-          "value": 60.0,
-          "points": 25
-        },
-        {
-          "value": 58.0,
-          "points": 24
-        },
-        {
-          "value": 56.0,
-          "points": 23
-        },
-        {
-          "value": 54.0,
-          "points": 22
-        },
-        {
-          "value": 52.0,
-          "points": 21
-        },
-        {
-          "value": 50.0,
-          "points": 20
-        },
-        {
-          "value": 48.0,
-          "points": 19
-        },
-        {
-          "value": 45.0,
-          "points": 18
-        },
-        {
-          "value": 42.0,
-          "points": 17
-        },
-        {
-          "value": 39.0,
-          "points": 16
-        },
-        {
-          "value": 36.0,
-          "points": 15
-        },
-        {
-          "value": 33.0,
-          "points": 14
-        },
-        {
-          "value": 30.0,
-          "points": 13
-        },
-        {
-          "value": 28.0,
-          "points": 12
-        },
-        {
-          "value": 24.0,
-          "points": 11
-        },
-        {
-          "value": 20.0,
-          "points": 10
-        },
-        {
-          "value": 18.0,
-          "points": 9
-        },
-        {
-          "value": 16.0,
-          "points": 8
-        },
-        {
-          "value": 14.0,
-          "points": 7
-        },
-        {
-          "value": 12.0,
-          "points": 6
-        },
-        {
-          "value": 10.0,
-          "points": 5
-        },
-        {
-          "value": 8.0,
-          "points": 4
-        },
-        {
-          "value": 6.0,
-          "points": 3
-        },
-        {
-          "value": 4.0,
-          "points": 2
-        },
-        {
-          "value": 2.0,
-          "points": 1
-        }
-      ]
-    },
-    {
-      "id": "ex_8_t2",
-      "name": "Упражнение N 8. Сгибание и разгибание рук в упоре на брусьях (табл. 2)",
       "group": "strength",
       "gender": "any",
       "unit": "раз",
@@ -2156,8 +1064,8 @@
       ]
     },
     {
-      "id": "ex_9_t2",
-      "name": "Упражнение N 9. Угол в упоре на брусьях (табл. 2)",
+      "id": "ex_9",
+      "name": "Упражнение N 9. Угол в упоре на брусьях",
       "group": "strength",
       "gender": "any",
       "unit": "сек",
@@ -2325,277 +1233,6 @@
     {
       "id": "ex_10",
       "name": "Упражнение N 10. Рывок гири",
-      "group": "strength",
-      "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": true,
-      "table": [
-        {
-          "value": 75.0,
-          "points": 65
-        },
-        {
-          "value": 74.0,
-          "points": 64
-        },
-        {
-          "value": 73.0,
-          "points": 63
-        },
-        {
-          "value": 72.0,
-          "points": 62
-        },
-        {
-          "value": 71.0,
-          "points": 61
-        },
-        {
-          "value": 70.0,
-          "points": 60
-        },
-        {
-          "value": 69.0,
-          "points": 59
-        },
-        {
-          "value": 68.0,
-          "points": 58
-        },
-        {
-          "value": 67.0,
-          "points": 57
-        },
-        {
-          "value": 66.0,
-          "points": 56
-        },
-        {
-          "value": 65.0,
-          "points": 55
-        },
-        {
-          "value": 64.0,
-          "points": 54
-        },
-        {
-          "value": 63.0,
-          "points": 53
-        },
-        {
-          "value": 62.0,
-          "points": 52
-        },
-        {
-          "value": 61.0,
-          "points": 51
-        },
-        {
-          "value": 60.0,
-          "points": 50
-        },
-        {
-          "value": 59.0,
-          "points": 49
-        },
-        {
-          "value": 58.0,
-          "points": 48
-        },
-        {
-          "value": 100.0,
-          "points": 47
-        },
-        {
-          "value": 98.0,
-          "points": 46
-        },
-        {
-          "value": 96.0,
-          "points": 45
-        },
-        {
-          "value": 94.0,
-          "points": 44
-        },
-        {
-          "value": 92.0,
-          "points": 43
-        },
-        {
-          "value": 90.0,
-          "points": 42
-        },
-        {
-          "value": 88.0,
-          "points": 41
-        },
-        {
-          "value": 86.0,
-          "points": 40
-        },
-        {
-          "value": 84.0,
-          "points": 39
-        },
-        {
-          "value": 82.0,
-          "points": 38
-        },
-        {
-          "value": 80.0,
-          "points": 37
-        },
-        {
-          "value": 78.0,
-          "points": 36
-        },
-        {
-          "value": 76.0,
-          "points": 35
-        },
-        {
-          "value": 74.0,
-          "points": 34
-        },
-        {
-          "value": 72.0,
-          "points": 33
-        },
-        {
-          "value": 70.0,
-          "points": 32
-        },
-        {
-          "value": 68.0,
-          "points": 31
-        },
-        {
-          "value": 66.0,
-          "points": 30
-        },
-        {
-          "value": 64.0,
-          "points": 29
-        },
-        {
-          "value": 62.0,
-          "points": 28
-        },
-        {
-          "value": 60.0,
-          "points": 27
-        },
-        {
-          "value": 58.0,
-          "points": 26
-        },
-        {
-          "value": 56.0,
-          "points": 25
-        },
-        {
-          "value": 53.0,
-          "points": 24
-        },
-        {
-          "value": 50.0,
-          "points": 23
-        },
-        {
-          "value": 47.0,
-          "points": 22
-        },
-        {
-          "value": 45.0,
-          "points": 21
-        },
-        {
-          "value": 43.0,
-          "points": 20
-        },
-        {
-          "value": 41.0,
-          "points": 19
-        },
-        {
-          "value": 40.0,
-          "points": 18
-        },
-        {
-          "value": 39.0,
-          "points": 17
-        },
-        {
-          "value": 38.0,
-          "points": 16
-        },
-        {
-          "value": 37.0,
-          "points": 15
-        },
-        {
-          "value": 36.0,
-          "points": 14
-        },
-        {
-          "value": 35.0,
-          "points": 13
-        },
-        {
-          "value": 34.0,
-          "points": 12
-        },
-        {
-          "value": 33.0,
-          "points": 11
-        },
-        {
-          "value": 32.0,
-          "points": 10
-        },
-        {
-          "value": 31.0,
-          "points": 9
-        },
-        {
-          "value": 30.0,
-          "points": 8
-        },
-        {
-          "value": 28.0,
-          "points": 7
-        },
-        {
-          "value": 26.0,
-          "points": 6
-        },
-        {
-          "value": 25.0,
-          "points": 5
-        },
-        {
-          "value": 24.0,
-          "points": 4
-        },
-        {
-          "value": 23.0,
-          "points": 3
-        },
-        {
-          "value": 22.0,
-          "points": 2
-        },
-        {
-          "value": 21.0,
-          "points": 1
-        }
-      ]
-    },
-    {
-      "id": "ex_10_t2",
-      "name": "Упражнение N 10. Рывок гири (табл. 2)",
       "group": "strength",
       "gender": "any",
       "unit": "раз",
@@ -2885,101 +1522,6 @@
       "name": "Упражнение N 11. Толчок двух гирь",
       "group": "strength",
       "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": false,
-      "table": [
-        {
-          "value": 26.0,
-          "points": 22
-        },
-        {
-          "value": 25.0,
-          "points": 21
-        },
-        {
-          "value": 24.0,
-          "points": 20
-        },
-        {
-          "value": 23.0,
-          "points": 19
-        },
-        {
-          "value": 22.0,
-          "points": 18
-        },
-        {
-          "value": 21.0,
-          "points": 17
-        },
-        {
-          "value": 20.0,
-          "points": 16
-        },
-        {
-          "value": 98.0,
-          "points": 15
-        },
-        {
-          "value": 92.0,
-          "points": 14
-        },
-        {
-          "value": 90.0,
-          "points": 13
-        },
-        {
-          "value": 88.0,
-          "points": 12
-        },
-        {
-          "value": 86.0,
-          "points": 11
-        },
-        {
-          "value": 85.0,
-          "points": 10
-        },
-        {
-          "value": 84.0,
-          "points": 9
-        },
-        {
-          "value": 82.0,
-          "points": 8
-        },
-        {
-          "value": 80.0,
-          "points": 7
-        },
-        {
-          "value": 75.0,
-          "points": 6
-        },
-        {
-          "value": 65.0,
-          "points": 5
-        },
-        {
-          "value": 55.0,
-          "points": 4
-        },
-        {
-          "value": 45.0,
-          "points": 3
-        },
-        {
-          "value": 35.0,
-          "points": 2
-        }
-      ]
-    },
-    {
-      "id": "ex_11_t2",
-      "name": "Упражнение N 11. Толчок двух гирь (табл. 2)",
-      "group": "strength",
-      "gender": "any",
       "unit": "раз",
       "isTime": false,
       "higherIsBetter": true,
@@ -3099,89 +1641,6 @@
       "name": "Упражнение N 12. Толчок двух гирь по длинному циклу",
       "group": "strength",
       "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": false,
-      "table": [
-        {
-          "value": 24.0,
-          "points": 18
-        },
-        {
-          "value": 22.0,
-          "points": 17
-        },
-        {
-          "value": 21.0,
-          "points": 16
-        },
-        {
-          "value": 20.0,
-          "points": 15
-        },
-        {
-          "value": 18.0,
-          "points": 14
-        },
-        {
-          "value": 98.0,
-          "points": 13
-        },
-        {
-          "value": 94.0,
-          "points": 12
-        },
-        {
-          "value": 92.0,
-          "points": 11
-        },
-        {
-          "value": 90.0,
-          "points": 10
-        },
-        {
-          "value": 88.0,
-          "points": 9
-        },
-        {
-          "value": 86.0,
-          "points": 8
-        },
-        {
-          "value": 84.0,
-          "points": 7
-        },
-        {
-          "value": 82.0,
-          "points": 6
-        },
-        {
-          "value": 80.0,
-          "points": 5
-        },
-        {
-          "value": 75.0,
-          "points": 4
-        },
-        {
-          "value": 65.0,
-          "points": 3
-        },
-        {
-          "value": 50.0,
-          "points": 2
-        },
-        {
-          "value": 40.0,
-          "points": 1
-        }
-      ]
-    },
-    {
-      "id": "ex_12_t2",
-      "name": "Упражнение N 12. Толчок двух гирь по длинному циклу (табл. 2)",
-      "group": "strength",
-      "gender": "any",
       "unit": "раз",
       "isTime": false,
       "higherIsBetter": true,
@@ -3293,8 +1752,8 @@
       ]
     },
     {
-      "id": "ex_13_t2",
-      "name": "Упражнение N 13. Комплексное упражнение (табл. 2)",
+      "id": "ex_13",
+      "name": "Упражнение N 13. Комплексное упражнение",
       "group": "strength",
       "gender": "any",
       "unit": "мин:сек",
@@ -3688,89 +2147,6 @@
       "name": "Упражнение N 14. Жим штанги лежа",
       "group": "strength",
       "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": false,
-      "table": [
-        {
-          "value": 23.0,
-          "points": 18
-        },
-        {
-          "value": 22.0,
-          "points": 17
-        },
-        {
-          "value": 21.0,
-          "points": 16
-        },
-        {
-          "value": 20.0,
-          "points": 15
-        },
-        {
-          "value": 19.0,
-          "points": 14
-        },
-        {
-          "value": 18.0,
-          "points": 13
-        },
-        {
-          "value": 17.0,
-          "points": 12
-        },
-        {
-          "value": 100.0,
-          "points": 11
-        },
-        {
-          "value": 96.0,
-          "points": 10
-        },
-        {
-          "value": 94.0,
-          "points": 9
-        },
-        {
-          "value": 90.0,
-          "points": 8
-        },
-        {
-          "value": 86.0,
-          "points": 7
-        },
-        {
-          "value": 85.0,
-          "points": 6
-        },
-        {
-          "value": 82.0,
-          "points": 5
-        },
-        {
-          "value": 77.0,
-          "points": 4
-        },
-        {
-          "value": 68.0,
-          "points": 3
-        },
-        {
-          "value": 62.0,
-          "points": 2
-        },
-        {
-          "value": 50.0,
-          "points": 1
-        }
-      ]
-    },
-    {
-      "id": "ex_14_t2",
-      "name": "Упражнение N 14. Жим штанги лежа (табл. 2)",
-      "group": "strength",
-      "gender": "any",
       "unit": "раз",
       "isTime": false,
       "higherIsBetter": true,
@@ -3902,105 +2278,6 @@
       "name": "Упражнение N 15. Становая тяга со штангой",
       "group": "strength",
       "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": false,
-      "table": [
-        {
-          "value": 26.0,
-          "points": 22
-        },
-        {
-          "value": 25.0,
-          "points": 21
-        },
-        {
-          "value": 24.0,
-          "points": 20
-        },
-        {
-          "value": 23.0,
-          "points": 19
-        },
-        {
-          "value": 22.0,
-          "points": 18
-        },
-        {
-          "value": 21.0,
-          "points": 17
-        },
-        {
-          "value": 100.0,
-          "points": 16
-        },
-        {
-          "value": 98.0,
-          "points": 15
-        },
-        {
-          "value": 96.0,
-          "points": 14
-        },
-        {
-          "value": 94.0,
-          "points": 13
-        },
-        {
-          "value": 92.0,
-          "points": 12
-        },
-        {
-          "value": 90.0,
-          "points": 11
-        },
-        {
-          "value": 88.0,
-          "points": 10
-        },
-        {
-          "value": 85.0,
-          "points": 9
-        },
-        {
-          "value": 80.0,
-          "points": 8
-        },
-        {
-          "value": 75.0,
-          "points": 7
-        },
-        {
-          "value": 70.0,
-          "points": 6
-        },
-        {
-          "value": 65.0,
-          "points": 5
-        },
-        {
-          "value": 60.0,
-          "points": 4
-        },
-        {
-          "value": 55.0,
-          "points": 3
-        },
-        {
-          "value": 50.0,
-          "points": 2
-        },
-        {
-          "value": 45.0,
-          "points": 1
-        }
-      ]
-    },
-    {
-      "id": "ex_15_t2",
-      "name": "Упражнение N 15. Становая тяга со штангой (табл. 2)",
-      "group": "strength",
-      "gender": "any",
       "unit": "раз",
       "isTime": false,
       "higherIsBetter": true,
@@ -4106,105 +2383,6 @@
     {
       "id": "ex_16",
       "name": "Упражнение N 16. Приседание со штангой",
-      "group": "strength",
-      "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": false,
-      "table": [
-        {
-          "value": 26.0,
-          "points": 22
-        },
-        {
-          "value": 25.0,
-          "points": 21
-        },
-        {
-          "value": 24.0,
-          "points": 20
-        },
-        {
-          "value": 23.0,
-          "points": 19
-        },
-        {
-          "value": 22.0,
-          "points": 18
-        },
-        {
-          "value": 21.0,
-          "points": 17
-        },
-        {
-          "value": 20.0,
-          "points": 16
-        },
-        {
-          "value": 100.0,
-          "points": 15
-        },
-        {
-          "value": 94.0,
-          "points": 14
-        },
-        {
-          "value": 92.0,
-          "points": 13
-        },
-        {
-          "value": 90.0,
-          "points": 12
-        },
-        {
-          "value": 88.0,
-          "points": 11
-        },
-        {
-          "value": 86.0,
-          "points": 10
-        },
-        {
-          "value": 84.0,
-          "points": 9
-        },
-        {
-          "value": 82.0,
-          "points": 8
-        },
-        {
-          "value": 80.0,
-          "points": 7
-        },
-        {
-          "value": 75.0,
-          "points": 6
-        },
-        {
-          "value": 70.0,
-          "points": 5
-        },
-        {
-          "value": 65.0,
-          "points": 4
-        },
-        {
-          "value": 55.0,
-          "points": 3
-        },
-        {
-          "value": 45.0,
-          "points": 2
-        },
-        {
-          "value": 35.0,
-          "points": 1
-        }
-      ]
-    },
-    {
-      "id": "ex_16_t2",
-      "name": "Упражнение N 16. Приседание со штангой (табл. 2)",
       "group": "strength",
       "gender": "any",
       "unit": "раз",
@@ -4322,8 +2500,8 @@
       ]
     },
     {
-      "id": "ex_18_t2",
-      "name": "Упражнение N 18. Бег на 100 м (табл. 2)",
+      "id": "ex_18",
+      "name": "Упражнение N 18. Бег на 100 м",
       "group": "speed",
       "gender": "any",
       "unit": "мин:сек",
@@ -4505,8 +2683,8 @@
       ]
     },
     {
-      "id": "ex_18_t3",
-      "name": "Упражнение N 18. Бег на 100 м (табл. 3)",
+      "id": "ex_18_t2",
+      "name": "Упражнение N 18. Бег на 100 м (табл. 2)",
       "group": "speed",
       "gender": "any",
       "unit": "мин:сек",
@@ -4760,8 +2938,8 @@
       ]
     },
     {
-      "id": "ex_19_t2",
-      "name": "Упражнение N 19. Челночный бег 10 x 10 м (табл. 2)",
+      "id": "ex_19",
+      "name": "Упражнение N 19. Челночный бег 10 x 10 м",
       "group": "speed",
       "gender": "any",
       "unit": "сек",
@@ -5167,8 +3345,8 @@
       ]
     },
     {
-      "id": "ex_21_t2",
-      "name": "Упражнение N 21. Плавание на 100 м вольным стилем (табл. 2)",
+      "id": "ex_21",
+      "name": "Упражнение N 21. Плавание на 100 м вольным стилем",
       "group": "speed",
       "gender": "any",
       "unit": "мин:сек",
@@ -5574,8 +3752,8 @@
       ]
     },
     {
-      "id": "ex_21_t3",
-      "name": "Упражнение N 21. Плавание на 100 м вольным стилем (табл. 3)",
+      "id": "ex_21_t2",
+      "name": "Упражнение N 21. Плавание на 100 м вольным стилем (табл. 2)",
       "group": "speed",
       "gender": "any",
       "unit": "мин:сек",
@@ -5981,8 +4159,8 @@
       ]
     },
     {
-      "id": "ex_22_t2",
-      "name": "Упражнение N 22. Плавание на 100 м способом брасс (табл. 2)",
+      "id": "ex_22",
+      "name": "Упражнение N 22. Плавание на 100 м способом брасс",
       "group": "speed",
       "gender": "any",
       "unit": "мин:сек",
@@ -6388,8 +4566,8 @@
       ]
     },
     {
-      "id": "ex_23_t2",
-      "name": "Упражнение N 23. Бег на 400 м (табл. 2)",
+      "id": "ex_23",
+      "name": "Упражнение N 23. Бег на 400 м",
       "group": "endurance",
       "gender": "any",
       "unit": "мин:сек",
@@ -6595,8 +4773,8 @@
       ]
     },
     {
-      "id": "ex_26_t2",
-      "name": "Упражнение N 26. Бег на 5 км (табл. 2)",
+      "id": "ex_26",
+      "name": "Упражнение N 26. Бег на 5 км",
       "group": "endurance",
       "gender": "any",
       "unit": "мин:сек",
@@ -6942,8 +5120,8 @@
       ]
     },
     {
-      "id": "ex_26_t3",
-      "name": "Упражнение N 26. Бег на 5 км (табл. 3)",
+      "id": "ex_26_t2",
+      "name": "Упражнение N 26. Бег на 5 км (табл. 2)",
       "group": "endurance",
       "gender": "any",
       "unit": "мин:сек",
@@ -7349,8 +5527,8 @@
       ]
     },
     {
-      "id": "ex_26_t4",
-      "name": "Упражнение N 26. Бег на 5 км (табл. 4)",
+      "id": "ex_26_t3",
+      "name": "Упражнение N 26. Бег на 5 км (табл. 3)",
       "group": "endurance",
       "gender": "any",
       "unit": "мин:сек",
@@ -7756,8 +5934,8 @@
       ]
     },
     {
-      "id": "ex_27_t2",
-      "name": "Упражнение N 27. Лыжная гонка на 5 км (табл. 2)",
+      "id": "ex_27",
+      "name": "Упражнение N 27. Лыжная гонка на 5 км",
       "group": "endurance",
       "gender": "any",
       "unit": "мин:сек",
@@ -8163,8 +6341,8 @@
       ]
     },
     {
-      "id": "ex_28_t2",
-      "name": "Упражнение N 28. Плавание на 500 м вольным стилем (табл. 2)",
+      "id": "ex_28",
+      "name": "Упражнение N 28. Плавание на 500 м вольным стилем",
       "group": "endurance",
       "gender": "any",
       "unit": "мин:сек",
@@ -8570,8 +6748,8 @@
       ]
     },
     {
-      "id": "ex_29_t2",
-      "name": "Упражнение N 29. Восхождение на платформу (тумбу) (табл. 2)",
+      "id": "ex_29",
+      "name": "Упражнение N 29. Восхождение на платформу (тумбу)",
       "group": "endurance",
       "gender": "any",
       "unit": "мин:сек",
@@ -8977,8 +7155,8 @@
       ]
     },
     {
-      "id": "ex_30_t2",
-      "name": "Упражнение N 30. Комплексное упражнение на ловкость (табл. 2)",
+      "id": "ex_30",
+      "name": "Упражнение N 30. Комплексное упражнение на ловкость",
       "group": "agility",
       "gender": "any",
       "unit": "сек",
@@ -9306,177 +7484,6 @@
     {
       "id": "ex_31",
       "name": "Упражнение N 31. Прыжки со скакалкой",
-      "group": "agility",
-      "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": true,
-      "table": [
-        {
-          "value": 40.0,
-          "points": 120
-        },
-        {
-          "value": 39.0,
-          "points": 119
-        },
-        {
-          "value": 38.0,
-          "points": 118
-        },
-        {
-          "value": 37.0,
-          "points": 117
-        },
-        {
-          "value": 36.0,
-          "points": 116
-        },
-        {
-          "value": 35.0,
-          "points": 115
-        },
-        {
-          "value": 34.0,
-          "points": 114
-        },
-        {
-          "value": 33.0,
-          "points": 113
-        },
-        {
-          "value": 32.0,
-          "points": 112
-        },
-        {
-          "value": 31.0,
-          "points": 111
-        },
-        {
-          "value": 30.0,
-          "points": 110
-        },
-        {
-          "value": 29.0,
-          "points": 109
-        },
-        {
-          "value": 28.0,
-          "points": 108
-        },
-        {
-          "value": 27.0,
-          "points": 107
-        },
-        {
-          "value": 26.0,
-          "points": 106
-        },
-        {
-          "value": 25.0,
-          "points": 105
-        },
-        {
-          "value": 24.0,
-          "points": 104
-        },
-        {
-          "value": 23.0,
-          "points": 103
-        },
-        {
-          "value": 22.0,
-          "points": 102
-        },
-        {
-          "value": 21.0,
-          "points": 101
-        },
-        {
-          "value": 20.0,
-          "points": 100
-        },
-        {
-          "value": 19.0,
-          "points": 99
-        },
-        {
-          "value": 18.0,
-          "points": 98
-        },
-        {
-          "value": 17.0,
-          "points": 97
-        },
-        {
-          "value": 16.0,
-          "points": 96
-        },
-        {
-          "value": 15.0,
-          "points": 95
-        },
-        {
-          "value": 14.0,
-          "points": 94
-        },
-        {
-          "value": 13.0,
-          "points": 93
-        },
-        {
-          "value": 12.0,
-          "points": 92
-        },
-        {
-          "value": 11.0,
-          "points": 91
-        },
-        {
-          "value": 10.0,
-          "points": 90
-        },
-        {
-          "value": 9.0,
-          "points": 89
-        },
-        {
-          "value": 8.0,
-          "points": 88
-        },
-        {
-          "value": 7.0,
-          "points": 87
-        },
-        {
-          "value": 6.0,
-          "points": 86
-        },
-        {
-          "value": 5.0,
-          "points": 85
-        },
-        {
-          "value": 4.0,
-          "points": 84
-        },
-        {
-          "value": 3.0,
-          "points": 83
-        },
-        {
-          "value": 2.0,
-          "points": 82
-        },
-        {
-          "value": 1.0,
-          "points": 81
-        }
-      ]
-    },
-    {
-      "id": "ex_31_t2",
-      "name": "Упражнение N 31. Прыжки со скакалкой (табл. 2)",
       "group": "agility",
       "gender": "any",
       "unit": "раз",
@@ -9886,8 +7893,8 @@
       ]
     },
     {
-      "id": "ex_32_t2",
-      "name": "Упражнение N 32. Передвижение по узкой опоре (бревну) (табл. 2)",
+      "id": "ex_32",
+      "name": "Упражнение N 32. Передвижение по узкой опоре (бревну)",
       "group": "agility",
       "gender": "any",
       "unit": "сек",
@@ -9997,8 +8004,8 @@
       ]
     },
     {
-      "id": "ex_36_t2",
-      "name": "Упражнение N 36. Контрольное упражнение с баскетбольным мячом (табл. 2)",
+      "id": "ex_36",
+      "name": "Упражнение N 36. Контрольное упражнение с баскетбольным мячом",
       "group": "agility",
       "gender": "any",
       "unit": "сек",
@@ -10404,8 +8411,8 @@
       ]
     },
     {
-      "id": "ex_37_t2",
-      "name": "Упражнение N 37. Контрольное упражнение с мини-футбольным мячом (табл. 2)",
+      "id": "ex_37",
+      "name": "Упражнение N 37. Контрольное упражнение с мини-футбольным мячом",
       "group": "agility",
       "gender": "any",
       "unit": "сек",
@@ -10815,37 +8822,6 @@
       "name": "Упражнение N 38. Контрольное упражнение с волейбольным мячом",
       "group": "agility",
       "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": true,
-      "table": [
-        {
-          "value": 10.0,
-          "points": 9
-        },
-        {
-          "value": 8.0,
-          "points": 7
-        },
-        {
-          "value": 6.0,
-          "points": 5
-        },
-        {
-          "value": 4.0,
-          "points": 3
-        },
-        {
-          "value": 2.0,
-          "points": 1
-        }
-      ]
-    },
-    {
-      "id": "ex_38_t2",
-      "name": "Упражнение N 38. Контрольное упражнение с волейбольным мячом (табл. 2)",
-      "group": "agility",
-      "gender": "any",
       "unit": "сек",
       "isTime": false,
       "higherIsBetter": false,
@@ -11249,8 +9225,8 @@
       ]
     },
     {
-      "id": "ex_39_t2",
-      "name": "Упражнение N 39. Бег на 60 м с грузом (табл. 2)",
+      "id": "ex_39",
+      "name": "Упражнение N 39. Бег на 60 м с грузом",
       "group": "special",
       "gender": "any",
       "unit": "сек",
@@ -11364,8 +9340,8 @@
       ]
     },
     {
-      "id": "ex_40_t2",
-      "name": "Упражнение N 40. Бег на 60 м в экипировке с автоматом (табл. 2)",
+      "id": "ex_40",
+      "name": "Упражнение N 40. Бег на 60 м в экипировке с автоматом",
       "group": "special",
       "gender": "any",
       "unit": "сек",
@@ -11479,8 +9455,8 @@
       ]
     },
     {
-      "id": "ex_41_t2",
-      "name": "Упражнение N 41. Челночный бег 4 x 100 м с оружием (табл. 2)",
+      "id": "ex_41",
+      "name": "Упражнение N 41. Челночный бег 4 x 100 м с оружием",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -11678,8 +9654,8 @@
       ]
     },
     {
-      "id": "ex_42_t2",
-      "name": "Упражнение N 42. Бег на 800 м с оружием (табл. 2)",
+      "id": "ex_42",
+      "name": "Упражнение N 42. Бег на 800 м с оружием",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -11965,8 +9941,8 @@
       ]
     },
     {
-      "id": "ex_43_t2",
-      "name": "Упражнение N 43. Марш-бросок на 5 км (табл. 2)",
+      "id": "ex_43",
+      "name": "Упражнение N 43. Марш-бросок на 5 км",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -12356,8 +10332,8 @@
       ]
     },
     {
-      "id": "ex_44_t2",
-      "name": "Упражнение N 44. Марш-бросок на лыжах на 5 км (табл. 2)",
+      "id": "ex_44",
+      "name": "Упражнение N 44. Марш-бросок на лыжах на 5 км",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -12747,8 +10723,8 @@
       ]
     },
     {
-      "id": "ex_45_t3",
-      "name": "Упражнение N 45. Общее контрольное упражнение на единой полосе препятствий (табл. 3)",
+      "id": "ex_45_t2",
+      "name": "Упражнение N 45. Общее контрольное упражнение на единой полосе препятствий (табл. 2)",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -12966,8 +10942,8 @@
       ]
     },
     {
-      "id": "ex_46_t3",
-      "name": "Упражнение N 46. Специальное контрольное упражнение для курсантов образовательных организаций, готовящих специалистов для подразделений и воинских частей Сухопутных войск (кроме танковых, зенитных ракетных, инженерных и самоходных артиллерийских воинских частей, танковых подразделений мотострелковых воинских частей), морской пехоты (табл. 3)",
+      "id": "ex_46_t2",
+      "name": "Упражнение N 46. Специальное контрольное упражнение для курсантов образовательных организаций, готовящих специалистов для подразделений и воинских частей Сухопутных войск (кроме танковых, зенитных ракетных, инженерных и самоходных артиллерийских воинских частей, танковых подразделений мотострелковых воинских частей), морской пехоты (табл. 2)",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -13349,8 +11325,8 @@
       ]
     },
     {
-      "id": "ex_47_t3",
-      "name": "Упражнение N 47 Специальное контрольное упражнение для курсантов образовательных организаций, готовящих специалистов для танковых, зенитных ракетных, ракетных, инженерных и самоходных артиллерийских воинских частей, танковых подразделений мотострелковых воинских частей (табл. 3)",
+      "id": "ex_47_t2",
+      "name": "Упражнение N 47 Специальное контрольное упражнение для курсантов образовательных организаций, готовящих специалистов для танковых, зенитных ракетных, ракетных, инженерных и самоходных артиллерийских воинских частей, танковых подразделений мотострелковых воинских частей (табл. 2)",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -13732,8 +11708,8 @@
       ]
     },
     {
-      "id": "ex_48_t3",
-      "name": "Упражнение N 48. Специальное контрольное упражнение для военнослужащих Воздушно-десантных войск (табл. 3)",
+      "id": "ex_48_t2",
+      "name": "Упражнение N 48. Специальное контрольное упражнение для военнослужащих Воздушно-десантных войск (табл. 2)",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -14115,8 +12091,8 @@
       ]
     },
     {
-      "id": "ex_49_t3",
-      "name": "Упражнение N 49. Специальное контрольное упражнение для военнослужащих надводных кораблей и подводных лодок, курсантов образовательных организаций (учебных воинских частей), готовящих специалистов для надводных кораблей и подводных лодок (табл. 3)",
+      "id": "ex_49_t2",
+      "name": "Упражнение N 49. Специальное контрольное упражнение для военнослужащих надводных кораблей и подводных лодок, курсантов образовательных организаций (учебных воинских частей), готовящих специалистов для надводных кораблей и подводных лодок (табл. 2)",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -14498,8 +12474,8 @@
       ]
     },
     {
-      "id": "ex_50_t3",
-      "name": "Упражнение N 50. Специальное контрольное упражнение для военнослужащих горных подразделений (табл. 3)",
+      "id": "ex_50_t2",
+      "name": "Упражнение N 50. Специальное контрольное упражнение для военнослужащих горных подразделений (табл. 2)",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -14881,8 +12857,8 @@
       ]
     },
     {
-      "id": "ex_51_t3",
-      "name": "Упражнение N 51. Общее контрольное упражнение на специальной полосе препятствий для военнослужащих (табл. 3)",
+      "id": "ex_51_t2",
+      "name": "Упражнение N 51. Общее контрольное упражнение на специальной полосе препятствий для военнослужащих (табл. 2)",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -15152,8 +13128,8 @@
       ]
     },
     {
-      "id": "ex_52_t3",
-      "name": "Упражнение N 52. Общее контрольное упражнение на специальной морской полосе препятствий для военнослужащих (табл. 3)",
+      "id": "ex_52_t2",
+      "name": "Упражнение N 52. Общее контрольное упражнение на специальной морской полосе препятствий для военнослужащих (табл. 2)",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -15535,8 +13511,8 @@
       ]
     },
     {
-      "id": "ex_56_t2",
-      "name": "Упражнение N 56. Плавание в обмундировании с оружием на 50 м (табл. 2)",
+      "id": "ex_56",
+      "name": "Упражнение N 56. Плавание в обмундировании с оружием на 50 м",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -15670,8 +13646,8 @@
       ]
     },
     {
-      "id": "ex_57_t2",
-      "name": "Упражнение N 57. Плавание в обмундировании с оружием на 100 м (табл. 2)",
+      "id": "ex_57",
+      "name": "Упражнение N 57. Плавание в обмундировании с оружием на 100 м",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -16054,133 +14030,6 @@
       "higherIsBetter": true,
       "table": [
         {
-          "value": 100.0,
-          "points": 40
-        },
-        {
-          "value": 99.0,
-          "points": 39
-        },
-        {
-          "value": 98.0,
-          "points": 38
-        },
-        {
-          "value": 97.0,
-          "points": 37
-        },
-        {
-          "value": 96.0,
-          "points": 36
-        },
-        {
-          "value": 95.0,
-          "points": 35
-        },
-        {
-          "value": 94.0,
-          "points": 34
-        },
-        {
-          "value": 93.0,
-          "points": 33
-        },
-        {
-          "value": 92.0,
-          "points": 32
-        },
-        {
-          "value": 91.0,
-          "points": 31
-        },
-        {
-          "value": 90.0,
-          "points": 30
-        },
-        {
-          "value": 86.0,
-          "points": 29
-        },
-        {
-          "value": 82.0,
-          "points": 28
-        },
-        {
-          "value": 78.0,
-          "points": 27
-        },
-        {
-          "value": 74.0,
-          "points": 26
-        },
-        {
-          "value": 70.0,
-          "points": 25
-        },
-        {
-          "value": 64.0,
-          "points": 24
-        },
-        {
-          "value": 55.0,
-          "points": 23
-        },
-        {
-          "value": 50.0,
-          "points": 22
-        },
-        {
-          "value": 45.0,
-          "points": 21
-        },
-        {
-          "value": 38.0,
-          "points": 20
-        },
-        {
-          "value": 32.0,
-          "points": 19
-        },
-        {
-          "value": 28.0,
-          "points": 18
-        },
-        {
-          "value": 25.0,
-          "points": 17
-        },
-        {
-          "value": 23.0,
-          "points": 16
-        },
-        {
-          "value": 20.0,
-          "points": 15
-        },
-        {
-          "value": 16.0,
-          "points": 14
-        },
-        {
-          "value": 13.0,
-          "points": 13
-        },
-        {
-          "value": 8.0,
-          "points": 12
-        }
-      ]
-    },
-    {
-      "id": "ex_58_t2",
-      "name": "Упражнение N 58. Ныряние в длину в форме (табл. 2)",
-      "group": "special",
-      "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": true,
-      "table": [
-        {
           "value": 40.0,
           "points": 100
         },
@@ -16299,8 +14148,8 @@
       ]
     },
     {
-      "id": "ex_59_t2",
-      "name": "Упражнение N 59. Бег на 3 км со стрельбой и метанием гранат (табл. 2)",
+      "id": "ex_59",
+      "name": "Упражнение N 59. Бег на 3 км со стрельбой и метанием гранат",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -16674,8 +14523,8 @@
       ]
     },
     {
-      "id": "ex_60_t2",
-      "name": "Упражнение N 60. Бег с преодолением полосы препятствий (табл. 2)",
+      "id": "ex_60",
+      "name": "Упражнение N 60. Бег с преодолением полосы препятствий",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -17057,8 +14906,8 @@
       ]
     },
     {
-      "id": "ex_61_t2",
-      "name": "Упражнение N 61. Комплексное упражнение Квадрат (табл. 2)",
+      "id": "ex_61",
+      "name": "Упражнение N 61. Комплексное упражнение Квадрат",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -17152,8 +15001,8 @@
       ]
     },
     {
-      "id": "ex_62_t2",
-      "name": "Упражнение N 62. Упражнение на стационарном гимнастическом колесе (табл. 2)",
+      "id": "ex_62",
+      "name": "Упражнение N 62. Упражнение на стационарном гимнастическом колесе",
       "group": "special",
       "gender": "any",
       "unit": "сек",
@@ -17539,125 +15388,6 @@
       "name": "Упражнение N 63. Упражнение на подвижном гимнастическом колесе",
       "group": "special",
       "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": true,
-      "table": [
-        {
-          "value": 100.0,
-          "points": 30
-        },
-        {
-          "value": 97.0,
-          "points": 29
-        },
-        {
-          "value": 93.0,
-          "points": 28
-        },
-        {
-          "value": 89.0,
-          "points": 27
-        },
-        {
-          "value": 84.0,
-          "points": 26
-        },
-        {
-          "value": 80.0,
-          "points": 25
-        },
-        {
-          "value": 77.0,
-          "points": 24
-        },
-        {
-          "value": 73.0,
-          "points": 23
-        },
-        {
-          "value": 69.0,
-          "points": 22
-        },
-        {
-          "value": 64.0,
-          "points": 21
-        },
-        {
-          "value": 60.0,
-          "points": 20
-        },
-        {
-          "value": 57.0,
-          "points": 19
-        },
-        {
-          "value": 53.0,
-          "points": 18
-        },
-        {
-          "value": 49.0,
-          "points": 17
-        },
-        {
-          "value": 44.0,
-          "points": 16
-        },
-        {
-          "value": 40.0,
-          "points": 15
-        },
-        {
-          "value": 37.0,
-          "points": 14
-        },
-        {
-          "value": 33.0,
-          "points": 13
-        },
-        {
-          "value": 29.0,
-          "points": 12
-        },
-        {
-          "value": 24.0,
-          "points": 11
-        },
-        {
-          "value": 20.0,
-          "points": 10
-        },
-        {
-          "value": 18.0,
-          "points": 9
-        },
-        {
-          "value": 16.0,
-          "points": 8
-        },
-        {
-          "value": 14.0,
-          "points": 7
-        },
-        {
-          "value": 12.0,
-          "points": 6
-        },
-        {
-          "value": 10.0,
-          "points": 5
-        },
-        {
-          "value": 8.0,
-          "points": 4
-        }
-      ]
-    },
-    {
-      "id": "ex_63_t2",
-      "name": "Упражнение N 63. Упражнение на подвижном гимнастическом колесе (табл. 2)",
-      "group": "special",
-      "gender": "any",
       "unit": "раз",
       "isTime": false,
       "higherIsBetter": true,
@@ -17773,8 +15503,8 @@
       ]
     },
     {
-      "id": "ex_64_t2",
-      "name": "Упражнение N 64. Упражнение на лопинге (табл. 2)",
+      "id": "ex_64",
+      "name": "Упражнение N 64. Упражнение на лопинге",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -17984,145 +15714,6 @@
       "name": "Упражнение N 66. Поднимание ящика для боеприпасов",
       "group": "special",
       "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": true,
-      "table": [
-        {
-          "value": 100.0,
-          "points": 32
-        },
-        {
-          "value": 96.0,
-          "points": 31
-        },
-        {
-          "value": 93.0,
-          "points": 30
-        },
-        {
-          "value": 90.0,
-          "points": 29
-        },
-        {
-          "value": 87.0,
-          "points": 28
-        },
-        {
-          "value": 84.0,
-          "points": 27
-        },
-        {
-          "value": 81.0,
-          "points": 26
-        },
-        {
-          "value": 78.0,
-          "points": 25
-        },
-        {
-          "value": 75.0,
-          "points": 24
-        },
-        {
-          "value": 72.0,
-          "points": 23
-        },
-        {
-          "value": 69.0,
-          "points": 22
-        },
-        {
-          "value": 66.0,
-          "points": 21
-        },
-        {
-          "value": 63.0,
-          "points": 20
-        },
-        {
-          "value": 60.0,
-          "points": 19
-        },
-        {
-          "value": 57.0,
-          "points": 18
-        },
-        {
-          "value": 54.0,
-          "points": 17
-        },
-        {
-          "value": 51.0,
-          "points": 16
-        },
-        {
-          "value": 48.0,
-          "points": 15
-        },
-        {
-          "value": 45.0,
-          "points": 14
-        },
-        {
-          "value": 42.0,
-          "points": 13
-        },
-        {
-          "value": 39.0,
-          "points": 12
-        },
-        {
-          "value": 36.0,
-          "points": 11
-        },
-        {
-          "value": 33.0,
-          "points": 10
-        },
-        {
-          "value": 30.0,
-          "points": 9
-        },
-        {
-          "value": 27.0,
-          "points": 8
-        },
-        {
-          "value": 24.0,
-          "points": 7
-        },
-        {
-          "value": 21.0,
-          "points": 6
-        },
-        {
-          "value": 18.0,
-          "points": 5
-        },
-        {
-          "value": 15.0,
-          "points": 4
-        },
-        {
-          "value": 13.0,
-          "points": 3
-        },
-        {
-          "value": 11.0,
-          "points": 2
-        },
-        {
-          "value": 9.0,
-          "points": 1
-        }
-      ]
-    },
-    {
-      "id": "ex_66_t2",
-      "name": "Упражнение N 66. Поднимание ящика для боеприпасов (табл. 2)",
-      "group": "special",
-      "gender": "any",
       "unit": "раз",
       "isTime": false,
       "higherIsBetter": true,
@@ -18258,8 +15849,8 @@
       ]
     },
     {
-      "id": "ex_67_t2",
-      "name": "Упражнение N 67. Упор лежа на предплечьях (табл. 2)",
+      "id": "ex_67",
+      "name": "Упражнение N 67. Упор лежа на предплечьях",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -18445,125 +16036,6 @@
       "name": "Упражнение N 68. Метание гранаты на дальность с места",
       "group": "special",
       "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
-      "higherIsBetter": true,
-      "table": [
-        {
-          "value": 100.0,
-          "points": 46
-        },
-        {
-          "value": 99.0,
-          "points": 45
-        },
-        {
-          "value": 98.0,
-          "points": 44
-        },
-        {
-          "value": 97.0,
-          "points": 43
-        },
-        {
-          "value": 96.0,
-          "points": 42
-        },
-        {
-          "value": 95.0,
-          "points": 41
-        },
-        {
-          "value": 93.0,
-          "points": 40
-        },
-        {
-          "value": 91.0,
-          "points": 39
-        },
-        {
-          "value": 89.0,
-          "points": 38
-        },
-        {
-          "value": 86.0,
-          "points": 37
-        },
-        {
-          "value": 83.0,
-          "points": 36
-        },
-        {
-          "value": 80.0,
-          "points": 35
-        },
-        {
-          "value": 76.0,
-          "points": 34
-        },
-        {
-          "value": 71.0,
-          "points": 33
-        },
-        {
-          "value": 65.0,
-          "points": 32
-        },
-        {
-          "value": 62.0,
-          "points": 31
-        },
-        {
-          "value": 58.0,
-          "points": 30
-        },
-        {
-          "value": 55.0,
-          "points": 29
-        },
-        {
-          "value": 50.0,
-          "points": 28
-        },
-        {
-          "value": 44.0,
-          "points": 27
-        },
-        {
-          "value": 38.0,
-          "points": 26
-        },
-        {
-          "value": 32.0,
-          "points": 25
-        },
-        {
-          "value": 26.0,
-          "points": 24
-        },
-        {
-          "value": 22.0,
-          "points": 23
-        },
-        {
-          "value": 18.0,
-          "points": 22
-        },
-        {
-          "value": 14.0,
-          "points": 21
-        },
-        {
-          "value": 10.0,
-          "points": 20
-        }
-      ]
-    },
-    {
-      "id": "ex_68_t2",
-      "name": "Упражнение N 68. Метание гранаты на дальность с места (табл. 2)",
-      "group": "special",
-      "gender": "any",
       "unit": "раз",
       "isTime": false,
       "higherIsBetter": true,
@@ -18679,8 +16151,8 @@
       ]
     },
     {
-      "id": "ex_70_t2",
-      "name": "Упражнение N 70. Вис на перекладине (табл. 2)",
+      "id": "ex_70",
+      "name": "Упражнение N 70. Вис на перекладине",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
