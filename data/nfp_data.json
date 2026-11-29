@@ -1262,8 +1262,566 @@
       ]
     },
     {
-      "id": "ex_10",
-      "name": "Упражнение N 10. Рывок гири",
+      "id": "ex_10_s1",
+      "name": "Упражнение N 10. Рывок гири (женщины, 60 кг, мужчины, 70 кг)",
+      "group": "strength",
+      "gender": "any",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 65.0,
+          "points": 100
+        },
+        {
+          "value": 64.0,
+          "points": 98
+        },
+        {
+          "value": 63.0,
+          "points": 96
+        },
+        {
+          "value": 62.0,
+          "points": 94
+        },
+        {
+          "value": 61.0,
+          "points": 92
+        },
+        {
+          "value": 60.0,
+          "points": 90
+        },
+        {
+          "value": 59.0,
+          "points": 88
+        },
+        {
+          "value": 58.0,
+          "points": 86
+        },
+        {
+          "value": 57.0,
+          "points": 84
+        },
+        {
+          "value": 56.0,
+          "points": 82
+        },
+        {
+          "value": 55.0,
+          "points": 80
+        },
+        {
+          "value": 54.0,
+          "points": 78
+        },
+        {
+          "value": 53.0,
+          "points": 76
+        },
+        {
+          "value": 52.0,
+          "points": 74
+        },
+        {
+          "value": 51.0,
+          "points": 72
+        },
+        {
+          "value": 50.0,
+          "points": 70
+        },
+        {
+          "value": 49.0,
+          "points": 68
+        },
+        {
+          "value": 48.0,
+          "points": 66
+        },
+        {
+          "value": 47.0,
+          "points": 64
+        },
+        {
+          "value": 46.0,
+          "points": 62
+        },
+        {
+          "value": 45.0,
+          "points": 60
+        },
+        {
+          "value": 44.0,
+          "points": 58
+        },
+        {
+          "value": 43.0,
+          "points": 56
+        },
+        {
+          "value": 42.0,
+          "points": 53
+        },
+        {
+          "value": 41.0,
+          "points": 50
+        },
+        {
+          "value": 40.0,
+          "points": 47
+        },
+        {
+          "value": 39.0,
+          "points": 45
+        },
+        {
+          "value": 38.0,
+          "points": 43
+        },
+        {
+          "value": 37.0,
+          "points": 41
+        },
+        {
+          "value": 36.0,
+          "points": 40
+        },
+        {
+          "value": 35.0,
+          "points": 39
+        },
+        {
+          "value": 34.0,
+          "points": 38
+        },
+        {
+          "value": 33.0,
+          "points": 37
+        },
+        {
+          "value": 32.0,
+          "points": 36
+        },
+        {
+          "value": 31.0,
+          "points": 35
+        },
+        {
+          "value": 30.0,
+          "points": 34
+        },
+        {
+          "value": 29.0,
+          "points": 33
+        },
+        {
+          "value": 28.0,
+          "points": 32
+        },
+        {
+          "value": 27.0,
+          "points": 31
+        },
+        {
+          "value": 26.0,
+          "points": 30
+        },
+        {
+          "value": 25.0,
+          "points": 29
+        },
+        {
+          "value": 24.0,
+          "points": 28
+        },
+        {
+          "value": 23.0,
+          "points": 27
+        },
+        {
+          "value": 22.0,
+          "points": 26
+        },
+        {
+          "value": 21.0,
+          "points": 25
+        },
+        {
+          "value": 20.0,
+          "points": 24
+        },
+        {
+          "value": 19.0,
+          "points": 23
+        },
+        {
+          "value": 18.0,
+          "points": 22
+        },
+        {
+          "value": 17.0,
+          "points": 21
+        },
+        {
+          "value": 16.0,
+          "points": 20
+        },
+        {
+          "value": 15.0,
+          "points": 19
+        },
+        {
+          "value": 14.0,
+          "points": 18
+        },
+        {
+          "value": 13.0,
+          "points": 17
+        },
+        {
+          "value": 12.0,
+          "points": 16
+        },
+        {
+          "value": 11.0,
+          "points": 15
+        },
+        {
+          "value": 10.0,
+          "points": 14
+        },
+        {
+          "value": 9.0,
+          "points": 13
+        },
+        {
+          "value": 8.0,
+          "points": 12
+        },
+        {
+          "value": 7.0,
+          "points": 10
+        },
+        {
+          "value": 6.0,
+          "points": 8
+        },
+        {
+          "value": 5.0,
+          "points": 7
+        },
+        {
+          "value": 4.0,
+          "points": 6
+        },
+        {
+          "value": 3.0,
+          "points": 5
+        },
+        {
+          "value": 2.0,
+          "points": 4
+        },
+        {
+          "value": 1.0,
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "ex_10_s2",
+      "name": "Упражнение N 10. Рывок гири (женщины, 70 кг, мужчины, 80 кг)",
+      "group": "strength",
+      "gender": "any",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 75.0,
+          "points": 100
+        },
+        {
+          "value": 74.0,
+          "points": 98
+        },
+        {
+          "value": 73.0,
+          "points": 96
+        },
+        {
+          "value": 72.0,
+          "points": 94
+        },
+        {
+          "value": 71.0,
+          "points": 92
+        },
+        {
+          "value": 70.0,
+          "points": 90
+        },
+        {
+          "value": 69.0,
+          "points": 88
+        },
+        {
+          "value": 68.0,
+          "points": 86
+        },
+        {
+          "value": 67.0,
+          "points": 84
+        },
+        {
+          "value": 66.0,
+          "points": 82
+        },
+        {
+          "value": 65.0,
+          "points": 80
+        },
+        {
+          "value": 64.0,
+          "points": 78
+        },
+        {
+          "value": 63.0,
+          "points": 76
+        },
+        {
+          "value": 62.0,
+          "points": 74
+        },
+        {
+          "value": 61.0,
+          "points": 72
+        },
+        {
+          "value": 60.0,
+          "points": 70
+        },
+        {
+          "value": 59.0,
+          "points": 68
+        },
+        {
+          "value": 58.0,
+          "points": 66
+        },
+        {
+          "value": 57.0,
+          "points": 64
+        },
+        {
+          "value": 56.0,
+          "points": 62
+        },
+        {
+          "value": 55.0,
+          "points": 60
+        },
+        {
+          "value": 54.0,
+          "points": 58
+        },
+        {
+          "value": 53.0,
+          "points": 56
+        },
+        {
+          "value": 52.0,
+          "points": 53
+        },
+        {
+          "value": 51.0,
+          "points": 50
+        },
+        {
+          "value": 50.0,
+          "points": 47
+        },
+        {
+          "value": 49.0,
+          "points": 45
+        },
+        {
+          "value": 48.0,
+          "points": 43
+        },
+        {
+          "value": 47.0,
+          "points": 41
+        },
+        {
+          "value": 46.0,
+          "points": 40
+        },
+        {
+          "value": 45.0,
+          "points": 39
+        },
+        {
+          "value": 44.0,
+          "points": 38
+        },
+        {
+          "value": 43.0,
+          "points": 37
+        },
+        {
+          "value": 42.0,
+          "points": 36
+        },
+        {
+          "value": 41.0,
+          "points": 35
+        },
+        {
+          "value": 40.0,
+          "points": 34
+        },
+        {
+          "value": 39.0,
+          "points": 33
+        },
+        {
+          "value": 38.0,
+          "points": 32
+        },
+        {
+          "value": 37.0,
+          "points": 31
+        },
+        {
+          "value": 36.0,
+          "points": 30
+        },
+        {
+          "value": 35.0,
+          "points": 29
+        },
+        {
+          "value": 34.0,
+          "points": 28
+        },
+        {
+          "value": 33.0,
+          "points": 27
+        },
+        {
+          "value": 32.0,
+          "points": 26
+        },
+        {
+          "value": 31.0,
+          "points": 25
+        },
+        {
+          "value": 30.0,
+          "points": 24
+        },
+        {
+          "value": 29.0,
+          "points": 23
+        },
+        {
+          "value": 28.0,
+          "points": 22
+        },
+        {
+          "value": 27.0,
+          "points": 21
+        },
+        {
+          "value": 26.0,
+          "points": 20
+        },
+        {
+          "value": 25.0,
+          "points": 19
+        },
+        {
+          "value": 24.0,
+          "points": 18
+        },
+        {
+          "value": 23.0,
+          "points": 17
+        },
+        {
+          "value": 22.0,
+          "points": 16
+        },
+        {
+          "value": 21.0,
+          "points": 15
+        },
+        {
+          "value": 20.0,
+          "points": 14
+        },
+        {
+          "value": 19.0,
+          "points": 13
+        },
+        {
+          "value": 18.0,
+          "points": 12
+        },
+        {
+          "value": 17.0,
+          "points": 11
+        },
+        {
+          "value": 16.0,
+          "points": 10
+        },
+        {
+          "value": 15.0,
+          "points": 9
+        },
+        {
+          "value": 14.0,
+          "points": 8
+        },
+        {
+          "value": 13.0,
+          "points": 7
+        },
+        {
+          "value": 12.0,
+          "points": 6
+        },
+        {
+          "value": 11.0,
+          "points": 5
+        },
+        {
+          "value": 10.0,
+          "points": 4
+        },
+        {
+          "value": 9.0,
+          "points": 3
+        },
+        {
+          "value": 8.0,
+          "points": 2
+        },
+        {
+          "value": 7.0,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "ex_10_s3",
+      "name": "Упражнение N 10. Рывок гири (женщины, 70+ кг, мужчины, 80+ кг)",
       "group": "strength",
       "gender": "any",
       "unit": "раз",
@@ -1549,8 +2107,210 @@
       ]
     },
     {
-      "id": "ex_11",
-      "name": "Упражнение N 11. Толчок двух гирь",
+      "id": "ex_11_s1",
+      "name": "Упражнение N 11. Толчок двух гирь (женщины, 60 кг, мужчины, 70 кг)",
+      "group": "strength",
+      "gender": "any",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 22.0,
+          "points": 100
+        },
+        {
+          "value": 21.0,
+          "points": 98
+        },
+        {
+          "value": 20.0,
+          "points": 96
+        },
+        {
+          "value": 19.0,
+          "points": 94
+        },
+        {
+          "value": 18.0,
+          "points": 92
+        },
+        {
+          "value": 17.0,
+          "points": 90
+        },
+        {
+          "value": 16.0,
+          "points": 88
+        },
+        {
+          "value": 15.0,
+          "points": 85
+        },
+        {
+          "value": 14.0,
+          "points": 80
+        },
+        {
+          "value": 13.0,
+          "points": 75
+        },
+        {
+          "value": 12.0,
+          "points": 70
+        },
+        {
+          "value": 11.0,
+          "points": 65
+        },
+        {
+          "value": 10.0,
+          "points": 60
+        },
+        {
+          "value": 9.0,
+          "points": 55
+        },
+        {
+          "value": 8.0,
+          "points": 50
+        },
+        {
+          "value": 7.0,
+          "points": 45
+        },
+        {
+          "value": 6.0,
+          "points": 40
+        },
+        {
+          "value": 5.0,
+          "points": 30
+        },
+        {
+          "value": 4.0,
+          "points": 22
+        },
+        {
+          "value": 3.0,
+          "points": 16
+        },
+        {
+          "value": 2.0,
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "ex_11_s2",
+      "name": "Упражнение N 11. Толчок двух гирь (женщины, 70 кг, мужчины, 80 кг)",
+      "group": "strength",
+      "gender": "any",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 26.0,
+          "points": 100
+        },
+        {
+          "value": 25.0,
+          "points": 98
+        },
+        {
+          "value": 24.0,
+          "points": 96
+        },
+        {
+          "value": 23.0,
+          "points": 94
+        },
+        {
+          "value": 22.0,
+          "points": 92
+        },
+        {
+          "value": 21.0,
+          "points": 90
+        },
+        {
+          "value": 20.0,
+          "points": 88
+        },
+        {
+          "value": 19.0,
+          "points": 85
+        },
+        {
+          "value": 18.0,
+          "points": 80
+        },
+        {
+          "value": 17.0,
+          "points": 75
+        },
+        {
+          "value": 16.0,
+          "points": 70
+        },
+        {
+          "value": 15.0,
+          "points": 65
+        },
+        {
+          "value": 14.0,
+          "points": 60
+        },
+        {
+          "value": 13.0,
+          "points": 55
+        },
+        {
+          "value": 12.0,
+          "points": 50
+        },
+        {
+          "value": 11.0,
+          "points": 45
+        },
+        {
+          "value": 10.0,
+          "points": 40
+        },
+        {
+          "value": 9.0,
+          "points": 35
+        },
+        {
+          "value": 8.0,
+          "points": 30
+        },
+        {
+          "value": 7.0,
+          "points": 26
+        },
+        {
+          "value": 6.0,
+          "points": 22
+        },
+        {
+          "value": 5.0,
+          "points": 20
+        },
+        {
+          "value": 4.0,
+          "points": 16
+        },
+        {
+          "value": 3.0,
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "ex_11_s3",
+      "name": "Упражнение N 11. Толчок двух гирь (женщины, 70+ кг, мужчины, 80+ кг)",
       "group": "strength",
       "gender": "any",
       "unit": "раз",
@@ -1668,8 +2428,194 @@
       ]
     },
     {
-      "id": "ex_12",
-      "name": "Упражнение N 12. Толчок двух гирь по длинному циклу",
+      "id": "ex_12_s1",
+      "name": "Упражнение N 12. Толчок двух гирь по длинному циклу (женщины, 60 кг, мужчины, 70 кг)",
+      "group": "strength",
+      "gender": "any",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 18.0,
+          "points": 100
+        },
+        {
+          "value": 17.0,
+          "points": 96
+        },
+        {
+          "value": 16.0,
+          "points": 94
+        },
+        {
+          "value": 15.0,
+          "points": 92
+        },
+        {
+          "value": 14.0,
+          "points": 88
+        },
+        {
+          "value": 13.0,
+          "points": 84
+        },
+        {
+          "value": 12.0,
+          "points": 80
+        },
+        {
+          "value": 11.0,
+          "points": 75
+        },
+        {
+          "value": 10.0,
+          "points": 70
+        },
+        {
+          "value": 9.0,
+          "points": 65
+        },
+        {
+          "value": 8.0,
+          "points": 60
+        },
+        {
+          "value": 7.0,
+          "points": 55
+        },
+        {
+          "value": 6.0,
+          "points": 50
+        },
+        {
+          "value": 5.0,
+          "points": 45
+        },
+        {
+          "value": 4.0,
+          "points": 40
+        },
+        {
+          "value": 3.0,
+          "points": 30
+        },
+        {
+          "value": 2.0,
+          "points": 16
+        },
+        {
+          "value": 1.0,
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "ex_12_s2",
+      "name": "Упражнение N 12. Толчок двух гирь по длинному циклу (женщины, 70 кг, мужчины, 80 кг)",
+      "group": "strength",
+      "gender": "any",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 24.0,
+          "points": 100
+        },
+        {
+          "value": 23.0,
+          "points": 98
+        },
+        {
+          "value": 22.0,
+          "points": 96
+        },
+        {
+          "value": 21.0,
+          "points": 94
+        },
+        {
+          "value": 20.0,
+          "points": 92
+        },
+        {
+          "value": 19.0,
+          "points": 90
+        },
+        {
+          "value": 18.0,
+          "points": 88
+        },
+        {
+          "value": 17.0,
+          "points": 86
+        },
+        {
+          "value": 16.0,
+          "points": 84
+        },
+        {
+          "value": 15.0,
+          "points": 80
+        },
+        {
+          "value": 14.0,
+          "points": 75
+        },
+        {
+          "value": 13.0,
+          "points": 70
+        },
+        {
+          "value": 12.0,
+          "points": 65
+        },
+        {
+          "value": 11.0,
+          "points": 60
+        },
+        {
+          "value": 10.0,
+          "points": 55
+        },
+        {
+          "value": 9.0,
+          "points": 50
+        },
+        {
+          "value": 8.0,
+          "points": 45
+        },
+        {
+          "value": 7.0,
+          "points": 40
+        },
+        {
+          "value": 6.0,
+          "points": 35
+        },
+        {
+          "value": 5.0,
+          "points": 30
+        },
+        {
+          "value": 4.0,
+          "points": 24
+        },
+        {
+          "value": 3.0,
+          "points": 16
+        },
+        {
+          "value": 2.0,
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "ex_12_s3",
+      "name": "Упражнение N 12. Толчок двух гирь по длинному циклу (женщины, 70+ кг, мужчины, 80+ кг)",
       "group": "strength",
       "gender": "any",
       "unit": "раз",
@@ -2174,8 +3120,194 @@
       ]
     },
     {
-      "id": "ex_14",
-      "name": "Упражнение N 14. Жим штанги лежа",
+      "id": "ex_14_s1",
+      "name": "Упражнение N 14. Жим штанги лежа (женщины, 60 кг, мужчины, 70 кг)",
+      "group": "strength",
+      "gender": "any",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 18.0,
+          "points": 100
+        },
+        {
+          "value": 17.0,
+          "points": 98
+        },
+        {
+          "value": 16.0,
+          "points": 96
+        },
+        {
+          "value": 15.0,
+          "points": 94
+        },
+        {
+          "value": 14.0,
+          "points": 92
+        },
+        {
+          "value": 13.0,
+          "points": 90
+        },
+        {
+          "value": 12.0,
+          "points": 88
+        },
+        {
+          "value": 11.0,
+          "points": 85
+        },
+        {
+          "value": 10.0,
+          "points": 80
+        },
+        {
+          "value": 9.0,
+          "points": 77
+        },
+        {
+          "value": 8.0,
+          "points": 70
+        },
+        {
+          "value": 7.0,
+          "points": 66
+        },
+        {
+          "value": 6.0,
+          "points": 62
+        },
+        {
+          "value": 5.0,
+          "points": 58
+        },
+        {
+          "value": 4.0,
+          "points": 50
+        },
+        {
+          "value": 3.0,
+          "points": 40
+        },
+        {
+          "value": 2.0,
+          "points": 30
+        },
+        {
+          "value": 1.0,
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "ex_14_s2",
+      "name": "Упражнение N 14. Жим штанги лежа (женщины, 70 кг, мужчины, 80 кг)",
+      "group": "strength",
+      "gender": "any",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 23.0,
+          "points": 100
+        },
+        {
+          "value": 22.0,
+          "points": 98
+        },
+        {
+          "value": 21.0,
+          "points": 96
+        },
+        {
+          "value": 20.0,
+          "points": 94
+        },
+        {
+          "value": 19.0,
+          "points": 92
+        },
+        {
+          "value": 18.0,
+          "points": 90
+        },
+        {
+          "value": 17.0,
+          "points": 88
+        },
+        {
+          "value": 16.0,
+          "points": 85
+        },
+        {
+          "value": 15.0,
+          "points": 80
+        },
+        {
+          "value": 14.0,
+          "points": 77
+        },
+        {
+          "value": 13.0,
+          "points": 70
+        },
+        {
+          "value": 12.0,
+          "points": 66
+        },
+        {
+          "value": 11.0,
+          "points": 62
+        },
+        {
+          "value": 10.0,
+          "points": 58
+        },
+        {
+          "value": 9.0,
+          "points": 50
+        },
+        {
+          "value": 8.0,
+          "points": 46
+        },
+        {
+          "value": 7.0,
+          "points": 40
+        },
+        {
+          "value": 6.0,
+          "points": 35
+        },
+        {
+          "value": 5.0,
+          "points": 30
+        },
+        {
+          "value": 4.0,
+          "points": 25
+        },
+        {
+          "value": 3.0,
+          "points": 20
+        },
+        {
+          "value": 2.0,
+          "points": 15
+        },
+        {
+          "value": 1.0,
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "ex_14_s3",
+      "name": "Упражнение N 14. Жим штанги лежа (женщины, 70+ кг, мужчины, 80+ кг)",
       "group": "strength",
       "gender": "any",
       "unit": "раз",
@@ -2305,8 +3437,214 @@
       ]
     },
     {
-      "id": "ex_15",
-      "name": "Упражнение N 15. Становая тяга со штангой",
+      "id": "ex_15_s1",
+      "name": "Упражнение N 15. Становая тяга со штангой (женщины, 60 кг, мужчины, 70 кг)",
+      "group": "strength",
+      "gender": "any",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 22.0,
+          "points": 100
+        },
+        {
+          "value": 21.0,
+          "points": 98
+        },
+        {
+          "value": 20.0,
+          "points": 96
+        },
+        {
+          "value": 19.0,
+          "points": 94
+        },
+        {
+          "value": 18.0,
+          "points": 92
+        },
+        {
+          "value": 17.0,
+          "points": 90
+        },
+        {
+          "value": 16.0,
+          "points": 88
+        },
+        {
+          "value": 15.0,
+          "points": 85
+        },
+        {
+          "value": 14.0,
+          "points": 80
+        },
+        {
+          "value": 13.0,
+          "points": 75
+        },
+        {
+          "value": 12.0,
+          "points": 70
+        },
+        {
+          "value": 11.0,
+          "points": 65
+        },
+        {
+          "value": 10.0,
+          "points": 60
+        },
+        {
+          "value": 9.0,
+          "points": 55
+        },
+        {
+          "value": 8.0,
+          "points": 50
+        },
+        {
+          "value": 7.0,
+          "points": 45
+        },
+        {
+          "value": 6.0,
+          "points": 40
+        },
+        {
+          "value": 5.0,
+          "points": 35
+        },
+        {
+          "value": 4.0,
+          "points": 30
+        },
+        {
+          "value": 3.0,
+          "points": 25
+        },
+        {
+          "value": 2.0,
+          "points": 20
+        },
+        {
+          "value": 1.0,
+          "points": 16
+        }
+      ]
+    },
+    {
+      "id": "ex_15_s2",
+      "name": "Упражнение N 15. Становая тяга со штангой (женщины, 70 кг, мужчины, 80 кг)",
+      "group": "strength",
+      "gender": "any",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 26.0,
+          "points": 100
+        },
+        {
+          "value": 25.0,
+          "points": 98
+        },
+        {
+          "value": 24.0,
+          "points": 96
+        },
+        {
+          "value": 23.0,
+          "points": 94
+        },
+        {
+          "value": 22.0,
+          "points": 92
+        },
+        {
+          "value": 21.0,
+          "points": 90
+        },
+        {
+          "value": 20.0,
+          "points": 88
+        },
+        {
+          "value": 19.0,
+          "points": 85
+        },
+        {
+          "value": 18.0,
+          "points": 80
+        },
+        {
+          "value": 17.0,
+          "points": 75
+        },
+        {
+          "value": 16.0,
+          "points": 70
+        },
+        {
+          "value": 15.0,
+          "points": 65
+        },
+        {
+          "value": 14.0,
+          "points": 60
+        },
+        {
+          "value": 13.0,
+          "points": 55
+        },
+        {
+          "value": 12.0,
+          "points": 50
+        },
+        {
+          "value": 11.0,
+          "points": 45
+        },
+        {
+          "value": 10.0,
+          "points": 40
+        },
+        {
+          "value": 9.0,
+          "points": 35
+        },
+        {
+          "value": 8.0,
+          "points": 30
+        },
+        {
+          "value": 7.0,
+          "points": 25
+        },
+        {
+          "value": 6.0,
+          "points": 20
+        },
+        {
+          "value": 5.0,
+          "points": 16
+        },
+        {
+          "value": 4.0,
+          "points": 10
+        },
+        {
+          "value": 3.0,
+          "points": 5
+        }
+      ]
+    },
+    {
+      "id": "ex_15_s3",
+      "name": "Упражнение N 15. Становая тяга со штангой (женщины, 70+ кг, мужчины, 80+ кг)",
       "group": "strength",
       "gender": "any",
       "unit": "раз",
@@ -2412,8 +3750,218 @@
       ]
     },
     {
-      "id": "ex_16",
-      "name": "Упражнение N 16. Приседание со штангой",
+      "id": "ex_16_s1",
+      "name": "Упражнение N 16. Приседание со штангой (женщины, 60 кг, мужчины, 70 кг)",
+      "group": "strength",
+      "gender": "any",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 22.0,
+          "points": 100
+        },
+        {
+          "value": 21.0,
+          "points": 98
+        },
+        {
+          "value": 20.0,
+          "points": 96
+        },
+        {
+          "value": 19.0,
+          "points": 94
+        },
+        {
+          "value": 18.0,
+          "points": 92
+        },
+        {
+          "value": 17.0,
+          "points": 90
+        },
+        {
+          "value": 16.0,
+          "points": 88
+        },
+        {
+          "value": 15.0,
+          "points": 86
+        },
+        {
+          "value": 14.0,
+          "points": 80
+        },
+        {
+          "value": 13.0,
+          "points": 75
+        },
+        {
+          "value": 12.0,
+          "points": 70
+        },
+        {
+          "value": 11.0,
+          "points": 65
+        },
+        {
+          "value": 10.0,
+          "points": 60
+        },
+        {
+          "value": 9.0,
+          "points": 55
+        },
+        {
+          "value": 8.0,
+          "points": 50
+        },
+        {
+          "value": 7.0,
+          "points": 45
+        },
+        {
+          "value": 6.0,
+          "points": 40
+        },
+        {
+          "value": 5.0,
+          "points": 35
+        },
+        {
+          "value": 4.0,
+          "points": 30
+        },
+        {
+          "value": 3.0,
+          "points": 22
+        },
+        {
+          "value": 2.0,
+          "points": 16
+        },
+        {
+          "value": 1.0,
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "ex_16_s2",
+      "name": "Упражнение N 16. Приседание со штангой (женщины, 70 кг, мужчины, 80 кг)",
+      "group": "strength",
+      "gender": "any",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 26.0,
+          "points": 100
+        },
+        {
+          "value": 25.0,
+          "points": 98
+        },
+        {
+          "value": 24.0,
+          "points": 96
+        },
+        {
+          "value": 23.0,
+          "points": 94
+        },
+        {
+          "value": 22.0,
+          "points": 92
+        },
+        {
+          "value": 21.0,
+          "points": 90
+        },
+        {
+          "value": 20.0,
+          "points": 88
+        },
+        {
+          "value": 19.0,
+          "points": 86
+        },
+        {
+          "value": 18.0,
+          "points": 80
+        },
+        {
+          "value": 17.0,
+          "points": 75
+        },
+        {
+          "value": 16.0,
+          "points": 70
+        },
+        {
+          "value": 15.0,
+          "points": 65
+        },
+        {
+          "value": 14.0,
+          "points": 60
+        },
+        {
+          "value": 13.0,
+          "points": 55
+        },
+        {
+          "value": 12.0,
+          "points": 50
+        },
+        {
+          "value": 11.0,
+          "points": 45
+        },
+        {
+          "value": 10.0,
+          "points": 40
+        },
+        {
+          "value": 9.0,
+          "points": 35
+        },
+        {
+          "value": 8.0,
+          "points": 30
+        },
+        {
+          "value": 7.0,
+          "points": 26
+        },
+        {
+          "value": 6.0,
+          "points": 22
+        },
+        {
+          "value": 5.0,
+          "points": 20
+        },
+        {
+          "value": 4.0,
+          "points": 16
+        },
+        {
+          "value": 3.0,
+          "points": 12
+        },
+        {
+          "value": 2.0,
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "ex_16_s3",
+      "name": "Упражнение N 16. Приседание со штангой (женщины, 70+ кг, мужчины, 80+ кг)",
       "group": "strength",
       "gender": "any",
       "unit": "раз",
@@ -2531,8 +4079,366 @@
       ]
     },
     {
-      "id": "ex_18",
-      "name": "Упражнение N 18. Бег на 100 м",
+      "id": "ex_17_s1",
+      "name": "Упражнение N 17. Бег на 60 м (До 35 лет)",
+      "group": "speed",
+      "gender": "any",
+      "unit": "сек",
+      "isTime": false,
+      "higherIsBetter": false,
+      "table": [
+        {
+          "value": 7.8,
+          "points": 100
+        },
+        {
+          "value": 7.9,
+          "points": 98
+        },
+        {
+          "value": 8.0,
+          "points": 96
+        },
+        {
+          "value": 8.1,
+          "points": 94
+        },
+        {
+          "value": 8.2,
+          "points": 92
+        },
+        {
+          "value": 8.3,
+          "points": 90
+        },
+        {
+          "value": 8.4,
+          "points": 87
+        },
+        {
+          "value": 8.5,
+          "points": 84
+        },
+        {
+          "value": 8.6,
+          "points": 80
+        },
+        {
+          "value": 8.7,
+          "points": 75
+        },
+        {
+          "value": 8.8,
+          "points": 70
+        },
+        {
+          "value": 8.9,
+          "points": 65
+        },
+        {
+          "value": 9.0,
+          "points": 60
+        },
+        {
+          "value": 9.1,
+          "points": 55
+        },
+        {
+          "value": 9.2,
+          "points": 50
+        },
+        {
+          "value": 9.3,
+          "points": 45
+        },
+        {
+          "value": 9.4,
+          "points": 40
+        },
+        {
+          "value": 9.5,
+          "points": 35
+        },
+        {
+          "value": 9.6,
+          "points": 30
+        },
+        {
+          "value": 9.7,
+          "points": 27
+        },
+        {
+          "value": 9.8,
+          "points": 24
+        },
+        {
+          "value": 9.9,
+          "points": 21
+        },
+        {
+          "value": 10.0,
+          "points": 20
+        },
+        {
+          "value": 10.1,
+          "points": 19
+        },
+        {
+          "value": 10.2,
+          "points": 18
+        },
+        {
+          "value": 10.3,
+          "points": 17
+        },
+        {
+          "value": 10.4,
+          "points": 16
+        },
+        {
+          "value": 10.5,
+          "points": 15
+        },
+        {
+          "value": 10.6,
+          "points": 14
+        },
+        {
+          "value": 10.7,
+          "points": 13
+        },
+        {
+          "value": 10.8,
+          "points": 12
+        },
+        {
+          "value": 10.9,
+          "points": 11
+        },
+        {
+          "value": 11.0,
+          "points": 10
+        },
+        {
+          "value": 11.1,
+          "points": 9
+        },
+        {
+          "value": 11.2,
+          "points": 8
+        },
+        {
+          "value": 11.3,
+          "points": 7
+        },
+        {
+          "value": 11.4,
+          "points": 6
+        },
+        {
+          "value": 11.5,
+          "points": 5
+        },
+        {
+          "value": 11.6,
+          "points": 4
+        },
+        {
+          "value": 11.7,
+          "points": 3
+        },
+        {
+          "value": 11.8,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "ex_17_s2",
+      "name": "Упражнение N 17. Бег на 60 м (35 лет и старше)",
+      "group": "speed",
+      "gender": "any",
+      "unit": "сек",
+      "isTime": false,
+      "higherIsBetter": false,
+      "table": [
+        {
+          "value": 8.0,
+          "points": 100
+        },
+        {
+          "value": 8.1,
+          "points": 98
+        },
+        {
+          "value": 8.2,
+          "points": 96
+        },
+        {
+          "value": 8.3,
+          "points": 94
+        },
+        {
+          "value": 8.4,
+          "points": 92
+        },
+        {
+          "value": 8.5,
+          "points": 90
+        },
+        {
+          "value": 8.6,
+          "points": 87
+        },
+        {
+          "value": 8.7,
+          "points": 84
+        },
+        {
+          "value": 8.8,
+          "points": 80
+        },
+        {
+          "value": 8.9,
+          "points": 75
+        },
+        {
+          "value": 9.0,
+          "points": 70
+        },
+        {
+          "value": 9.1,
+          "points": 65
+        },
+        {
+          "value": 9.2,
+          "points": 60
+        },
+        {
+          "value": 9.3,
+          "points": 55
+        },
+        {
+          "value": 9.4,
+          "points": 50
+        },
+        {
+          "value": 9.5,
+          "points": 45
+        },
+        {
+          "value": 9.6,
+          "points": 41
+        },
+        {
+          "value": 9.7,
+          "points": 40
+        },
+        {
+          "value": 9.8,
+          "points": 35
+        },
+        {
+          "value": 9.9,
+          "points": 32
+        },
+        {
+          "value": 10.0,
+          "points": 30
+        },
+        {
+          "value": 10.1,
+          "points": 27
+        },
+        {
+          "value": 10.2,
+          "points": 24
+        },
+        {
+          "value": 10.3,
+          "points": 21
+        },
+        {
+          "value": 10.4,
+          "points": 20
+        },
+        {
+          "value": 10.5,
+          "points": 19
+        },
+        {
+          "value": 10.6,
+          "points": 18
+        },
+        {
+          "value": 10.7,
+          "points": 17
+        },
+        {
+          "value": 10.8,
+          "points": 16
+        },
+        {
+          "value": 10.9,
+          "points": 15
+        },
+        {
+          "value": 11.0,
+          "points": 14
+        },
+        {
+          "value": 11.1,
+          "points": 13
+        },
+        {
+          "value": 11.2,
+          "points": 12
+        },
+        {
+          "value": 11.3,
+          "points": 11
+        },
+        {
+          "value": 11.4,
+          "points": 10
+        },
+        {
+          "value": 11.5,
+          "points": 9
+        },
+        {
+          "value": 11.6,
+          "points": 8
+        },
+        {
+          "value": 11.7,
+          "points": 7
+        },
+        {
+          "value": 11.8,
+          "points": 6
+        },
+        {
+          "value": 11.9,
+          "points": 5
+        },
+        {
+          "value": 12.0,
+          "points": 4
+        },
+        {
+          "value": 12.1,
+          "points": 3
+        },
+        {
+          "value": 12.2,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "ex_18_s1",
+      "name": "Упражнение N 18. Бег на 100 м (До 35 лет)",
       "group": "speed",
       "gender": "any",
       "unit": "мин:сек",
@@ -2540,182 +4446,262 @@
       "higherIsBetter": false,
       "table": [
         {
-          "value": 480.0,
+          "value": 720.0,
           "points": 100
         },
         {
-          "value": 481.0,
+          "value": 721.0,
           "points": 98
         },
         {
-          "value": 482.0,
+          "value": 722.0,
           "points": 96
         },
         {
-          "value": 483.0,
+          "value": 723.0,
           "points": 94
         },
         {
-          "value": 484.0,
+          "value": 724.0,
           "points": 92
         },
         {
-          "value": 485.0,
+          "value": 725.0,
           "points": 90
         },
         {
-          "value": 486.0,
-          "points": 87
+          "value": 726.0,
+          "points": 88
         },
         {
-          "value": 487.0,
+          "value": 727.0,
+          "points": 86
+        },
+        {
+          "value": 728.0,
           "points": 84
         },
         {
-          "value": 488.0,
+          "value": 729.0,
+          "points": 82
+        },
+        {
+          "value": 780.0,
           "points": 80
         },
         {
-          "value": 489.0,
-          "points": 75
+          "value": 781.0,
+          "points": 78
         },
         {
-          "value": 540.0,
+          "value": 782.0,
+          "points": 76
+        },
+        {
+          "value": 783.0,
+          "points": 73
+        },
+        {
+          "value": 784.0,
           "points": 70
         },
         {
-          "value": 541.0,
-          "points": 65
+          "value": 785.0,
+          "points": 67
         },
         {
-          "value": 542.0,
-          "points": 60
+          "value": 786.0,
+          "points": 64
         },
         {
-          "value": 543.0,
+          "value": 787.0,
+          "points": 61
+        },
+        {
+          "value": 788.0,
+          "points": 58
+        },
+        {
+          "value": 789.0,
           "points": 55
         },
         {
-          "value": 544.0,
+          "value": 840.0,
+          "points": 52
+        },
+        {
+          "value": 841.0,
           "points": 50
         },
         {
-          "value": 545.0,
-          "points": 45
+          "value": 842.0,
+          "points": 48
         },
         {
-          "value": 546.0,
-          "points": 41
+          "value": 843.0,
+          "points": 46
         },
         {
-          "value": 547.0,
+          "value": 844.0,
+          "points": 44
+        },
+        {
+          "value": 845.0,
+          "points": 42
+        },
+        {
+          "value": 846.0,
           "points": 40
         },
         {
-          "value": 548.0,
+          "value": 847.0,
+          "points": 38
+        },
+        {
+          "value": 848.0,
+          "points": 36
+        },
+        {
+          "value": 849.0,
           "points": 35
         },
         {
-          "value": 549.0,
+          "value": 900.0,
+          "points": 34
+        },
+        {
+          "value": 901.0,
+          "points": 33
+        },
+        {
+          "value": 902.0,
           "points": 32
         },
         {
-          "value": 600.0,
+          "value": 903.0,
+          "points": 31
+        },
+        {
+          "value": 904.0,
           "points": 30
         },
         {
-          "value": 601.0,
+          "value": 905.0,
+          "points": 29
+        },
+        {
+          "value": 906.0,
+          "points": 28
+        },
+        {
+          "value": 907.0,
           "points": 27
         },
         {
-          "value": 602.0,
+          "value": 908.0,
+          "points": 26
+        },
+        {
+          "value": 909.0,
+          "points": 25
+        },
+        {
+          "value": 960.0,
           "points": 24
         },
         {
-          "value": 603.0,
+          "value": 961.0,
+          "points": 23
+        },
+        {
+          "value": 963.0,
+          "points": 22
+        },
+        {
+          "value": 965.0,
           "points": 21
         },
         {
-          "value": 604.0,
+          "value": 967.0,
           "points": 20
         },
         {
-          "value": 605.0,
+          "value": 969.0,
           "points": 19
         },
         {
-          "value": 606.0,
+          "value": 1021.0,
           "points": 18
         },
         {
-          "value": 607.0,
+          "value": 1023.0,
           "points": 17
         },
         {
-          "value": 608.0,
+          "value": 1025.0,
           "points": 16
         },
         {
-          "value": 609.0,
+          "value": 1026.0,
           "points": 15
         },
         {
-          "value": 660.0,
+          "value": 1027.0,
           "points": 14
         },
         {
-          "value": 661.0,
+          "value": 1028.0,
           "points": 13
         },
         {
-          "value": 662.0,
+          "value": 1080.0,
           "points": 12
         },
         {
-          "value": 663.0,
+          "value": 1081.0,
           "points": 11
         },
         {
-          "value": 664.0,
+          "value": 1082.0,
           "points": 10
         },
         {
-          "value": 665.0,
+          "value": 1083.0,
           "points": 9
         },
         {
-          "value": 666.0,
+          "value": 1084.0,
           "points": 8
         },
         {
-          "value": 667.0,
+          "value": 1086.0,
           "points": 7
         },
         {
-          "value": 668.0,
+          "value": 1088.0,
           "points": 6
         },
         {
-          "value": 669.0,
+          "value": 1140.0,
           "points": 5
         },
         {
-          "value": 720.0,
+          "value": 1142.0,
           "points": 4
         },
         {
-          "value": 721.0,
+          "value": 1144.0,
           "points": 3
         },
         {
-          "value": 722.0,
+          "value": 1146.0,
           "points": 2
         }
       ]
     },
     {
-      "id": "ex_18_t2",
-      "name": "Упражнение N 18. Бег на 100 м (табл. 2)",
+      "id": "ex_18_s2",
+      "name": "Упражнение N 18. Бег на 100 м (35 лет и старше)",
       "group": "speed",
       "gender": "any",
       "unit": "мин:сек",
@@ -2969,8 +4955,263 @@
       ]
     },
     {
-      "id": "ex_19",
-      "name": "Упражнение N 19. Челночный бег 10 x 10 м",
+      "id": "ex_19_s1",
+      "name": "Упражнение N 19. Челночный бег 10 x 10 м (До 35 лет)",
+      "group": "speed",
+      "gender": "any",
+      "unit": "сек",
+      "isTime": false,
+      "higherIsBetter": false,
+      "table": [
+        {
+          "value": 24.0,
+          "points": 100
+        },
+        {
+          "value": 24.1,
+          "points": 99
+        },
+        {
+          "value": 24.2,
+          "points": 98
+        },
+        {
+          "value": 24.3,
+          "points": 97
+        },
+        {
+          "value": 24.4,
+          "points": 96
+        },
+        {
+          "value": 24.5,
+          "points": 95
+        },
+        {
+          "value": 24.6,
+          "points": 94
+        },
+        {
+          "value": 24.7,
+          "points": 93
+        },
+        {
+          "value": 24.8,
+          "points": 92
+        },
+        {
+          "value": 24.9,
+          "points": 91
+        },
+        {
+          "value": 25.0,
+          "points": 90
+        },
+        {
+          "value": 25.1,
+          "points": 89
+        },
+        {
+          "value": 25.2,
+          "points": 88
+        },
+        {
+          "value": 25.3,
+          "points": 87
+        },
+        {
+          "value": 25.4,
+          "points": 86
+        },
+        {
+          "value": 25.5,
+          "points": 85
+        },
+        {
+          "value": 25.6,
+          "points": 84
+        },
+        {
+          "value": 25.7,
+          "points": 83
+        },
+        {
+          "value": 25.8,
+          "points": 82
+        },
+        {
+          "value": 25.9,
+          "points": 81
+        },
+        {
+          "value": 26.0,
+          "points": 80
+        },
+        {
+          "value": 26.1,
+          "points": 77
+        },
+        {
+          "value": 26.2,
+          "points": 74
+        },
+        {
+          "value": 26.3,
+          "points": 71
+        },
+        {
+          "value": 26.4,
+          "points": 68
+        },
+        {
+          "value": 26.5,
+          "points": 65
+        },
+        {
+          "value": 26.6,
+          "points": 62
+        },
+        {
+          "value": 26.7,
+          "points": 59
+        },
+        {
+          "value": 26.8,
+          "points": 56
+        },
+        {
+          "value": 26.9,
+          "points": 53
+        },
+        {
+          "value": 27.0,
+          "points": 50
+        },
+        {
+          "value": 27.1,
+          "points": 47
+        },
+        {
+          "value": 27.2,
+          "points": 44
+        },
+        {
+          "value": 27.3,
+          "points": 41
+        },
+        {
+          "value": 27.4,
+          "points": 38
+        },
+        {
+          "value": 27.5,
+          "points": 35
+        },
+        {
+          "value": 27.6,
+          "points": 32
+        },
+        {
+          "value": 27.7,
+          "points": 29
+        },
+        {
+          "value": 27.8,
+          "points": 26
+        },
+        {
+          "value": 27.9,
+          "points": 23
+        },
+        {
+          "value": 28.0,
+          "points": 22
+        },
+        {
+          "value": 28.4,
+          "points": 21
+        },
+        {
+          "value": 28.8,
+          "points": 20
+        },
+        {
+          "value": 29.2,
+          "points": 19
+        },
+        {
+          "value": 29.6,
+          "points": 18
+        },
+        {
+          "value": 30.0,
+          "points": 17
+        },
+        {
+          "value": 30.4,
+          "points": 16
+        },
+        {
+          "value": 30.8,
+          "points": 15
+        },
+        {
+          "value": 31.2,
+          "points": 14
+        },
+        {
+          "value": 31.6,
+          "points": 13
+        },
+        {
+          "value": 32.0,
+          "points": 12
+        },
+        {
+          "value": 32.4,
+          "points": 11
+        },
+        {
+          "value": 32.8,
+          "points": 10
+        },
+        {
+          "value": 33.2,
+          "points": 9
+        },
+        {
+          "value": 33.6,
+          "points": 8
+        },
+        {
+          "value": 33.7,
+          "points": 7
+        },
+        {
+          "value": 33.8,
+          "points": 6
+        },
+        {
+          "value": 33.9,
+          "points": 5
+        },
+        {
+          "value": 34.0,
+          "points": 4
+        },
+        {
+          "value": 34.1,
+          "points": 3
+        },
+        {
+          "value": 34.2,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "ex_19_s2",
+      "name": "Упражнение N 19. Челночный бег 10 x 10 м (35 лет и старше)",
       "group": "speed",
       "gender": "any",
       "unit": "сек",
@@ -3376,8 +5617,8 @@
       ]
     },
     {
-      "id": "ex_21",
-      "name": "Упражнение N 21. Плавание на 100 м вольным стилем",
+      "id": "ex_20",
+      "name": "Упражнение N 20. Плавание на 50 м вольным стилем",
       "group": "speed",
       "gender": "any",
       "unit": "мин:сек",
@@ -3783,7 +6024,7 @@
       ]
     },
     {
-      "id": "ex_21_t2",
+      "id": "ex_21",
       "name": "Упражнение N 21. Плавание на 100 м вольным стилем (табл. 2)",
       "group": "speed",
       "gender": "any",
@@ -4597,8 +6838,215 @@
       ]
     },
     {
-      "id": "ex_23",
-      "name": "Упражнение N 23. Бег на 400 м",
+      "id": "ex_23_s1",
+      "name": "Упражнение N 23. Бег на 400 м (До 35 лет)",
+      "group": "endurance",
+      "gender": "any",
+      "unit": "мин:сек",
+      "isTime": true,
+      "higherIsBetter": false,
+      "table": [
+        {
+          "value": 60.0,
+          "points": 100
+        },
+        {
+          "value": 61.0,
+          "points": 97
+        },
+        {
+          "value": 62.0,
+          "points": 93
+        },
+        {
+          "value": 63.0,
+          "points": 89
+        },
+        {
+          "value": 64.0,
+          "points": 83
+        },
+        {
+          "value": 65.0,
+          "points": 80
+        },
+        {
+          "value": 66.0,
+          "points": 76
+        },
+        {
+          "value": 67.0,
+          "points": 69
+        },
+        {
+          "value": 68.0,
+          "points": 64
+        },
+        {
+          "value": 69.0,
+          "points": 59
+        },
+        {
+          "value": 70.0,
+          "points": 55
+        },
+        {
+          "value": 71.0,
+          "points": 51
+        },
+        {
+          "value": 72.0,
+          "points": 48
+        },
+        {
+          "value": 73.0,
+          "points": 45
+        },
+        {
+          "value": 74.0,
+          "points": 43
+        },
+        {
+          "value": 75.0,
+          "points": 41
+        },
+        {
+          "value": 76.0,
+          "points": 39
+        },
+        {
+          "value": 77.0,
+          "points": 37
+        },
+        {
+          "value": 78.0,
+          "points": 35
+        },
+        {
+          "value": 79.0,
+          "points": 33
+        },
+        {
+          "value": 80.0,
+          "points": 31
+        },
+        {
+          "value": 81.0,
+          "points": 29
+        },
+        {
+          "value": 82.0,
+          "points": 28
+        },
+        {
+          "value": 83.0,
+          "points": 27
+        },
+        {
+          "value": 84.0,
+          "points": 26
+        },
+        {
+          "value": 85.0,
+          "points": 25
+        },
+        {
+          "value": 86.0,
+          "points": 24
+        },
+        {
+          "value": 87.0,
+          "points": 23
+        },
+        {
+          "value": 88.0,
+          "points": 22
+        },
+        {
+          "value": 89.0,
+          "points": 21
+        },
+        {
+          "value": 90.0,
+          "points": 20
+        },
+        {
+          "value": 91.0,
+          "points": 19
+        },
+        {
+          "value": 92.0,
+          "points": 18
+        },
+        {
+          "value": 94.0,
+          "points": 17
+        },
+        {
+          "value": 96.0,
+          "points": 16
+        },
+        {
+          "value": 98.0,
+          "points": 15
+        },
+        {
+          "value": 100.0,
+          "points": 14
+        },
+        {
+          "value": 102.0,
+          "points": 13
+        },
+        {
+          "value": 104.0,
+          "points": 12
+        },
+        {
+          "value": 106.0,
+          "points": 11
+        },
+        {
+          "value": 107.0,
+          "points": 10
+        },
+        {
+          "value": 108.0,
+          "points": 9
+        },
+        {
+          "value": 109.0,
+          "points": 8
+        },
+        {
+          "value": 110.0,
+          "points": 7
+        },
+        {
+          "value": 111.0,
+          "points": 6
+        },
+        {
+          "value": 112.0,
+          "points": 5
+        },
+        {
+          "value": 113.0,
+          "points": 4
+        },
+        {
+          "value": 114.0,
+          "points": 3
+        },
+        {
+          "value": 115.0,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "ex_23_s2",
+      "name": "Упражнение N 23. Бег на 400 м (35 лет и старше)",
       "group": "endurance",
       "gender": "any",
       "unit": "мин:сек",
@@ -4804,8 +7252,315 @@
       ]
     },
     {
-      "id": "ex_26",
-      "name": "Упражнение N 26. Бег на 5 км",
+      "id": "ex_24_s1",
+      "name": "Упражнение N 24. Бег на 1 км (До 35 лет)",
+      "group": "endurance",
+      "gender": "any",
+      "unit": "мин:сек",
+      "isTime": true,
+      "higherIsBetter": false,
+      "table": [
+        {
+          "value": 195.0,
+          "points": 100
+        },
+        {
+          "value": 196.0,
+          "points": 99
+        },
+        {
+          "value": 197.0,
+          "points": 98
+        },
+        {
+          "value": 198.0,
+          "points": 97
+        },
+        {
+          "value": 199.0,
+          "points": 96
+        },
+        {
+          "value": 200.0,
+          "points": 95
+        },
+        {
+          "value": 201.0,
+          "points": 94
+        },
+        {
+          "value": 202.0,
+          "points": 93
+        },
+        {
+          "value": 203.0,
+          "points": 92
+        },
+        {
+          "value": 204.0,
+          "points": 91
+        },
+        {
+          "value": 205.0,
+          "points": 89
+        },
+        {
+          "value": 206.0,
+          "points": 87
+        },
+        {
+          "value": 207.0,
+          "points": 85
+        },
+        {
+          "value": 208.0,
+          "points": 83
+        },
+        {
+          "value": 209.0,
+          "points": 81
+        },
+        {
+          "value": 210.0,
+          "points": 79
+        },
+        {
+          "value": 211.0,
+          "points": 77
+        },
+        {
+          "value": 212.0,
+          "points": 75
+        },
+        {
+          "value": 213.0,
+          "points": 73
+        },
+        {
+          "value": 214.0,
+          "points": 71
+        },
+        {
+          "value": 215.0,
+          "points": 69
+        },
+        {
+          "value": 216.0,
+          "points": 67
+        },
+        {
+          "value": 217.0,
+          "points": 65
+        },
+        {
+          "value": 218.0,
+          "points": 63
+        },
+        {
+          "value": 219.0,
+          "points": 61
+        },
+        {
+          "value": 220.0,
+          "points": 59
+        },
+        {
+          "value": 221.0,
+          "points": 57
+        },
+        {
+          "value": 222.0,
+          "points": 55
+        },
+        {
+          "value": 223.0,
+          "points": 53
+        },
+        {
+          "value": 224.0,
+          "points": 51
+        },
+        {
+          "value": 225.0,
+          "points": 49
+        },
+        {
+          "value": 226.0,
+          "points": 47
+        },
+        {
+          "value": 227.0,
+          "points": 45
+        },
+        {
+          "value": 228.0,
+          "points": 43
+        },
+        {
+          "value": 229.0,
+          "points": 41
+        },
+        {
+          "value": 230.0,
+          "points": 40
+        },
+        {
+          "value": 231.0,
+          "points": 39
+        },
+        {
+          "value": 232.0,
+          "points": 38
+        },
+        {
+          "value": 233.0,
+          "points": 37
+        },
+        {
+          "value": 234.0,
+          "points": 36
+        },
+        {
+          "value": 235.0,
+          "points": 35
+        },
+        {
+          "value": 236.0,
+          "points": 34
+        },
+        {
+          "value": 237.0,
+          "points": 33
+        },
+        {
+          "value": 238.0,
+          "points": 32
+        },
+        {
+          "value": 239.0,
+          "points": 31
+        },
+        {
+          "value": 240.0,
+          "points": 30
+        },
+        {
+          "value": 245.0,
+          "points": 29
+        },
+        {
+          "value": 250.0,
+          "points": 28
+        },
+        {
+          "value": 255.0,
+          "points": 27
+        },
+        {
+          "value": 260.0,
+          "points": 26
+        },
+        {
+          "value": 265.0,
+          "points": 25
+        },
+        {
+          "value": 270.0,
+          "points": 24
+        },
+        {
+          "value": 275.0,
+          "points": 23
+        },
+        {
+          "value": 280.0,
+          "points": 22
+        },
+        {
+          "value": 285.0,
+          "points": 21
+        },
+        {
+          "value": 290.0,
+          "points": 20
+        },
+        {
+          "value": 295.0,
+          "points": 19
+        },
+        {
+          "value": 300.0,
+          "points": 18
+        },
+        {
+          "value": 310.0,
+          "points": 17
+        },
+        {
+          "value": 315.0,
+          "points": 16
+        },
+        {
+          "value": 320.0,
+          "points": 15
+        },
+        {
+          "value": 325.0,
+          "points": 14
+        },
+        {
+          "value": 330.0,
+          "points": 13
+        },
+        {
+          "value": 335.0,
+          "points": 12
+        },
+        {
+          "value": 340.0,
+          "points": 11
+        },
+        {
+          "value": 345.0,
+          "points": 10
+        },
+        {
+          "value": 350.0,
+          "points": 9
+        },
+        {
+          "value": 355.0,
+          "points": 8
+        },
+        {
+          "value": 360.0,
+          "points": 7
+        },
+        {
+          "value": 365.0,
+          "points": 6
+        },
+        {
+          "value": 370.0,
+          "points": 5
+        },
+        {
+          "value": 375.0,
+          "points": 4
+        },
+        {
+          "value": 380.0,
+          "points": 3
+        },
+        {
+          "value": 385.0,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "ex_24_s2",
+      "name": "Упражнение N 24. Бег на 1 км (35 лет и старше)",
       "group": "endurance",
       "gender": "any",
       "unit": "мин:сек",
@@ -5151,8 +7906,415 @@
       ]
     },
     {
-      "id": "ex_26_t2",
-      "name": "Упражнение N 26. Бег на 5 км (табл. 2)",
+      "id": "ex_25_s1",
+      "name": "Упражнение N 25. Бег на 3 км (До 35 лет, 1)",
+      "group": "endurance",
+      "gender": "any",
+      "unit": "мин:сек",
+      "isTime": true,
+      "higherIsBetter": false,
+      "table": [
+        {
+          "value": 630.0,
+          "points": 100
+        },
+        {
+          "value": 632.0,
+          "points": 99
+        },
+        {
+          "value": 634.0,
+          "points": 98
+        },
+        {
+          "value": 636.0,
+          "points": 97
+        },
+        {
+          "value": 638.0,
+          "points": 96
+        },
+        {
+          "value": 640.0,
+          "points": 95
+        },
+        {
+          "value": 642.0,
+          "points": 94
+        },
+        {
+          "value": 644.0,
+          "points": 93
+        },
+        {
+          "value": 646.0,
+          "points": 92
+        },
+        {
+          "value": 648.0,
+          "points": 91
+        },
+        {
+          "value": 650.0,
+          "points": 90
+        },
+        {
+          "value": 652.0,
+          "points": 89
+        },
+        {
+          "value": 654.0,
+          "points": 88
+        },
+        {
+          "value": 656.0,
+          "points": 87
+        },
+        {
+          "value": 658.0,
+          "points": 86
+        },
+        {
+          "value": 660.0,
+          "points": 85
+        },
+        {
+          "value": 664.0,
+          "points": 84
+        },
+        {
+          "value": 668.0,
+          "points": 83
+        },
+        {
+          "value": 672.0,
+          "points": 82
+        },
+        {
+          "value": 676.0,
+          "points": 81
+        },
+        {
+          "value": 680.0,
+          "points": 80
+        },
+        {
+          "value": 684.0,
+          "points": 79
+        },
+        {
+          "value": 688.0,
+          "points": 78
+        },
+        {
+          "value": 692.0,
+          "points": 77
+        },
+        {
+          "value": 696.0,
+          "points": 76
+        },
+        {
+          "value": 700.0,
+          "points": 75
+        },
+        {
+          "value": 704.0,
+          "points": 74
+        },
+        {
+          "value": 708.0,
+          "points": 73
+        },
+        {
+          "value": 712.0,
+          "points": 72
+        },
+        {
+          "value": 716.0,
+          "points": 71
+        },
+        {
+          "value": 720.0,
+          "points": 70
+        },
+        {
+          "value": 724.0,
+          "points": 69
+        },
+        {
+          "value": 728.0,
+          "points": 68
+        },
+        {
+          "value": 732.0,
+          "points": 67
+        },
+        {
+          "value": 736.0,
+          "points": 66
+        },
+        {
+          "value": 740.0,
+          "points": 65
+        },
+        {
+          "value": 744.0,
+          "points": 64
+        },
+        {
+          "value": 748.0,
+          "points": 63
+        },
+        {
+          "value": 752.0,
+          "points": 62
+        },
+        {
+          "value": 756.0,
+          "points": 61
+        },
+        {
+          "value": 760.0,
+          "points": 60
+        },
+        {
+          "value": 764.0,
+          "points": 59
+        },
+        {
+          "value": 768.0,
+          "points": 58
+        },
+        {
+          "value": 772.0,
+          "points": 57
+        },
+        {
+          "value": 776.0,
+          "points": 56
+        },
+        {
+          "value": 780.0,
+          "points": 55
+        },
+        {
+          "value": 784.0,
+          "points": 54
+        },
+        {
+          "value": 788.0,
+          "points": 53
+        },
+        {
+          "value": 792.0,
+          "points": 52
+        },
+        {
+          "value": 796.0,
+          "points": 51
+        },
+        {
+          "value": 800.0,
+          "points": 50
+        },
+        {
+          "value": 804.0,
+          "points": 49
+        },
+        {
+          "value": 808.0,
+          "points": 48
+        },
+        {
+          "value": 812.0,
+          "points": 47
+        },
+        {
+          "value": 816.0,
+          "points": 46
+        },
+        {
+          "value": 820.0,
+          "points": 45
+        },
+        {
+          "value": 824.0,
+          "points": 44
+        },
+        {
+          "value": 828.0,
+          "points": 43
+        },
+        {
+          "value": 832.0,
+          "points": 42
+        },
+        {
+          "value": 836.0,
+          "points": 41
+        },
+        {
+          "value": 840.0,
+          "points": 40
+        },
+        {
+          "value": 844.0,
+          "points": 39
+        },
+        {
+          "value": 848.0,
+          "points": 38
+        },
+        {
+          "value": 852.0,
+          "points": 37
+        },
+        {
+          "value": 856.0,
+          "points": 36
+        },
+        {
+          "value": 860.0,
+          "points": 35
+        },
+        {
+          "value": 864.0,
+          "points": 34
+        },
+        {
+          "value": 868.0,
+          "points": 33
+        },
+        {
+          "value": 872.0,
+          "points": 32
+        },
+        {
+          "value": 876.0,
+          "points": 31
+        },
+        {
+          "value": 880.0,
+          "points": 30
+        },
+        {
+          "value": 884.0,
+          "points": 29
+        },
+        {
+          "value": 888.0,
+          "points": 28
+        },
+        {
+          "value": 892.0,
+          "points": 27
+        },
+        {
+          "value": 896.0,
+          "points": 26
+        },
+        {
+          "value": 900.0,
+          "points": 25
+        },
+        {
+          "value": 904.0,
+          "points": 24
+        },
+        {
+          "value": 908.0,
+          "points": 23
+        },
+        {
+          "value": 912.0,
+          "points": 22
+        },
+        {
+          "value": 916.0,
+          "points": 21
+        },
+        {
+          "value": 920.0,
+          "points": 20
+        },
+        {
+          "value": 924.0,
+          "points": 19
+        },
+        {
+          "value": 928.0,
+          "points": 18
+        },
+        {
+          "value": 932.0,
+          "points": 17
+        },
+        {
+          "value": 936.0,
+          "points": 16
+        },
+        {
+          "value": 940.0,
+          "points": 15
+        },
+        {
+          "value": 944.0,
+          "points": 14
+        },
+        {
+          "value": 948.0,
+          "points": 13
+        },
+        {
+          "value": 952.0,
+          "points": 12
+        },
+        {
+          "value": 956.0,
+          "points": 11
+        },
+        {
+          "value": 960.0,
+          "points": 10
+        },
+        {
+          "value": 970.0,
+          "points": 9
+        },
+        {
+          "value": 980.0,
+          "points": 8
+        },
+        {
+          "value": 990.0,
+          "points": 7
+        },
+        {
+          "value": 995.0,
+          "points": 6
+        },
+        {
+          "value": 1000.0,
+          "points": 5
+        },
+        {
+          "value": 1005.0,
+          "points": 4
+        },
+        {
+          "value": 1010.0,
+          "points": 3
+        },
+        {
+          "value": 1015.0,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "ex_25_s2",
+      "name": "Упражнение N 25. Бег на 3 км (35 лет и старше, 2)",
       "group": "endurance",
       "gender": "any",
       "unit": "мин:сек",
@@ -5558,8 +8720,415 @@
       ]
     },
     {
-      "id": "ex_26_t3",
-      "name": "Упражнение N 26. Бег на 5 км (табл. 3)",
+      "id": "ex_26_s1",
+      "name": "Упражнение N 26. Бег на 5 км (До 35 лет, 1)",
+      "group": "endurance",
+      "gender": "any",
+      "unit": "мин:сек",
+      "isTime": true,
+      "higherIsBetter": false,
+      "table": [
+        {
+          "value": 1230.0,
+          "points": 100
+        },
+        {
+          "value": 1235.0,
+          "points": 99
+        },
+        {
+          "value": 1240.0,
+          "points": 98
+        },
+        {
+          "value": 1245.0,
+          "points": 97
+        },
+        {
+          "value": 1250.0,
+          "points": 96
+        },
+        {
+          "value": 1255.0,
+          "points": 95
+        },
+        {
+          "value": 1260.0,
+          "points": 94
+        },
+        {
+          "value": 1265.0,
+          "points": 93
+        },
+        {
+          "value": 1270.0,
+          "points": 92
+        },
+        {
+          "value": 1275.0,
+          "points": 91
+        },
+        {
+          "value": 1280.0,
+          "points": 90
+        },
+        {
+          "value": 1285.0,
+          "points": 89
+        },
+        {
+          "value": 1290.0,
+          "points": 88
+        },
+        {
+          "value": 1295.0,
+          "points": 87
+        },
+        {
+          "value": 1300.0,
+          "points": 86
+        },
+        {
+          "value": 1305.0,
+          "points": 85
+        },
+        {
+          "value": 1310.0,
+          "points": 84
+        },
+        {
+          "value": 1315.0,
+          "points": 83
+        },
+        {
+          "value": 1320.0,
+          "points": 82
+        },
+        {
+          "value": 1326.0,
+          "points": 81
+        },
+        {
+          "value": 1332.0,
+          "points": 80
+        },
+        {
+          "value": 1338.0,
+          "points": 79
+        },
+        {
+          "value": 1344.0,
+          "points": 78
+        },
+        {
+          "value": 1350.0,
+          "points": 77
+        },
+        {
+          "value": 1356.0,
+          "points": 76
+        },
+        {
+          "value": 1362.0,
+          "points": 75
+        },
+        {
+          "value": 1368.0,
+          "points": 74
+        },
+        {
+          "value": 1374.0,
+          "points": 73
+        },
+        {
+          "value": 1380.0,
+          "points": 72
+        },
+        {
+          "value": 1386.0,
+          "points": 71
+        },
+        {
+          "value": 1392.0,
+          "points": 70
+        },
+        {
+          "value": 1398.0,
+          "points": 69
+        },
+        {
+          "value": 1404.0,
+          "points": 68
+        },
+        {
+          "value": 1410.0,
+          "points": 67
+        },
+        {
+          "value": 1416.0,
+          "points": 66
+        },
+        {
+          "value": 1422.0,
+          "points": 65
+        },
+        {
+          "value": 1428.0,
+          "points": 64
+        },
+        {
+          "value": 1434.0,
+          "points": 63
+        },
+        {
+          "value": 1440.0,
+          "points": 62
+        },
+        {
+          "value": 1446.0,
+          "points": 61
+        },
+        {
+          "value": 1452.0,
+          "points": 60
+        },
+        {
+          "value": 1458.0,
+          "points": 59
+        },
+        {
+          "value": 1464.0,
+          "points": 58
+        },
+        {
+          "value": 1470.0,
+          "points": 57
+        },
+        {
+          "value": 1476.0,
+          "points": 56
+        },
+        {
+          "value": 1482.0,
+          "points": 55
+        },
+        {
+          "value": 1488.0,
+          "points": 54
+        },
+        {
+          "value": 1494.0,
+          "points": 53
+        },
+        {
+          "value": 1500.0,
+          "points": 52
+        },
+        {
+          "value": 1507.0,
+          "points": 51
+        },
+        {
+          "value": 1514.0,
+          "points": 50
+        },
+        {
+          "value": 1521.0,
+          "points": 49
+        },
+        {
+          "value": 1528.0,
+          "points": 48
+        },
+        {
+          "value": 1535.0,
+          "points": 47
+        },
+        {
+          "value": 1542.0,
+          "points": 46
+        },
+        {
+          "value": 1550.0,
+          "points": 45
+        },
+        {
+          "value": 1560.0,
+          "points": 44
+        },
+        {
+          "value": 1570.0,
+          "points": 43
+        },
+        {
+          "value": 1580.0,
+          "points": 42
+        },
+        {
+          "value": 1590.0,
+          "points": 41
+        },
+        {
+          "value": 1600.0,
+          "points": 40
+        },
+        {
+          "value": 1610.0,
+          "points": 39
+        },
+        {
+          "value": 1620.0,
+          "points": 38
+        },
+        {
+          "value": 1630.0,
+          "points": 37
+        },
+        {
+          "value": 1640.0,
+          "points": 36
+        },
+        {
+          "value": 1650.0,
+          "points": 35
+        },
+        {
+          "value": 1660.0,
+          "points": 34
+        },
+        {
+          "value": 1670.0,
+          "points": 33
+        },
+        {
+          "value": 1680.0,
+          "points": 32
+        },
+        {
+          "value": 1690.0,
+          "points": 31
+        },
+        {
+          "value": 1700.0,
+          "points": 30
+        },
+        {
+          "value": 1710.0,
+          "points": 29
+        },
+        {
+          "value": 1720.0,
+          "points": 28
+        },
+        {
+          "value": 1730.0,
+          "points": 27
+        },
+        {
+          "value": 1740.0,
+          "points": 26
+        },
+        {
+          "value": 1750.0,
+          "points": 25
+        },
+        {
+          "value": 1760.0,
+          "points": 24
+        },
+        {
+          "value": 1770.0,
+          "points": 23
+        },
+        {
+          "value": 1780.0,
+          "points": 22
+        },
+        {
+          "value": 1790.0,
+          "points": 21
+        },
+        {
+          "value": 1800.0,
+          "points": 20
+        },
+        {
+          "value": 1830.0,
+          "points": 19
+        },
+        {
+          "value": 1860.0,
+          "points": 18
+        },
+        {
+          "value": 1890.0,
+          "points": 17
+        },
+        {
+          "value": 1920.0,
+          "points": 16
+        },
+        {
+          "value": 1960.0,
+          "points": 15
+        },
+        {
+          "value": 2000.0,
+          "points": 14
+        },
+        {
+          "value": 2040.0,
+          "points": 13
+        },
+        {
+          "value": 2100.0,
+          "points": 12
+        },
+        {
+          "value": 2140.0,
+          "points": 11
+        },
+        {
+          "value": 2180.0,
+          "points": 10
+        },
+        {
+          "value": 2220.0,
+          "points": 9
+        },
+        {
+          "value": 2280.0,
+          "points": 8
+        },
+        {
+          "value": 2340.0,
+          "points": 7
+        },
+        {
+          "value": 2400.0,
+          "points": 6
+        },
+        {
+          "value": 2460.0,
+          "points": 5
+        },
+        {
+          "value": 2520.0,
+          "points": 4
+        },
+        {
+          "value": 2580.0,
+          "points": 3
+        },
+        {
+          "value": 2640.0,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "ex_26_s2",
+      "name": "Упражнение N 26. Бег на 5 км (35 лет и старше, 2)",
       "group": "endurance",
       "gender": "any",
       "unit": "мин:сек",
@@ -5965,8 +9534,415 @@
       ]
     },
     {
-      "id": "ex_27",
-      "name": "Упражнение N 27. Лыжная гонка на 5 км",
+      "id": "ex_27_s1",
+      "name": "Упражнение N 27. Лыжная гонка на 5 км (До 35 лет, 1)",
+      "group": "endurance",
+      "gender": "any",
+      "unit": "мин:сек",
+      "isTime": true,
+      "higherIsBetter": false,
+      "table": [
+        {
+          "value": 1080.0,
+          "points": 100
+        },
+        {
+          "value": 1095.0,
+          "points": 99
+        },
+        {
+          "value": 1110.0,
+          "points": 98
+        },
+        {
+          "value": 1125.0,
+          "points": 97
+        },
+        {
+          "value": 1140.0,
+          "points": 96
+        },
+        {
+          "value": 1152.0,
+          "points": 95
+        },
+        {
+          "value": 1164.0,
+          "points": 94
+        },
+        {
+          "value": 1176.0,
+          "points": 93
+        },
+        {
+          "value": 1188.0,
+          "points": 92
+        },
+        {
+          "value": 1200.0,
+          "points": 91
+        },
+        {
+          "value": 1212.0,
+          "points": 90
+        },
+        {
+          "value": 1224.0,
+          "points": 89
+        },
+        {
+          "value": 1236.0,
+          "points": 88
+        },
+        {
+          "value": 1248.0,
+          "points": 87
+        },
+        {
+          "value": 1260.0,
+          "points": 86
+        },
+        {
+          "value": 1270.0,
+          "points": 85
+        },
+        {
+          "value": 1280.0,
+          "points": 84
+        },
+        {
+          "value": 1290.0,
+          "points": 83
+        },
+        {
+          "value": 1300.0,
+          "points": 82
+        },
+        {
+          "value": 1310.0,
+          "points": 81
+        },
+        {
+          "value": 1320.0,
+          "points": 80
+        },
+        {
+          "value": 1327.0,
+          "points": 79
+        },
+        {
+          "value": 1334.0,
+          "points": 78
+        },
+        {
+          "value": 1341.0,
+          "points": 77
+        },
+        {
+          "value": 1349.0,
+          "points": 76
+        },
+        {
+          "value": 1356.0,
+          "points": 75
+        },
+        {
+          "value": 1363.0,
+          "points": 74
+        },
+        {
+          "value": 1380.0,
+          "points": 73
+        },
+        {
+          "value": 1388.0,
+          "points": 72
+        },
+        {
+          "value": 1395.0,
+          "points": 71
+        },
+        {
+          "value": 1403.0,
+          "points": 70
+        },
+        {
+          "value": 1410.0,
+          "points": 69
+        },
+        {
+          "value": 1418.0,
+          "points": 68
+        },
+        {
+          "value": 1425.0,
+          "points": 67
+        },
+        {
+          "value": 1433.0,
+          "points": 66
+        },
+        {
+          "value": 1440.0,
+          "points": 65
+        },
+        {
+          "value": 1447.0,
+          "points": 64
+        },
+        {
+          "value": 1453.0,
+          "points": 63
+        },
+        {
+          "value": 1460.0,
+          "points": 62
+        },
+        {
+          "value": 1466.0,
+          "points": 61
+        },
+        {
+          "value": 1473.0,
+          "points": 60
+        },
+        {
+          "value": 1479.0,
+          "points": 59
+        },
+        {
+          "value": 1486.0,
+          "points": 58
+        },
+        {
+          "value": 1493.0,
+          "points": 57
+        },
+        {
+          "value": 1500.0,
+          "points": 56
+        },
+        {
+          "value": 1509.0,
+          "points": 55
+        },
+        {
+          "value": 1517.0,
+          "points": 54
+        },
+        {
+          "value": 1526.0,
+          "points": 53
+        },
+        {
+          "value": 1534.0,
+          "points": 52
+        },
+        {
+          "value": 1543.0,
+          "points": 51
+        },
+        {
+          "value": 1551.0,
+          "points": 50
+        },
+        {
+          "value": 1560.0,
+          "points": 49
+        },
+        {
+          "value": 1570.0,
+          "points": 48
+        },
+        {
+          "value": 1580.0,
+          "points": 47
+        },
+        {
+          "value": 1590.0,
+          "points": 46
+        },
+        {
+          "value": 1600.0,
+          "points": 45
+        },
+        {
+          "value": 1610.0,
+          "points": 44
+        },
+        {
+          "value": 1620.0,
+          "points": 43
+        },
+        {
+          "value": 1630.0,
+          "points": 42
+        },
+        {
+          "value": 1640.0,
+          "points": 41
+        },
+        {
+          "value": 1650.0,
+          "points": 40
+        },
+        {
+          "value": 1660.0,
+          "points": 39
+        },
+        {
+          "value": 1670.0,
+          "points": 38
+        },
+        {
+          "value": 1680.0,
+          "points": 37
+        },
+        {
+          "value": 1690.0,
+          "points": 36
+        },
+        {
+          "value": 1700.0,
+          "points": 35
+        },
+        {
+          "value": 1710.0,
+          "points": 34
+        },
+        {
+          "value": 1720.0,
+          "points": 33
+        },
+        {
+          "value": 1730.0,
+          "points": 32
+        },
+        {
+          "value": 1740.0,
+          "points": 31
+        },
+        {
+          "value": 1750.0,
+          "points": 30
+        },
+        {
+          "value": 1760.0,
+          "points": 29
+        },
+        {
+          "value": 1770.0,
+          "points": 28
+        },
+        {
+          "value": 1780.0,
+          "points": 27
+        },
+        {
+          "value": 1790.0,
+          "points": 26
+        },
+        {
+          "value": 1800.0,
+          "points": 25
+        },
+        {
+          "value": 1810.0,
+          "points": 24
+        },
+        {
+          "value": 1820.0,
+          "points": 23
+        },
+        {
+          "value": 1830.0,
+          "points": 22
+        },
+        {
+          "value": 1840.0,
+          "points": 21
+        },
+        {
+          "value": 1850.0,
+          "points": 20
+        },
+        {
+          "value": 1860.0,
+          "points": 19
+        },
+        {
+          "value": 1875.0,
+          "points": 18
+        },
+        {
+          "value": 1890.0,
+          "points": 17
+        },
+        {
+          "value": 1905.0,
+          "points": 16
+        },
+        {
+          "value": 1920.0,
+          "points": 15
+        },
+        {
+          "value": 1935.0,
+          "points": 14
+        },
+        {
+          "value": 1950.0,
+          "points": 13
+        },
+        {
+          "value": 1965.0,
+          "points": 12
+        },
+        {
+          "value": 1980.0,
+          "points": 11
+        },
+        {
+          "value": 1995.0,
+          "points": 10
+        },
+        {
+          "value": 2010.0,
+          "points": 9
+        },
+        {
+          "value": 2025.0,
+          "points": 8
+        },
+        {
+          "value": 2040.0,
+          "points": 7
+        },
+        {
+          "value": 2055.0,
+          "points": 6
+        },
+        {
+          "value": 2070.0,
+          "points": 5
+        },
+        {
+          "value": 2085.0,
+          "points": 4
+        },
+        {
+          "value": 2100.0,
+          "points": 3
+        },
+        {
+          "value": 2115.0,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "ex_27_s2",
+      "name": "Упражнение N 27. Лыжная гонка на 5 км (35 лет и старше, 2)",
       "group": "endurance",
       "gender": "any",
       "unit": "мин:сек",
@@ -6372,8 +10348,415 @@
       ]
     },
     {
-      "id": "ex_28",
-      "name": "Упражнение N 28. Плавание на 500 м вольным стилем",
+      "id": "ex_28_s1",
+      "name": "Упражнение N 28. Плавание на 500 м вольным стилем (До 35 лет, 1)",
+      "group": "endurance",
+      "gender": "any",
+      "unit": "мин:сек",
+      "isTime": true,
+      "higherIsBetter": false,
+      "table": [
+        {
+          "value": 540.0,
+          "points": 100
+        },
+        {
+          "value": 545.0,
+          "points": 99
+        },
+        {
+          "value": 550.0,
+          "points": 98
+        },
+        {
+          "value": 555.0,
+          "points": 97
+        },
+        {
+          "value": 560.0,
+          "points": 96
+        },
+        {
+          "value": 565.0,
+          "points": 95
+        },
+        {
+          "value": 570.0,
+          "points": 94
+        },
+        {
+          "value": 575.0,
+          "points": 93
+        },
+        {
+          "value": 580.0,
+          "points": 92
+        },
+        {
+          "value": 585.0,
+          "points": 91
+        },
+        {
+          "value": 590.0,
+          "points": 90
+        },
+        {
+          "value": 595.0,
+          "points": 89
+        },
+        {
+          "value": 600.0,
+          "points": 88
+        },
+        {
+          "value": 605.0,
+          "points": 87
+        },
+        {
+          "value": 610.0,
+          "points": 86
+        },
+        {
+          "value": 615.0,
+          "points": 85
+        },
+        {
+          "value": 620.0,
+          "points": 84
+        },
+        {
+          "value": 625.0,
+          "points": 83
+        },
+        {
+          "value": 630.0,
+          "points": 82
+        },
+        {
+          "value": 635.0,
+          "points": 81
+        },
+        {
+          "value": 640.0,
+          "points": 80
+        },
+        {
+          "value": 645.0,
+          "points": 79
+        },
+        {
+          "value": 650.0,
+          "points": 78
+        },
+        {
+          "value": 655.0,
+          "points": 77
+        },
+        {
+          "value": 660.0,
+          "points": 76
+        },
+        {
+          "value": 665.0,
+          "points": 75
+        },
+        {
+          "value": 670.0,
+          "points": 74
+        },
+        {
+          "value": 675.0,
+          "points": 73
+        },
+        {
+          "value": 680.0,
+          "points": 72
+        },
+        {
+          "value": 685.0,
+          "points": 71
+        },
+        {
+          "value": 690.0,
+          "points": 70
+        },
+        {
+          "value": 695.0,
+          "points": 69
+        },
+        {
+          "value": 700.0,
+          "points": 68
+        },
+        {
+          "value": 705.0,
+          "points": 67
+        },
+        {
+          "value": 710.0,
+          "points": 66
+        },
+        {
+          "value": 715.0,
+          "points": 65
+        },
+        {
+          "value": 720.0,
+          "points": 64
+        },
+        {
+          "value": 725.0,
+          "points": 63
+        },
+        {
+          "value": 730.0,
+          "points": 62
+        },
+        {
+          "value": 735.0,
+          "points": 61
+        },
+        {
+          "value": 740.0,
+          "points": 60
+        },
+        {
+          "value": 745.0,
+          "points": 59
+        },
+        {
+          "value": 750.0,
+          "points": 58
+        },
+        {
+          "value": 755.0,
+          "points": 57
+        },
+        {
+          "value": 760.0,
+          "points": 56
+        },
+        {
+          "value": 765.0,
+          "points": 55
+        },
+        {
+          "value": 770.0,
+          "points": 54
+        },
+        {
+          "value": 775.0,
+          "points": 53
+        },
+        {
+          "value": 780.0,
+          "points": 52
+        },
+        {
+          "value": 785.0,
+          "points": 51
+        },
+        {
+          "value": 790.0,
+          "points": 50
+        },
+        {
+          "value": 795.0,
+          "points": 49
+        },
+        {
+          "value": 800.0,
+          "points": 48
+        },
+        {
+          "value": 805.0,
+          "points": 47
+        },
+        {
+          "value": 810.0,
+          "points": 46
+        },
+        {
+          "value": 815.0,
+          "points": 45
+        },
+        {
+          "value": 820.0,
+          "points": 44
+        },
+        {
+          "value": 825.0,
+          "points": 43
+        },
+        {
+          "value": 830.0,
+          "points": 42
+        },
+        {
+          "value": 835.0,
+          "points": 41
+        },
+        {
+          "value": 840.0,
+          "points": 40
+        },
+        {
+          "value": 845.0,
+          "points": 39
+        },
+        {
+          "value": 850.0,
+          "points": 38
+        },
+        {
+          "value": 855.0,
+          "points": 37
+        },
+        {
+          "value": 860.0,
+          "points": 36
+        },
+        {
+          "value": 865.0,
+          "points": 35
+        },
+        {
+          "value": 870.0,
+          "points": 34
+        },
+        {
+          "value": 875.0,
+          "points": 33
+        },
+        {
+          "value": 880.0,
+          "points": 32
+        },
+        {
+          "value": 885.0,
+          "points": 31
+        },
+        {
+          "value": 890.0,
+          "points": 30
+        },
+        {
+          "value": 895.0,
+          "points": 29
+        },
+        {
+          "value": 900.0,
+          "points": 28
+        },
+        {
+          "value": 905.0,
+          "points": 27
+        },
+        {
+          "value": 910.0,
+          "points": 26
+        },
+        {
+          "value": 915.0,
+          "points": 25
+        },
+        {
+          "value": 920.0,
+          "points": 24
+        },
+        {
+          "value": 925.0,
+          "points": 23
+        },
+        {
+          "value": 930.0,
+          "points": 22
+        },
+        {
+          "value": 935.0,
+          "points": 21
+        },
+        {
+          "value": 940.0,
+          "points": 20
+        },
+        {
+          "value": 945.0,
+          "points": 19
+        },
+        {
+          "value": 950.0,
+          "points": 18
+        },
+        {
+          "value": 955.0,
+          "points": 17
+        },
+        {
+          "value": 960.0,
+          "points": 16
+        },
+        {
+          "value": 965.0,
+          "points": 15
+        },
+        {
+          "value": 970.0,
+          "points": 14
+        },
+        {
+          "value": 975.0,
+          "points": 13
+        },
+        {
+          "value": 980.0,
+          "points": 12
+        },
+        {
+          "value": 985.0,
+          "points": 11
+        },
+        {
+          "value": 990.0,
+          "points": 10
+        },
+        {
+          "value": 995.0,
+          "points": 9
+        },
+        {
+          "value": 1000.0,
+          "points": 8
+        },
+        {
+          "value": 1005.0,
+          "points": 7
+        },
+        {
+          "value": 1010.0,
+          "points": 6
+        },
+        {
+          "value": 1015.0,
+          "points": 5
+        },
+        {
+          "value": 1020.0,
+          "points": 4
+        },
+        {
+          "value": 1025.0,
+          "points": 3
+        },
+        {
+          "value": 1030.0,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "ex_28_s2",
+      "name": "Упражнение N 28. Плавание на 500 м вольным стилем (35 лет и старше, 2)",
       "group": "endurance",
       "gender": "any",
       "unit": "мин:сек",
@@ -6779,12 +11162,419 @@
       ]
     },
     {
-      "id": "ex_29",
-      "name": "Упражнение N 29. Восхождение на платформу (тумбу)",
+      "id": "ex_29_s1",
+      "name": "Упражнение N 29. Восхождение на платформу (тумбу) (До 35 лет, 1)",
       "group": "endurance",
       "gender": "any",
-      "unit": "мин:сек",
-      "isTime": true,
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 400.0,
+          "points": 100
+        },
+        {
+          "value": 398.0,
+          "points": 99
+        },
+        {
+          "value": 396.0,
+          "points": 98
+        },
+        {
+          "value": 394.0,
+          "points": 97
+        },
+        {
+          "value": 392.0,
+          "points": 96
+        },
+        {
+          "value": 390.0,
+          "points": 95
+        },
+        {
+          "value": 388.0,
+          "points": 94
+        },
+        {
+          "value": 386.0,
+          "points": 93
+        },
+        {
+          "value": 384.0,
+          "points": 92
+        },
+        {
+          "value": 382.0,
+          "points": 91
+        },
+        {
+          "value": 380.0,
+          "points": 90
+        },
+        {
+          "value": 378.0,
+          "points": 89
+        },
+        {
+          "value": 376.0,
+          "points": 88
+        },
+        {
+          "value": 374.0,
+          "points": 87
+        },
+        {
+          "value": 372.0,
+          "points": 86
+        },
+        {
+          "value": 370.0,
+          "points": 85
+        },
+        {
+          "value": 368.0,
+          "points": 84
+        },
+        {
+          "value": 366.0,
+          "points": 83
+        },
+        {
+          "value": 364.0,
+          "points": 82
+        },
+        {
+          "value": 362.0,
+          "points": 81
+        },
+        {
+          "value": 360.0,
+          "points": 80
+        },
+        {
+          "value": 358.0,
+          "points": 79
+        },
+        {
+          "value": 356.0,
+          "points": 78
+        },
+        {
+          "value": 354.0,
+          "points": 77
+        },
+        {
+          "value": 352.0,
+          "points": 76
+        },
+        {
+          "value": 350.0,
+          "points": 75
+        },
+        {
+          "value": 348.0,
+          "points": 74
+        },
+        {
+          "value": 346.0,
+          "points": 73
+        },
+        {
+          "value": 344.0,
+          "points": 72
+        },
+        {
+          "value": 342.0,
+          "points": 71
+        },
+        {
+          "value": 340.0,
+          "points": 70
+        },
+        {
+          "value": 338.0,
+          "points": 69
+        },
+        {
+          "value": 336.0,
+          "points": 68
+        },
+        {
+          "value": 334.0,
+          "points": 67
+        },
+        {
+          "value": 332.0,
+          "points": 66
+        },
+        {
+          "value": 330.0,
+          "points": 65
+        },
+        {
+          "value": 328.0,
+          "points": 64
+        },
+        {
+          "value": 326.0,
+          "points": 63
+        },
+        {
+          "value": 324.0,
+          "points": 62
+        },
+        {
+          "value": 322.0,
+          "points": 61
+        },
+        {
+          "value": 320.0,
+          "points": 60
+        },
+        {
+          "value": 318.0,
+          "points": 59
+        },
+        {
+          "value": 316.0,
+          "points": 58
+        },
+        {
+          "value": 314.0,
+          "points": 57
+        },
+        {
+          "value": 310.0,
+          "points": 56
+        },
+        {
+          "value": 308.0,
+          "points": 55
+        },
+        {
+          "value": 306.0,
+          "points": 54
+        },
+        {
+          "value": 304.0,
+          "points": 53
+        },
+        {
+          "value": 302.0,
+          "points": 52
+        },
+        {
+          "value": 300.0,
+          "points": 51
+        },
+        {
+          "value": 298.0,
+          "points": 50
+        },
+        {
+          "value": 296.0,
+          "points": 49
+        },
+        {
+          "value": 294.0,
+          "points": 48
+        },
+        {
+          "value": 292.0,
+          "points": 47
+        },
+        {
+          "value": 290.0,
+          "points": 46
+        },
+        {
+          "value": 288.0,
+          "points": 45
+        },
+        {
+          "value": 286.0,
+          "points": 44
+        },
+        {
+          "value": 284.0,
+          "points": 43
+        },
+        {
+          "value": 282.0,
+          "points": 42
+        },
+        {
+          "value": 280.0,
+          "points": 41
+        },
+        {
+          "value": 278.0,
+          "points": 40
+        },
+        {
+          "value": 276.0,
+          "points": 39
+        },
+        {
+          "value": 274.0,
+          "points": 38
+        },
+        {
+          "value": 272.0,
+          "points": 37
+        },
+        {
+          "value": 270.0,
+          "points": 36
+        },
+        {
+          "value": 268.0,
+          "points": 35
+        },
+        {
+          "value": 266.0,
+          "points": 34
+        },
+        {
+          "value": 264.0,
+          "points": 33
+        },
+        {
+          "value": 262.0,
+          "points": 32
+        },
+        {
+          "value": 260.0,
+          "points": 31
+        },
+        {
+          "value": 258.0,
+          "points": 30
+        },
+        {
+          "value": 256.0,
+          "points": 29
+        },
+        {
+          "value": 254.0,
+          "points": 28
+        },
+        {
+          "value": 252.0,
+          "points": 27
+        },
+        {
+          "value": 250.0,
+          "points": 26
+        },
+        {
+          "value": 248.0,
+          "points": 25
+        },
+        {
+          "value": 246.0,
+          "points": 24
+        },
+        {
+          "value": 244.0,
+          "points": 23
+        },
+        {
+          "value": 242.0,
+          "points": 22
+        },
+        {
+          "value": 240.0,
+          "points": 21
+        },
+        {
+          "value": 238.0,
+          "points": 20
+        },
+        {
+          "value": 236.0,
+          "points": 19
+        },
+        {
+          "value": 234.0,
+          "points": 18
+        },
+        {
+          "value": 232.0,
+          "points": 17
+        },
+        {
+          "value": 231.0,
+          "points": 16
+        },
+        {
+          "value": 230.0,
+          "points": 15
+        },
+        {
+          "value": 229.0,
+          "points": 14
+        },
+        {
+          "value": 228.0,
+          "points": 13
+        },
+        {
+          "value": 227.0,
+          "points": 12
+        },
+        {
+          "value": 226.0,
+          "points": 11
+        },
+        {
+          "value": 225.0,
+          "points": 10
+        },
+        {
+          "value": 224.0,
+          "points": 9
+        },
+        {
+          "value": 223.0,
+          "points": 8
+        },
+        {
+          "value": 222.0,
+          "points": 7
+        },
+        {
+          "value": 221.0,
+          "points": 6
+        },
+        {
+          "value": 220.0,
+          "points": 5
+        },
+        {
+          "value": 219.0,
+          "points": 4
+        },
+        {
+          "value": 218.0,
+          "points": 3
+        },
+        {
+          "value": 217.0,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "ex_29_s2",
+      "name": "Упражнение N 29. Восхождение на платформу (тумбу) (35 лет и старше, 2)",
+      "group": "endurance",
+      "gender": "any",
+      "unit": "раз",
+      "isTime": false,
       "higherIsBetter": true,
       "table": [
         {
@@ -10783,8 +15573,227 @@
       ]
     },
     {
-      "id": "ex_45_t2",
-      "name": "Упражнение N 45. Общее контрольное упражнение на единой полосе препятствий (табл. 2)",
+      "id": "ex_45_s1",
+      "name": "Упражнение N 45. Общее контрольное упражнение на единой полосе препятствий (До 35 лет)",
+      "group": "special",
+      "gender": "any",
+      "unit": "мин:сек",
+      "isTime": true,
+      "higherIsBetter": false,
+      "table": [
+        {
+          "value": 110.0,
+          "points": 100
+        },
+        {
+          "value": 111.0,
+          "points": 99
+        },
+        {
+          "value": 112.0,
+          "points": 98
+        },
+        {
+          "value": 113.0,
+          "points": 97
+        },
+        {
+          "value": 114.0,
+          "points": 96
+        },
+        {
+          "value": 115.0,
+          "points": 95
+        },
+        {
+          "value": 116.0,
+          "points": 94
+        },
+        {
+          "value": 117.0,
+          "points": 93
+        },
+        {
+          "value": 118.0,
+          "points": 92
+        },
+        {
+          "value": 119.0,
+          "points": 91
+        },
+        {
+          "value": 120.0,
+          "points": 90
+        },
+        {
+          "value": 121.0,
+          "points": 89
+        },
+        {
+          "value": 122.0,
+          "points": 88
+        },
+        {
+          "value": 123.0,
+          "points": 87
+        },
+        {
+          "value": 124.0,
+          "points": 86
+        },
+        {
+          "value": 125.0,
+          "points": 85
+        },
+        {
+          "value": 126.0,
+          "points": 84
+        },
+        {
+          "value": 127.0,
+          "points": 83
+        },
+        {
+          "value": 128.0,
+          "points": 82
+        },
+        {
+          "value": 129.0,
+          "points": 81
+        },
+        {
+          "value": 130.0,
+          "points": 80
+        },
+        {
+          "value": 131.0,
+          "points": 79
+        },
+        {
+          "value": 132.0,
+          "points": 78
+        },
+        {
+          "value": 133.0,
+          "points": 77
+        },
+        {
+          "value": 134.0,
+          "points": 76
+        },
+        {
+          "value": 135.0,
+          "points": 75
+        },
+        {
+          "value": 136.0,
+          "points": 73
+        },
+        {
+          "value": 137.0,
+          "points": 71
+        },
+        {
+          "value": 138.0,
+          "points": 69
+        },
+        {
+          "value": 139.0,
+          "points": 67
+        },
+        {
+          "value": 140.0,
+          "points": 65
+        },
+        {
+          "value": 141.0,
+          "points": 63
+        },
+        {
+          "value": 142.0,
+          "points": 61
+        },
+        {
+          "value": 143.0,
+          "points": 60
+        },
+        {
+          "value": 144.0,
+          "points": 57
+        },
+        {
+          "value": 145.0,
+          "points": 54
+        },
+        {
+          "value": 146.0,
+          "points": 51
+        },
+        {
+          "value": 147.0,
+          "points": 47
+        },
+        {
+          "value": 148.0,
+          "points": 44
+        },
+        {
+          "value": 149.0,
+          "points": 40
+        },
+        {
+          "value": 150.0,
+          "points": 36
+        },
+        {
+          "value": 151.0,
+          "points": 32
+        },
+        {
+          "value": 152.0,
+          "points": 28
+        },
+        {
+          "value": 153.0,
+          "points": 24
+        },
+        {
+          "value": 154.0,
+          "points": 21
+        },
+        {
+          "value": 155.0,
+          "points": 20
+        },
+        {
+          "value": 156.0,
+          "points": 18
+        },
+        {
+          "value": 157.0,
+          "points": 16
+        },
+        {
+          "value": 158.0,
+          "points": 14
+        },
+        {
+          "value": 159.0,
+          "points": 12
+        },
+        {
+          "value": 160.0,
+          "points": 10
+        },
+        {
+          "value": 161.0,
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "ex_45_s2",
+      "name": "Упражнение N 45. Общее контрольное упражнение на единой полосе препятствий (35 лет и старше)",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -11002,7 +16011,7 @@
       ]
     },
     {
-      "id": "ex_46_t2",
+      "id": "ex_46",
       "name": "Упражнение N 46. Специальное контрольное упражнение для курсантов образовательных организаций, готовящих специалистов для подразделений и воинских частей Сухопутных войск (кроме танковых, зенитных ракетных, инженерных и самоходных артиллерийских воинских частей, танковых подразделений мотострелковых воинских частей), морской пехоты (табл. 2)",
       "group": "special",
       "gender": "any",
@@ -11385,7 +16394,7 @@
       ]
     },
     {
-      "id": "ex_47_t2",
+      "id": "ex_47",
       "name": "Упражнение N 47 Специальное контрольное упражнение для курсантов образовательных организаций, готовящих специалистов для танковых, зенитных ракетных, ракетных, инженерных и самоходных артиллерийских воинских частей, танковых подразделений мотострелковых воинских частей (табл. 2)",
       "group": "special",
       "gender": "any",
@@ -11768,7 +16777,7 @@
       ]
     },
     {
-      "id": "ex_48_t2",
+      "id": "ex_48",
       "name": "Упражнение N 48. Специальное контрольное упражнение для военнослужащих Воздушно-десантных войск (табл. 2)",
       "group": "special",
       "gender": "any",
@@ -12151,7 +17160,7 @@
       ]
     },
     {
-      "id": "ex_49_t2",
+      "id": "ex_49",
       "name": "Упражнение N 49. Специальное контрольное упражнение для военнослужащих надводных кораблей и подводных лодок, курсантов образовательных организаций (учебных воинских частей), готовящих специалистов для надводных кораблей и подводных лодок (табл. 2)",
       "group": "special",
       "gender": "any",
@@ -12534,7 +17543,7 @@
       ]
     },
     {
-      "id": "ex_50_t2",
+      "id": "ex_50",
       "name": "Упражнение N 50. Специальное контрольное упражнение для военнослужащих горных подразделений (табл. 2)",
       "group": "special",
       "gender": "any",
@@ -12917,7 +17926,7 @@
       ]
     },
     {
-      "id": "ex_51_t2",
+      "id": "ex_51",
       "name": "Упражнение N 51. Общее контрольное упражнение на специальной полосе препятствий для военнослужащих (табл. 2)",
       "group": "special",
       "gender": "any",
@@ -13188,7 +18197,7 @@
       ]
     },
     {
-      "id": "ex_52_t2",
+      "id": "ex_52",
       "name": "Упражнение N 52. Общее контрольное упражнение на специальной морской полосе препятствий для военнослужащих (табл. 2)",
       "group": "special",
       "gender": "any",
@@ -14967,7 +19976,7 @@
     },
     {
       "id": "ex_61",
-      "name": "Упражнение N 61. Комплексное упражнение Квадрат",
+      "name": "Упражнение N 61. Комплексное упражнение \"Квадрат\"",
       "group": "special",
       "gender": "any",
       "unit": "мин:сек",
@@ -15770,7 +20779,7 @@
       ]
     },
     {
-      "id": "ex_65_t2",
+      "id": "ex_65",
       "name": "Упражнение N 65. Упражнение на батуте (табл. 2)",
       "group": "special",
       "gender": "any",
