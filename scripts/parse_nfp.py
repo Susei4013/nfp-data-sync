@@ -23,7 +23,6 @@ HEADERS = {
     "Accept-Language": "ru-RU,ru;q=0.9",
 }
 
-# Ключевые слова для определения упражнений, где время записывается как ММ.СС
 MIN_SEC_KEYWORDS = (
     "400 м",
     "500 м",
@@ -42,6 +41,7 @@ MIN_SEC_KEYWORDS = (
     "бег с преодолением",
     "вис на перекладине",
     "нырян",
+    "восхождение",
 )
 
 SEC_KEYWORDS = (
@@ -74,12 +74,9 @@ def fetch_soup(session: requests.Session, url: str, retries: int = 3) -> Beautif
 
 
 def extract_revision_date(soup: BeautifulSoup) -> str:
-    """Извлекает дату редакции из заголовка, например '(ред. от 08.12.2025)'."""
     text = soup.get_text(" ", strip=True)
     match = re.search(r"ред\.\s*от\s*(\d{2}\.\d{2}\.\d{4})", text)
-    if match:
-        return match.group(1)
-    return "20.04.2023"
+    return match.group(1) if match else "20.04.2023"
 
 
 def _safe_span(raw: object) -> int:
@@ -91,10 +88,7 @@ def _safe_span(raw: object) -> int:
 
 
 def table_to_matrix(table: Tag) -> list[list[str]]:
-    """
-    Преобразует HTML-таблицу в двумерный список строк с разворотом rowspan/colspan.
-    Сохраняет исходные строки (например, '12.30') без обрезки нулей.
-    """
+    """Разворачивает HTML-таблицу с rowspan/colspan без искажения строк времени."""
     matrix: list[list[str]] = []
     spans: dict[tuple[int, int], str] = {}
 
@@ -126,10 +120,102 @@ def table_to_matrix(table: Tag) -> list[list[str]]:
     return matrix
 
 
+def detect_exercise_group(soup: BeautifulSoup, url: str, title: str) -> str:
+    """
+    Определяет группу упражнения: strength, speed, endurance, agility, special.
+    Проверяет хлебные крошки на странице sudact.ru и URL.
+    """
+    low_url = url.lower()
+    if "spetsialnye" in low_url:
+        return "special"
+
+    # Собираем текст хлебных крошек и заголовков навигации
+    breadcrumb_parts: list[str] = []
+    for sel in (
+        ".b-breadcrumbs",
+        ".breadcrumbs",
+        "nav",
+        ".law-breadcrumbs",
+        ".doc-path",
+    ):
+        for el in soup.select(sel):
+            breadcrumb_parts.append(el.get_text(" ", strip=True))
+    # Также проверяем ссылки выше H1 (часто путь документа выводится ссылками)
+    h1 = soup.find("h1")
+    if h1:
+        for prev in h1.find_all_previous("a", limit=8):
+            breadcrumb_parts.append(prev.get_text(" ", strip=True))
+
+    crumb_text = " ".join(breadcrumb_parts).lower()
+
+    if "специальн" in crumb_text or "военно-приклад" in crumb_text:
+        return "special"
+    if "силы" in crumb_text or "силов" in crumb_text:
+        return "strength"
+    if "быстрот" in crumb_text:
+        return "speed"
+    if "выносливост" in crumb_text:
+        return "endurance"
+    if "ловкост" in crumb_text:
+        return "agility"
+
+    # Фолбэк по структуре URL Приложения № 5 на sudact.ru
+    if "napravlennye-na-razvitie_3" in low_url:
+        return "agility"
+    if "napravlennye-na-razvitie_2" in low_url:
+        return "endurance"
+    if "napravlennye-na-razvitie_1" in low_url:
+        return "speed"
+    if "napravlennye-na-razvitie/" in low_url:
+        return "strength"
+
+    # Фолбэк по названию упражнения
+    low_t = title.lower()
+    if any(
+        k in low_t
+        for k in (
+            "подтягив",
+            "отжим",
+            "сгибан",
+            "гир",
+            "штанг",
+            "силой",
+            "переворот",
+            "брусь",
+        )
+    ):
+        return "strength"
+    if any(k in low_t for k in ("60 м", "100 м", "челноч")):
+        return "speed"
+    if any(k in low_t for k in ("1 км", "3 км", "5 км", "лыж", "400 м", "500 м")):
+        return "endurance"
+    if any(k in low_t for k in ("ловкост", "прыж", "кувыр", "передвижен")):
+        return "agility"
+
+    return "special"
+
+
+def detect_table_gender(table: Tag, header_text: str, page_title: str) -> str:
+    """Определяет пол для таблицы: 'male', 'female' или 'any'."""
+    prev_text = ""
+    prev = table.find_previous(["p", "h2", "h3", "h4", "div"])
+    if prev:
+        prev_text = prev.get_text(" ", strip=True)[:200]
+
+    combined = f"{page_title} {prev_text} {header_text}".lower()
+    has_female = "женщин" in combined or "женск" in combined
+    has_male = "мужчин" in combined or "мужск" in combined
+
+    if has_female and not has_male:
+        return "female"
+    if has_male and not has_female:
+        return "male"
+    return "any"
+
+
 def detect_unit_and_time(
     title: str, header_text: str, sample_cells: list[str]
 ) -> tuple[str, bool]:
-    """Определяет единицу измерения и флаг isTime для упражнения."""
     combined = f"{title} {header_text}".lower()
 
     if any(k in combined for k in MIN_SEC_KEYWORDS) or "мин" in header_text.lower():
@@ -143,7 +229,6 @@ def detect_unit_and_time(
     ):
         return "сек", False
 
-    # Если встречаются дробные числа (12,4 / 12.4) и это не метры — вероятнее всего секунды
     if any(re.search(r"\d+[.,]\d+", c) for c in sample_cells):
         if "м" in header_text.lower() and "мин" not in header_text.lower():
             return "м", False
@@ -164,19 +249,14 @@ def parse_points(raw: str) -> int | None:
 
 
 def parse_result_value(raw: str, is_time: bool) -> float | None:
-    """
-    Парсит значение результата:
-    - Для is_time=True: '12.30', '12,30', '12:30', '12 мин 30 с' -> 750.0 (секунды)
-    - Для обычных чисел: '25', '12,4' -> 25.0, 12.4
-    """
     cleaned = raw.strip().replace("\xa0", "").lower()
     if not cleaned or cleaned in ("-", "—", "–"):
         return None
 
     if is_time:
-        # Формат "12 мин 30 с" или "1 ч 05 мин"
         h_m_s = re.search(
-            r"(?:(\d+)\s*ч)?\s*(?:(\d+)\s*мин)?\s*(?:(\d+(?:[.,]\d+)?)\s*с)?", cleaned
+            r"(?:(\d+)\s*ч)?\s*(?:(\d+)\s*мин)?\s*(?:(\d+(?:[.,]\d+)?)\s*с)?",
+            cleaned,
         )
         if h_m_s and ("мин" in cleaned or "ч" in cleaned):
             hours = int(h_m_s.group(1) or 0)
@@ -185,17 +265,13 @@ def parse_result_value(raw: str, is_time: bool) -> float | None:
             total = hours * 3600 + mins * 60 + secs
             return total if total > 0 else None
 
-        # Формат "12:30" или "12.30" или "12,30"
         mm_ss = re.search(r"(\d+)[:.,](\d{1,2})", cleaned)
         if mm_ss:
             mins = int(mm_ss.group(1))
-            sec_str = mm_ss.group(2)
-            # В таблицах НФП '12.30' = 12 мин 30 сек, '12.05' = 12 мин 5 сек
-            secs = int(sec_str)
+            secs = int(mm_ss.group(2))
             if secs < 60:
                 return float(mins * 60 + secs)
 
-        # Просто целые секунды (например, "55")
         only_num = re.search(r"\d+(?:[.,]\d+)?", cleaned)
         return float(only_num.group(0).replace(",", ".")) if only_num else None
 
@@ -204,10 +280,6 @@ def parse_result_value(raw: str, is_time: bool) -> float | None:
 
 
 def find_column_pairs(matrix: list[list[str]]) -> tuple[list[tuple[int, int]], int]:
-    """
-    Находит пары колонок (result_col, points_col) и индекс строки начала данных.
-    Поддерживает обе раскладки: [Результат | Баллы] и [Баллы | Результат].
-    """
     max_header_rows = min(3, len(matrix))
     best_pairs: list[tuple[int, int]] = []
     data_start_row = 1
@@ -235,8 +307,6 @@ def find_column_pairs(matrix: list[list[str]]) -> tuple[list[tuple[int, int]], i
             best_pairs = pairs
             data_start_row = r_idx + 1
 
-    # Фолбэк: если шапка нестандартная, но в таблице четное число колонок (>=2)
-    # и в четных/нечетных колонках идут баллы от 1 до 100
     if (
         not best_pairs
         and len(matrix) >= 5
@@ -251,7 +321,6 @@ def find_column_pairs(matrix: list[list[str]]) -> tuple[list[tuple[int, int]], i
 
 
 def collect_exercise_links(session: requests.Session) -> list[tuple[str, str]]:
-    """Собирает список уникальных ссылок на страницы упражнений из Приложения № 5."""
     soup = fetch_soup(session, APPENDIX_5_URL)
     links: list[tuple[str, str]] = []
     seen_urls: set[str] = set()
@@ -271,18 +340,17 @@ def collect_exercise_links(session: requests.Session) -> list[tuple[str, str]]:
 def parse_exercise_page(
     session: requests.Session, fallback_title: str, url: str
 ) -> list[dict]:
-    """Парсит одну страницу упражнения (может содержать 1 или несколько таблиц)."""
     soup = fetch_soup(session, url)
 
     h1 = soup.find("h1")
     page_title = (
         " ".join(h1.get_text(" ", strip=True).split()) if h1 else fallback_title
     )
-    # Убираем хвост вида "Приказ Министра обороны..."
     page_title = re.split(r"Приказ Министра обороны", page_title)[0].strip()
 
     num_match = re.search(r"uprazhnenie-n-(\d+)", url)
     ex_num = num_match.group(1) if num_match else "0"
+    group = detect_exercise_group(soup, url, page_title)
 
     parsed_exercises: list[dict] = []
     tables = soup.find_all("table")
@@ -297,8 +365,8 @@ def parse_exercise_page(
             continue
 
         header_text = " ".join(" ".join(r) for r in matrix[:start_row])
+        gender = detect_table_gender(table, header_text, page_title)
 
-        # Собираем сырые образцы результатов для определения единицы измерения
         sample_results: list[str] = []
         for row in matrix[start_row:]:
             for res_col, _ in pairs:
@@ -332,14 +400,23 @@ def parse_exercise_page(
 
         higher_is_better = sorted_rows[0]["value"] > sorted_rows[-1]["value"]
 
-        # Если на странице несколько таблиц (например, мужчины / женщины или весовые категории)
-        suffix = f" (табл. {t_idx + 1})" if len(tables) > 1 and t_idx > 0 else ""
+        suffix = ""
+        if len(tables) > 1:
+            if gender == "female":
+                suffix = " (женщины)"
+            elif gender == "male":
+                suffix = " (мужчины)"
+            elif t_idx > 0:
+                suffix = f" (табл. {t_idx + 1})"
+
         ex_id = f"ex_{ex_num}" if t_idx == 0 else f"ex_{ex_num}_t{t_idx + 1}"
 
         parsed_exercises.append(
             {
                 "id": ex_id,
                 "name": f"{page_title}{suffix}",
+                "group": group,
+                "gender": gender,
                 "unit": unit,
                 "isTime": is_time,
                 "higherIsBetter": higher_is_better,
@@ -350,99 +427,173 @@ def parse_exercise_page(
     return parsed_exercises
 
 
+def _extract_int(cell: str) -> int | None:
+    m = re.search(r"\d+", cell.replace("\xa0", ""))
+    return int(m.group(0)) if m else None
+
+
+def _extract_all_ints(cell: str) -> list[int]:
+    return [int(x) for x in re.findall(r"\d+", cell.replace("\xa0", ""))]
+
+
+def _parse_categories(raw: str) -> list[int]:
+    cleaned = raw.strip().replace("–", "-").replace("—", "-")
+    range_m = re.search(r"(\d)\s*-\s*(\d)", cleaned)
+    if range_m:
+        start, end = int(range_m.group(1)), int(range_m.group(2))
+        return list(range(start, end + 1))
+    cats = [int(c) for c in re.findall(r"[123]", cleaned)]
+    return sorted(set(cats))
+
+
 def parse_grade_rules(session: requests.Session) -> list[dict]:
     """
-    Парсит Приложение № 6 (таблицы оценки уровня физподготовленности).
-    Определяет колонку с количеством упражнений (3/4/5) по шапке таблицы.
+    Парсит 20-колоночную таблицу Приложения № 6 Приказа МО РФ № 230:
+      col 0: № п/п
+      col 1: Военнослужащие / возрастная группа
+      col 2: Номер категории (1, 2, 3, 1 - 3)
+      col 3: Минимум баллов в одном упражнении
+      col 4..6:   В двух упражнениях ("5", "4", "3")
+      col 7..9:   В трех упражнениях ("5", "4", "3")
+      col 10..12: В четырех упражнениях ("5", "4", "3")
+      col 13..15: В пяти упражнениях ("5", "4", "3")
+      col 16..19: Квалификационные уровни (Высший, 1-й, 2-й, 3-й)
     """
-    root_soup = fetch_soup(session, APPENDIX_6_URL)
-    soups = [root_soup]
-
-    # Если Приложение № 6 разбито на подстраницы — обходим и их
-    seen = {APPENDIX_6_URL}
-    for a in root_soup.find_all("a", href=True):
-        href = str(a["href"])
-        if "prilozhenie-n-6" in href:
-            full = urljoin(BASE_URL, href)
-            if full not in seen:
-                seen.add(full)
-                try:
-                    soups.append(fetch_soup(session, full))
-                except Exception:
-                    pass
-
+    soup = fetch_soup(session, APPENDIX_6_URL)
     rules: list[dict] = []
-    rule_idx = 0
+    seen_ids: set[str] = set()
 
-    for soup in soups:
-        for table in soup.find_all("table"):
-            matrix = table_to_matrix(table)
-            if len(matrix) < 4:
+    for table in soup.find_all("table"):
+        matrix = table_to_matrix(table)
+        if len(matrix) < 5:
+            continue
+
+        # Проверяем, что это именно 20-колоночная таблица оценок
+        max_cols = max(len(r) for r in matrix)
+        if max_cols < 16:
+            continue
+
+        current_gender = "male"
+        in_contract_section = False
+        last_age_group: int | None = None
+        last_age_label: str = ""
+        last_min_pts: int = 30
+
+        for row in matrix:
+            if len(row) < 16:
                 continue
 
-            # Ищем колонку "Количество упражнений" в первых 3 строках шапки
-            ex_count_col: int | None = None
-            data_start = 2
-            for r_idx in range(min(3, len(matrix))):
-                for c_idx, cell in enumerate(matrix[r_idx]):
-                    low = cell.lower()
-                    if "упражн" in low or "кол-во" in low or "количество" in low:
-                        ex_count_col = c_idx
-                        data_start = max(data_start, r_idx + 1)
+            row_text = " ".join(row).lower()
 
-            for row in matrix[data_start:]:
-                # Пороговые суммы баллов (обычно в правой части таблицы)
-                threshold_cells = (
-                    row[ex_count_col + 1 :] if ex_count_col is not None else row[2:]
-                )
-                nums = [
-                    int(m)
-                    for m in re.findall(r"\b\d{2,3}\b", " ".join(threshold_cells))
-                ]
-                thresholds = [n for n in nums if 100 <= n <= 500]
-                if len(thresholds) < 3:
+            # Пропускаем шапку и строку нумерации колонок ("1 2 3 ... 20")
+            if "минимум баллов" in row_text or (
+                row[0].strip() == "1" and row[1].strip() == "2"
+            ):
+                continue
+
+            col1 = row[1].strip()
+            col1_low = col1.lower()
+
+            # Отслеживаем смену секции (призывники / курсанты / контрактники М / контрактники Ж)
+            if "женского пола" in col1_low or "женщин" in col1_low:
+                current_gender = "female"
+                in_contract_section = True
+                last_age_group = None
+            elif "по контракту" in col1_low:
+                in_contract_section = True
+                if "женск" not in col1_low:
+                    current_gender = "male"
+                last_age_group = None
+            elif (
+                "по призыву" in col1_low
+                or "курсант" in col1_low
+                or "поступающ" in col1_low
+            ):
+                in_contract_section = False
+                last_age_group = None
+
+            # Ищем номер возрастной группы в col 1 (например, "2 возрастной группы (25 - 29 лет)")
+            age_m = re.search(r"(\d)\s*возрастн", col1_low)
+            if age_m:
+                in_contract_section = True
+                last_age_group = int(age_m.group(1))
+                last_age_label = col1
+
+            if not in_contract_section or last_age_group is None:
+                continue
+
+            categories = _parse_categories(row[2])
+            if not categories:
+                continue
+
+            min_pts = _extract_int(row[3])
+            if min_pts is not None:
+                last_min_pts = min_pts
+
+            # Проверяем блоки оценок для 2, 3, 4 и 5 упражнений
+            ex_blocks = [
+                (2, 4, 5, 6),
+                (3, 7, 8, 9),
+                (4, 10, 11, 12),
+                (5, 13, 14, 15),
+            ]
+
+            valid_blocks: list[tuple[int, int, int, int]] = []
+            for ex_cnt, c5, c4, c3 in ex_blocks:
+                if c3 >= len(row):
                     continue
+                v5 = _extract_int(row[c5])
+                v4 = _extract_int(row[c4])
+                v3 = _extract_int(row[c3])
+                if v5 is not None and v4 is not None and v3 is not None:
+                    valid_blocks.append((ex_cnt, v5, v4, v3))
 
-                ex_count = 3
-                if ex_count_col is not None and ex_count_col < len(row):
-                    m_cnt = re.search(r"\b([345])\b", row[ex_count_col])
-                    if m_cnt:
-                        ex_count = int(m_cnt.group(1))
-                else:
-                    # Фолбэк по величине порога "Отлично": для 4 упр. обычно >= 260, для 5 >= 330
-                    if max(thresholds) >= 350:
-                        ex_count = 5
-                    elif max(thresholds) >= 285:
-                        ex_count = 4
+            if not valid_blocks:
+                continue
 
-                sorted_th = sorted(set(thresholds))
-                if len(sorted_th) < 3:
-                    continue
+            # Квалификационные уровни (col 16..19): может быть по 1 или 2 числа в ячейке
+            # Например, для Категории 1: "250 300" -> [250] для 3 упр., [300] для 4 упр.
+            lvl_hi_list = _extract_all_ints(row[16]) if len(row) > 16 else []
+            lvl_1_list = _extract_all_ints(row[17]) if len(row) > 17 else []
+            lvl_2_list = _extract_all_ints(row[18]) if len(row) > 18 else []
+            lvl_3_list = _extract_all_ints(row[19]) if len(row) > 19 else []
 
-                meta_end = ex_count_col if ex_count_col is not None else 3
-                label_parts = [c for c in row[:meta_end] if c]
-                label_prefix = (
-                    ", ".join(dict.fromkeys(label_parts)) or f"Группа {rule_idx + 1}"
-                )
+            def pick_level(vals: list[int], block_idx: int) -> int | None:
+                if not vals:
+                    return None
+                if block_idx < len(vals):
+                    return vals[block_idx]
+                return vals[-1]
 
-                rule_idx += 1
-                rules.append(
-                    {
-                        "id": f"rule_{rule_idx}",
-                        "title": f"{label_prefix} ({ex_count} упр.)",
-                        "exercisesCount": ex_count,
-                        "minPerExercise": 35 if ex_count == 3 else 30,
-                        "satisfactory": sorted_th[0],
-                        "good": sorted_th[1],
-                        "excellent": sorted_th[2],
-                        "level3": sorted_th[-4]
-                        if len(sorted_th) >= 4
-                        else sorted_th[2],
-                        "level2": sorted_th[-3] if len(sorted_th) >= 5 else None,
-                        "level1": sorted_th[-2] if len(sorted_th) >= 5 else None,
-                        "levelHighest": sorted_th[-1] if len(sorted_th) >= 4 else None,
-                    }
-                )
+            gender_prefix = "m" if current_gender == "male" else "f"
+            gender_ru = "Мужчины" if current_gender == "male" else "Женщины"
+
+            for cat in categories:
+                for b_idx, (ex_cnt, v5, v4, v3) in enumerate(valid_blocks):
+                    rule_id = f"{gender_prefix}_age{last_age_group}_cat{cat}_{ex_cnt}ex"
+                    if rule_id in seen_ids:
+                        continue
+                    seen_ids.add(rule_id)
+
+                    age_short = re.sub(r"\s+", " ", last_age_label).strip()
+                    rules.append(
+                        {
+                            "id": rule_id,
+                            "title": f"{gender_ru}, {age_short}, кат. {cat}, {ex_cnt} упр.",
+                            "gender": current_gender,
+                            "ageGroup": last_age_group,
+                            "category": cat,
+                            "exercisesCount": ex_cnt,
+                            "minPerExercise": last_min_pts,
+                            "satisfactory": v3,
+                            "good": v4,
+                            "excellent": v5,
+                            "levelHighest": pick_level(lvl_hi_list, b_idx),
+                            "level1": pick_level(lvl_1_list, b_idx),
+                            "level2": pick_level(lvl_2_list, b_idx),
+                            "level3": pick_level(lvl_3_list, b_idx),
+                        }
+                    )
 
     return rules
 
@@ -458,13 +609,9 @@ def load_existing_data() -> dict | None:
 
 def validate_dataset(exercises: list[dict], grade_rules: list[dict]) -> None:
     if len(exercises) < 15:
-        raise ValueError(
-            f"Собрано слишком мало упражнений ({len(exercises)}). "
-            "Возможно, изменилась верстка sudact.ru."
-        )
-    if not grade_rules:
-        raise ValueError("Список gradeRules пуст — файл не будет перезаписан.")
-
+        raise ValueError(f"Собрано слишком мало упражнений ({len(exercises)}).")
+    if len(grade_rules) < 10:
+        raise ValueError(f"Собрано слишком мало правил оценок ({len(grade_rules)}).")
     for ex in exercises:
         if len(ex["table"]) < 5:
             raise ValueError(f"Слишком короткая таблица баллов для: {ex['name']}")
@@ -474,16 +621,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Парсер нормативов НФП-2023 (Приказ № 230)"
     )
+    parser.add_argument("--force", action="store_true", help="Обновить принудительно")
     parser.add_argument(
-        "--force",
-        action="store_true",
-        help="Обновить принудительно, игнорируя дату редакции",
-    )
-    parser.add_argument(
-        "--limit",
-        type=int,
-        default=0,
-        help="Ограничить число упражнений (для быстрого теста)",
+        "--limit", type=int, default=0, help="Ограничить число упражнений"
     )
     args = parser.parse_args()
 
@@ -509,17 +649,20 @@ def main() -> None:
         try:
             items = parse_exercise_page(session, title, url)
             exercises.extend(items)
-            print(f"[{idx}/{len(links)}] OK: {title} (+{len(items)} табл.)")
+            groups = ",".join(i["group"] for i in items)
+            print(
+                f"[{idx}/{len(links)}] OK: {title} (+{len(items)} табл., группы: {groups})"
+            )
         except Exception as err:
             print(f"[{idx}/{len(links)}] WARN ({title}): {err}", file=sys.stderr)
-        time.sleep(0.4)  # Щадящая пауза между запросами
+        time.sleep(0.35)
 
-    print("Парсим Приложение № 6 (правила оценок)...")
+    print("Парсим Приложение № 6 (таблица оценок по категориям и возрастам)...")
     grade_rules = parse_grade_rules(session)
+    print(f"Собрано правил из Приложения № 6: {len(grade_rules)}")
+
     if not grade_rules and existing and existing.get("gradeRules"):
-        print(
-            "WARN: Приложение № 6 не распарсилось — оставляем проверенные gradeRules из прошлого файла."
-        )
+        print("WARN: Приложение № 6 не распарсилось — оставляем прошлые gradeRules.")
         grade_rules = existing["gradeRules"]
 
     if args.limit == 0:
@@ -537,9 +680,7 @@ def main() -> None:
         json.dumps(payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    print(
-        f"Готово! Сохранено {len(exercises)} упражнений и {len(grade_rules)} правил в {OUTPUT_FILE}"
-    )
+    print(f"Готово! Сохранено {len(exercises)} упражнений и {len(grade_rules)} правил.")
 
 
 if __name__ == "__main__":
