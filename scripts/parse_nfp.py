@@ -540,6 +540,25 @@ def detect_table_exercise_num(table: Tag) -> str | None:
     return None
 
 
+def detect_series_gender(series_label: str, table_gender: str) -> str:
+    low = series_label.lower()
+    has_female = (
+        "женщ" in low
+        or "женск" in low
+        or bool(re.search(r"(?:^|[\s(,/])жен\.?(?:$|[\s),/])", low))
+    )
+    has_male = (
+        "мужч" in low
+        or "мужск" in low
+        or bool(re.search(r"(?:^|[\s(,/])муж\.?(?:$|[\s),/])", low))
+    )
+    if has_female and not has_male:
+        return "female"
+    if has_male and not has_female:
+        return "male"
+    return table_gender
+
+
 def parse_exercise_page(
     fetcher: Fetcher,
     toc_item: TocExercise,
@@ -625,7 +644,7 @@ def parse_exercise_page(
                     "id": ex_id,
                     "name": f"{meta.title}{suffix}",
                     "group": meta.group,
-                    "gender": gender,
+                    "gender": detect_series_gender(series_label, gender),
                     "unit": unit,
                     "isTime": is_time,
                     "higherIsBetter": higher_is_better,
@@ -1022,7 +1041,12 @@ def main() -> None:
         print_coverage_audit(
             exercises, toc_items, existing_dict, allow_drop=args.allow_drop
         )
-
+    exercises.sort(
+        key=lambda e: (
+            _base_ex_num(e["id"]) or 9999,
+            e["id"],
+        )
+    )
     payload = {
         "revisionDate": revision,
         "sourceUrl": BASE_URL,
