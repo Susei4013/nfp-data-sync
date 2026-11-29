@@ -1,0 +1,46 @@
+name: Sync NFP-2023 Data
+
+on:
+  schedule:
+    - cron: "0 6 * * 0" # Каждое воскресенье в 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Обновить принудительно (игнорировать дату редакции)"
+        required: false
+        default: "false"
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run NFP parser
+        run: |
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            python scripts/parse_nfp.py --force
+          else
+            python scripts/parse_nfp.py
+          fi
+
+      - name: Commit and push updated JSON
+        run: |
+          git config user.name "nfp-sync-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/nfp_data.json
+          git diff --cached --quiet || git commit -m "chore: update NFP-2023 dataset"
+          git push

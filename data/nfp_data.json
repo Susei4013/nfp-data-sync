@@ -1,0 +1,2182 @@
+{
+  "revisionDate": "08.12.2025",
+  "sourceUrl": "https://sudact.ru/law/prikaz-ministra-oborony-rf-ot-20042023-n_1/",
+  "exercises": [
+    {
+      "id": "ex_1",
+      "name": "Упражнение N 1. Сгибание и разгибание рук в упоре лежа",
+      "unit": "мин:сек",
+      "isTime": true,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 100.0,
+          "points": 50
+        },
+        {
+          "value": 98.0,
+          "points": 49
+        },
+        {
+          "value": 96.0,
+          "points": 48
+        },
+        {
+          "value": 94.0,
+          "points": 47
+        },
+        {
+          "value": 92.0,
+          "points": 46
+        },
+        {
+          "value": 90.0,
+          "points": 45
+        },
+        {
+          "value": 88.0,
+          "points": 44
+        },
+        {
+          "value": 86.0,
+          "points": 43
+        },
+        {
+          "value": 84.0,
+          "points": 42
+        },
+        {
+          "value": 82.0,
+          "points": 41
+        },
+        {
+          "value": 80.0,
+          "points": 40
+        },
+        {
+          "value": 78.0,
+          "points": 39
+        },
+        {
+          "value": 76.0,
+          "points": 38
+        },
+        {
+          "value": 74.0,
+          "points": 37
+        },
+        {
+          "value": 72.0,
+          "points": 36
+        },
+        {
+          "value": 70.0,
+          "points": 35
+        },
+        {
+          "value": 68.0,
+          "points": 34
+        },
+        {
+          "value": 66.0,
+          "points": 33
+        },
+        {
+          "value": 64.0,
+          "points": 32
+        },
+        {
+          "value": 62.0,
+          "points": 31
+        },
+        {
+          "value": 60.0,
+          "points": 30
+        },
+        {
+          "value": 58.0,
+          "points": 29
+        },
+        {
+          "value": 56.0,
+          "points": 28
+        },
+        {
+          "value": 54.0,
+          "points": 27
+        },
+        {
+          "value": 52.0,
+          "points": 26
+        },
+        {
+          "value": 50.0,
+          "points": 25
+        },
+        {
+          "value": 48.0,
+          "points": 24
+        },
+        {
+          "value": 46.0,
+          "points": 23
+        },
+        {
+          "value": 44.0,
+          "points": 22
+        },
+        {
+          "value": 42.0,
+          "points": 21
+        },
+        {
+          "value": 40.0,
+          "points": 20
+        },
+        {
+          "value": 38.0,
+          "points": 19
+        },
+        {
+          "value": 36.0,
+          "points": 18
+        },
+        {
+          "value": 34.0,
+          "points": 17
+        },
+        {
+          "value": 32.0,
+          "points": 16
+        },
+        {
+          "value": 30.0,
+          "points": 15
+        },
+        {
+          "value": 27.0,
+          "points": 14
+        },
+        {
+          "value": 24.0,
+          "points": 13
+        },
+        {
+          "value": 22.0,
+          "points": 12
+        },
+        {
+          "value": 20.0,
+          "points": 11
+        },
+        {
+          "value": 18.0,
+          "points": 10
+        },
+        {
+          "value": 16.0,
+          "points": 9
+        },
+        {
+          "value": 14.0,
+          "points": 8
+        },
+        {
+          "value": 12.0,
+          "points": 7
+        },
+        {
+          "value": 10.0,
+          "points": 6
+        },
+        {
+          "value": 8.0,
+          "points": 5
+        },
+        {
+          "value": 6.0,
+          "points": 4
+        },
+        {
+          "value": 4.0,
+          "points": 3
+        },
+        {
+          "value": 2.0,
+          "points": 2
+        },
+        {
+          "value": 1.0,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "ex_1_t2",
+      "name": "Упражнение N 1. Сгибание и разгибание рук в упоре лежа (табл. 2)",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 50.0,
+          "points": 100
+        },
+        {
+          "value": 49.0,
+          "points": 98
+        },
+        {
+          "value": 48.0,
+          "points": 96
+        },
+        {
+          "value": 47.0,
+          "points": 94
+        },
+        {
+          "value": 46.0,
+          "points": 92
+        },
+        {
+          "value": 45.0,
+          "points": 90
+        },
+        {
+          "value": 44.0,
+          "points": 88
+        },
+        {
+          "value": 43.0,
+          "points": 86
+        },
+        {
+          "value": 42.0,
+          "points": 84
+        },
+        {
+          "value": 41.0,
+          "points": 82
+        },
+        {
+          "value": 40.0,
+          "points": 80
+        },
+        {
+          "value": 39.0,
+          "points": 78
+        },
+        {
+          "value": 38.0,
+          "points": 76
+        },
+        {
+          "value": 37.0,
+          "points": 74
+        },
+        {
+          "value": 36.0,
+          "points": 72
+        },
+        {
+          "value": 35.0,
+          "points": 70
+        },
+        {
+          "value": 34.0,
+          "points": 68
+        },
+        {
+          "value": 33.0,
+          "points": 66
+        },
+        {
+          "value": 32.0,
+          "points": 64
+        },
+        {
+          "value": 31.0,
+          "points": 62
+        },
+        {
+          "value": 30.0,
+          "points": 60
+        },
+        {
+          "value": 29.0,
+          "points": 58
+        },
+        {
+          "value": 28.0,
+          "points": 56
+        },
+        {
+          "value": 27.0,
+          "points": 54
+        },
+        {
+          "value": 26.0,
+          "points": 52
+        },
+        {
+          "value": 25.0,
+          "points": 50
+        },
+        {
+          "value": 24.0,
+          "points": 48
+        },
+        {
+          "value": 23.0,
+          "points": 46
+        },
+        {
+          "value": 22.0,
+          "points": 44
+        },
+        {
+          "value": 21.0,
+          "points": 42
+        },
+        {
+          "value": 20.0,
+          "points": 40
+        },
+        {
+          "value": 19.0,
+          "points": 38
+        },
+        {
+          "value": 18.0,
+          "points": 36
+        },
+        {
+          "value": 17.0,
+          "points": 34
+        },
+        {
+          "value": 16.0,
+          "points": 32
+        },
+        {
+          "value": 15.0,
+          "points": 30
+        },
+        {
+          "value": 14.0,
+          "points": 27
+        },
+        {
+          "value": 13.0,
+          "points": 24
+        },
+        {
+          "value": 12.0,
+          "points": 22
+        },
+        {
+          "value": 11.0,
+          "points": 20
+        },
+        {
+          "value": 10.0,
+          "points": 18
+        },
+        {
+          "value": 9.0,
+          "points": 16
+        },
+        {
+          "value": 8.0,
+          "points": 14
+        },
+        {
+          "value": 7.0,
+          "points": 12
+        },
+        {
+          "value": 6.0,
+          "points": 10
+        },
+        {
+          "value": 5.0,
+          "points": 8
+        },
+        {
+          "value": 4.0,
+          "points": 6
+        },
+        {
+          "value": 3.0,
+          "points": 4
+        },
+        {
+          "value": 2.0,
+          "points": 2
+        },
+        {
+          "value": 1.0,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "ex_2",
+      "name": "Упражнение N 2. Наклон туловища вперед",
+      "unit": "мин:сек",
+      "isTime": true,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 100.0,
+          "points": 60
+        },
+        {
+          "value": 97.0,
+          "points": 59
+        },
+        {
+          "value": 94.0,
+          "points": 58
+        },
+        {
+          "value": 91.0,
+          "points": 57
+        },
+        {
+          "value": 88.0,
+          "points": 56
+        },
+        {
+          "value": 85.0,
+          "points": 55
+        },
+        {
+          "value": 82.0,
+          "points": 54
+        },
+        {
+          "value": 79.0,
+          "points": 53
+        },
+        {
+          "value": 76.0,
+          "points": 52
+        },
+        {
+          "value": 73.0,
+          "points": 51
+        },
+        {
+          "value": 70.0,
+          "points": 50
+        },
+        {
+          "value": 67.0,
+          "points": 49
+        },
+        {
+          "value": 64.0,
+          "points": 48
+        },
+        {
+          "value": 61.0,
+          "points": 47
+        },
+        {
+          "value": 58.0,
+          "points": 46
+        },
+        {
+          "value": 55.0,
+          "points": 45
+        },
+        {
+          "value": 52.0,
+          "points": 44
+        },
+        {
+          "value": 49.0,
+          "points": 43
+        },
+        {
+          "value": 46.0,
+          "points": 42
+        },
+        {
+          "value": 43.0,
+          "points": 41
+        },
+        {
+          "value": 40.0,
+          "points": 40
+        },
+        {
+          "value": 39.0,
+          "points": 39
+        },
+        {
+          "value": 38.0,
+          "points": 38
+        },
+        {
+          "value": 37.0,
+          "points": 37
+        },
+        {
+          "value": 36.0,
+          "points": 36
+        },
+        {
+          "value": 35.0,
+          "points": 35
+        },
+        {
+          "value": 34.0,
+          "points": 34
+        },
+        {
+          "value": 33.0,
+          "points": 33
+        },
+        {
+          "value": 32.0,
+          "points": 32
+        },
+        {
+          "value": 31.0,
+          "points": 31
+        },
+        {
+          "value": 30.0,
+          "points": 30
+        },
+        {
+          "value": 29.0,
+          "points": 29
+        },
+        {
+          "value": 28.0,
+          "points": 28
+        },
+        {
+          "value": 27.0,
+          "points": 27
+        },
+        {
+          "value": 26.0,
+          "points": 26
+        },
+        {
+          "value": 25.0,
+          "points": 25
+        },
+        {
+          "value": 24.0,
+          "points": 24
+        },
+        {
+          "value": 23.0,
+          "points": 23
+        },
+        {
+          "value": 22.0,
+          "points": 22
+        },
+        {
+          "value": 21.0,
+          "points": 21
+        },
+        {
+          "value": 20.0,
+          "points": 20
+        },
+        {
+          "value": 19.0,
+          "points": 19
+        },
+        {
+          "value": 18.0,
+          "points": 18
+        },
+        {
+          "value": 17.0,
+          "points": 17
+        },
+        {
+          "value": 16.0,
+          "points": 16
+        },
+        {
+          "value": 15.0,
+          "points": 15
+        },
+        {
+          "value": 14.0,
+          "points": 14
+        },
+        {
+          "value": 13.0,
+          "points": 13
+        },
+        {
+          "value": 12.0,
+          "points": 12
+        },
+        {
+          "value": 11.0,
+          "points": 11
+        },
+        {
+          "value": 10.0,
+          "points": 10
+        },
+        {
+          "value": 9.0,
+          "points": 9
+        },
+        {
+          "value": 8.0,
+          "points": 8
+        },
+        {
+          "value": 7.0,
+          "points": 7
+        },
+        {
+          "value": 6.0,
+          "points": 6
+        },
+        {
+          "value": 5.0,
+          "points": 5
+        },
+        {
+          "value": 4.0,
+          "points": 4
+        },
+        {
+          "value": 3.0,
+          "points": 3
+        },
+        {
+          "value": 2.0,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "ex_2_t2",
+      "name": "Упражнение N 2. Наклон туловища вперед (табл. 2)",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 60.0,
+          "points": 100
+        },
+        {
+          "value": 59.0,
+          "points": 97
+        },
+        {
+          "value": 58.0,
+          "points": 94
+        },
+        {
+          "value": 57.0,
+          "points": 91
+        },
+        {
+          "value": 56.0,
+          "points": 88
+        },
+        {
+          "value": 55.0,
+          "points": 85
+        },
+        {
+          "value": 54.0,
+          "points": 82
+        },
+        {
+          "value": 53.0,
+          "points": 79
+        },
+        {
+          "value": 52.0,
+          "points": 76
+        },
+        {
+          "value": 51.0,
+          "points": 73
+        },
+        {
+          "value": 50.0,
+          "points": 70
+        },
+        {
+          "value": 49.0,
+          "points": 67
+        },
+        {
+          "value": 48.0,
+          "points": 64
+        },
+        {
+          "value": 47.0,
+          "points": 61
+        },
+        {
+          "value": 46.0,
+          "points": 58
+        },
+        {
+          "value": 45.0,
+          "points": 55
+        },
+        {
+          "value": 44.0,
+          "points": 52
+        },
+        {
+          "value": 43.0,
+          "points": 49
+        },
+        {
+          "value": 42.0,
+          "points": 46
+        },
+        {
+          "value": 41.0,
+          "points": 43
+        },
+        {
+          "value": 40.0,
+          "points": 40
+        },
+        {
+          "value": 39.0,
+          "points": 39
+        },
+        {
+          "value": 38.0,
+          "points": 38
+        },
+        {
+          "value": 37.0,
+          "points": 37
+        },
+        {
+          "value": 36.0,
+          "points": 36
+        },
+        {
+          "value": 35.0,
+          "points": 35
+        },
+        {
+          "value": 34.0,
+          "points": 34
+        },
+        {
+          "value": 33.0,
+          "points": 33
+        },
+        {
+          "value": 32.0,
+          "points": 32
+        },
+        {
+          "value": 31.0,
+          "points": 31
+        },
+        {
+          "value": 30.0,
+          "points": 30
+        },
+        {
+          "value": 29.0,
+          "points": 29
+        },
+        {
+          "value": 28.0,
+          "points": 28
+        },
+        {
+          "value": 27.0,
+          "points": 27
+        },
+        {
+          "value": 26.0,
+          "points": 26
+        },
+        {
+          "value": 25.0,
+          "points": 25
+        },
+        {
+          "value": 24.0,
+          "points": 24
+        },
+        {
+          "value": 23.0,
+          "points": 23
+        },
+        {
+          "value": 22.0,
+          "points": 22
+        },
+        {
+          "value": 21.0,
+          "points": 21
+        },
+        {
+          "value": 20.0,
+          "points": 20
+        },
+        {
+          "value": 19.0,
+          "points": 19
+        },
+        {
+          "value": 18.0,
+          "points": 18
+        },
+        {
+          "value": 17.0,
+          "points": 17
+        },
+        {
+          "value": 16.0,
+          "points": 16
+        },
+        {
+          "value": 15.0,
+          "points": 15
+        },
+        {
+          "value": 14.0,
+          "points": 14
+        },
+        {
+          "value": 13.0,
+          "points": 13
+        },
+        {
+          "value": 12.0,
+          "points": 12
+        },
+        {
+          "value": 11.0,
+          "points": 11
+        },
+        {
+          "value": 10.0,
+          "points": 10
+        },
+        {
+          "value": 9.0,
+          "points": 9
+        },
+        {
+          "value": 8.0,
+          "points": 8
+        },
+        {
+          "value": 7.0,
+          "points": 7
+        },
+        {
+          "value": 6.0,
+          "points": 6
+        },
+        {
+          "value": 5.0,
+          "points": 5
+        },
+        {
+          "value": 4.0,
+          "points": 4
+        },
+        {
+          "value": 3.0,
+          "points": 3
+        },
+        {
+          "value": 2.0,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "ex_3",
+      "name": "Упражнение N 3. Подтягивание на перекладине",
+      "unit": "мин:сек",
+      "isTime": true,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 100.0,
+          "points": 25
+        },
+        {
+          "value": 95.0,
+          "points": 24
+        },
+        {
+          "value": 91.0,
+          "points": 23
+        },
+        {
+          "value": 87.0,
+          "points": 22
+        },
+        {
+          "value": 83.0,
+          "points": 21
+        },
+        {
+          "value": 80.0,
+          "points": 20
+        },
+        {
+          "value": 78.0,
+          "points": 19
+        },
+        {
+          "value": 76.0,
+          "points": 18
+        },
+        {
+          "value": 74.0,
+          "points": 17
+        },
+        {
+          "value": 72.0,
+          "points": 16
+        },
+        {
+          "value": 70.0,
+          "points": 15
+        },
+        {
+          "value": 66.0,
+          "points": 14
+        },
+        {
+          "value": 62.0,
+          "points": 13
+        },
+        {
+          "value": 58.0,
+          "points": 12
+        },
+        {
+          "value": 54.0,
+          "points": 11
+        },
+        {
+          "value": 50.0,
+          "points": 10
+        },
+        {
+          "value": 46.0,
+          "points": 9
+        },
+        {
+          "value": 42.0,
+          "points": 8
+        },
+        {
+          "value": 38.0,
+          "points": 7
+        },
+        {
+          "value": 34.0,
+          "points": 6
+        },
+        {
+          "value": 30.0,
+          "points": 5
+        },
+        {
+          "value": 26.0,
+          "points": 4
+        },
+        {
+          "value": 22.0,
+          "points": 3
+        },
+        {
+          "value": 16.0,
+          "points": 2
+        },
+        {
+          "value": 8.0,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "ex_3_t2",
+      "name": "Упражнение N 3. Подтягивание на перекладине (табл. 2)",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 25.0,
+          "points": 100
+        },
+        {
+          "value": 24.0,
+          "points": 95
+        },
+        {
+          "value": 23.0,
+          "points": 91
+        },
+        {
+          "value": 22.0,
+          "points": 87
+        },
+        {
+          "value": 21.0,
+          "points": 83
+        },
+        {
+          "value": 20.0,
+          "points": 80
+        },
+        {
+          "value": 19.0,
+          "points": 78
+        },
+        {
+          "value": 18.0,
+          "points": 76
+        },
+        {
+          "value": 17.0,
+          "points": 74
+        },
+        {
+          "value": 16.0,
+          "points": 72
+        },
+        {
+          "value": 15.0,
+          "points": 70
+        },
+        {
+          "value": 14.0,
+          "points": 66
+        },
+        {
+          "value": 13.0,
+          "points": 62
+        },
+        {
+          "value": 12.0,
+          "points": 58
+        },
+        {
+          "value": 11.0,
+          "points": 54
+        },
+        {
+          "value": 10.0,
+          "points": 50
+        },
+        {
+          "value": 9.0,
+          "points": 46
+        },
+        {
+          "value": 8.0,
+          "points": 42
+        },
+        {
+          "value": 7.0,
+          "points": 38
+        },
+        {
+          "value": 6.0,
+          "points": 34
+        },
+        {
+          "value": 5.0,
+          "points": 30
+        },
+        {
+          "value": 4.0,
+          "points": 26
+        },
+        {
+          "value": 3.0,
+          "points": 22
+        },
+        {
+          "value": 2.0,
+          "points": 16
+        },
+        {
+          "value": 1.0,
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "ex_4",
+      "name": "Упражнение N 4. Поднимание ног к перекладине",
+      "unit": "мин:сек",
+      "isTime": true,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 100.0,
+          "points": 30
+        },
+        {
+          "value": 98.0,
+          "points": 29
+        },
+        {
+          "value": 96.0,
+          "points": 28
+        },
+        {
+          "value": 94.0,
+          "points": 27
+        },
+        {
+          "value": 92.0,
+          "points": 26
+        },
+        {
+          "value": 90.0,
+          "points": 25
+        },
+        {
+          "value": 88.0,
+          "points": 24
+        },
+        {
+          "value": 86.0,
+          "points": 23
+        },
+        {
+          "value": 84.0,
+          "points": 22
+        },
+        {
+          "value": 82.0,
+          "points": 21
+        },
+        {
+          "value": 80.0,
+          "points": 20
+        },
+        {
+          "value": 76.0,
+          "points": 19
+        },
+        {
+          "value": 72.0,
+          "points": 18
+        },
+        {
+          "value": 68.0,
+          "points": 17
+        },
+        {
+          "value": 64.0,
+          "points": 16
+        },
+        {
+          "value": 60.0,
+          "points": 15
+        },
+        {
+          "value": 56.0,
+          "points": 14
+        },
+        {
+          "value": 52.0,
+          "points": 13
+        },
+        {
+          "value": 47.0,
+          "points": 12
+        },
+        {
+          "value": 42.0,
+          "points": 11
+        },
+        {
+          "value": 37.0,
+          "points": 10
+        },
+        {
+          "value": 33.0,
+          "points": 9
+        },
+        {
+          "value": 29.0,
+          "points": 8
+        },
+        {
+          "value": 25.0,
+          "points": 7
+        },
+        {
+          "value": 21.0,
+          "points": 6
+        },
+        {
+          "value": 17.0,
+          "points": 5
+        },
+        {
+          "value": 13.0,
+          "points": 4
+        },
+        {
+          "value": 9.0,
+          "points": 3
+        },
+        {
+          "value": 5.0,
+          "points": 2
+        },
+        {
+          "value": 2.0,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "ex_4_t2",
+      "name": "Упражнение N 4. Поднимание ног к перекладине (табл. 2)",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 30.0,
+          "points": 100
+        },
+        {
+          "value": 29.0,
+          "points": 98
+        },
+        {
+          "value": 28.0,
+          "points": 96
+        },
+        {
+          "value": 27.0,
+          "points": 94
+        },
+        {
+          "value": 26.0,
+          "points": 92
+        },
+        {
+          "value": 25.0,
+          "points": 90
+        },
+        {
+          "value": 24.0,
+          "points": 88
+        },
+        {
+          "value": 23.0,
+          "points": 86
+        },
+        {
+          "value": 22.0,
+          "points": 84
+        },
+        {
+          "value": 21.0,
+          "points": 82
+        },
+        {
+          "value": 20.0,
+          "points": 80
+        },
+        {
+          "value": 19.0,
+          "points": 76
+        },
+        {
+          "value": 18.0,
+          "points": 72
+        },
+        {
+          "value": 17.0,
+          "points": 68
+        },
+        {
+          "value": 16.0,
+          "points": 64
+        },
+        {
+          "value": 15.0,
+          "points": 60
+        },
+        {
+          "value": 14.0,
+          "points": 56
+        },
+        {
+          "value": 13.0,
+          "points": 52
+        },
+        {
+          "value": 12.0,
+          "points": 47
+        },
+        {
+          "value": 11.0,
+          "points": 42
+        },
+        {
+          "value": 10.0,
+          "points": 37
+        },
+        {
+          "value": 9.0,
+          "points": 33
+        },
+        {
+          "value": 8.0,
+          "points": 29
+        },
+        {
+          "value": 7.0,
+          "points": 25
+        },
+        {
+          "value": 6.0,
+          "points": 21
+        },
+        {
+          "value": 5.0,
+          "points": 17
+        },
+        {
+          "value": 4.0,
+          "points": 13
+        },
+        {
+          "value": 3.0,
+          "points": 9
+        },
+        {
+          "value": 2.0,
+          "points": 5
+        },
+        {
+          "value": 1.0,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "ex_5",
+      "name": "Упражнение N 5. Подъем переворотом на перекладине",
+      "unit": "мин:сек",
+      "isTime": true,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 100.0,
+          "points": 25
+        },
+        {
+          "value": 95.0,
+          "points": 24
+        },
+        {
+          "value": 91.0,
+          "points": 23
+        },
+        {
+          "value": 87.0,
+          "points": 22
+        },
+        {
+          "value": 83.0,
+          "points": 21
+        },
+        {
+          "value": 80.0,
+          "points": 20
+        },
+        {
+          "value": 78.0,
+          "points": 19
+        },
+        {
+          "value": 76.0,
+          "points": 18
+        },
+        {
+          "value": 74.0,
+          "points": 17
+        },
+        {
+          "value": 72.0,
+          "points": 16
+        },
+        {
+          "value": 70.0,
+          "points": 15
+        },
+        {
+          "value": 66.0,
+          "points": 14
+        },
+        {
+          "value": 62.0,
+          "points": 13
+        },
+        {
+          "value": 58.0,
+          "points": 12
+        },
+        {
+          "value": 54.0,
+          "points": 11
+        },
+        {
+          "value": 50.0,
+          "points": 10
+        },
+        {
+          "value": 46.0,
+          "points": 9
+        },
+        {
+          "value": 42.0,
+          "points": 8
+        },
+        {
+          "value": 38.0,
+          "points": 7
+        },
+        {
+          "value": 34.0,
+          "points": 6
+        },
+        {
+          "value": 30.0,
+          "points": 5
+        },
+        {
+          "value": 26.0,
+          "points": 4
+        },
+        {
+          "value": 22.0,
+          "points": 3
+        },
+        {
+          "value": 16.0,
+          "points": 2
+        },
+        {
+          "value": 8.0,
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "ex_5_t2",
+      "name": "Упражнение N 5. Подъем переворотом на перекладине (табл. 2)",
+      "unit": "раз",
+      "isTime": false,
+      "higherIsBetter": true,
+      "table": [
+        {
+          "value": 25.0,
+          "points": 100
+        },
+        {
+          "value": 24.0,
+          "points": 95
+        },
+        {
+          "value": 23.0,
+          "points": 91
+        },
+        {
+          "value": 22.0,
+          "points": 87
+        },
+        {
+          "value": 21.0,
+          "points": 83
+        },
+        {
+          "value": 20.0,
+          "points": 80
+        },
+        {
+          "value": 19.0,
+          "points": 78
+        },
+        {
+          "value": 18.0,
+          "points": 76
+        },
+        {
+          "value": 17.0,
+          "points": 74
+        },
+        {
+          "value": 16.0,
+          "points": 72
+        },
+        {
+          "value": 15.0,
+          "points": 70
+        },
+        {
+          "value": 14.0,
+          "points": 66
+        },
+        {
+          "value": 13.0,
+          "points": 62
+        },
+        {
+          "value": 12.0,
+          "points": 58
+        },
+        {
+          "value": 11.0,
+          "points": 54
+        },
+        {
+          "value": 10.0,
+          "points": 50
+        },
+        {
+          "value": 9.0,
+          "points": 46
+        },
+        {
+          "value": 8.0,
+          "points": 42
+        },
+        {
+          "value": 7.0,
+          "points": 38
+        },
+        {
+          "value": 6.0,
+          "points": 34
+        },
+        {
+          "value": 5.0,
+          "points": 30
+        },
+        {
+          "value": 4.0,
+          "points": 26
+        },
+        {
+          "value": 3.0,
+          "points": 22
+        },
+        {
+          "value": 2.0,
+          "points": 16
+        },
+        {
+          "value": 1.0,
+          "points": 8
+        }
+      ]
+    }
+  ],
+  "gradeRules": [
+    {
+      "id": "rule_1",
+      "title": "Военнослужащие, проходящие военную службу по призыву, - (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 120,
+      "good": 150,
+      "excellent": 160,
+      "level3": 160,
+      "level2": 170,
+      "level1": 200,
+      "levelHighest": 230
+    },
+    {
+      "id": "rule_2",
+      "title": "1 курса, - (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 180,
+      "good": 210,
+      "excellent": 240,
+      "level3": 240,
+      "level2": 250,
+      "level1": 270,
+      "levelHighest": 300
+    },
+    {
+      "id": "rule_3",
+      "title": "2 курса, - (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 250,
+      "good": 310,
+      "excellent": 350,
+      "level3": 350,
+      "level2": 360,
+      "level1": 370,
+      "levelHighest": 390
+    },
+    {
+      "id": "rule_4",
+      "title": "3 и последующих курсов, - (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 260,
+      "good": 320,
+      "excellent": 360,
+      "level3": 360,
+      "level2": 370,
+      "level1": 380,
+      "levelHighest": 400
+    },
+    {
+      "id": "rule_5",
+      "title": "1 возрастной группы (до 25 лет) (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 140,
+      "good": 180,
+      "excellent": 190,
+      "level3": 240,
+      "level2": 250,
+      "level1": 270,
+      "levelHighest": 300
+    },
+    {
+      "id": "rule_6",
+      "title": "Группа 6 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 130,
+      "good": 180,
+      "excellent": 200,
+      "level3": 200,
+      "level2": 210,
+      "level1": 220,
+      "levelHighest": 240
+    },
+    {
+      "id": "rule_7",
+      "title": "Группа 7 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 120,
+      "good": 170,
+      "excellent": 190,
+      "level3": 190,
+      "level2": 200,
+      "level1": 210,
+      "levelHighest": 230
+    },
+    {
+      "id": "rule_8",
+      "title": "2 возрастной группы (25 - 29 лет) (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 130,
+      "good": 160,
+      "excellent": 180,
+      "level3": 230,
+      "level2": 240,
+      "level1": 260,
+      "levelHighest": 290
+    },
+    {
+      "id": "rule_9",
+      "title": "Группа 9 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 120,
+      "good": 170,
+      "excellent": 190,
+      "level3": 190,
+      "level2": 200,
+      "level1": 210,
+      "levelHighest": 230
+    },
+    {
+      "id": "rule_10",
+      "title": "Группа 10 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 110,
+      "good": 160,
+      "excellent": 180,
+      "level3": 180,
+      "level2": 190,
+      "level1": 200,
+      "levelHighest": 220
+    },
+    {
+      "id": "rule_11",
+      "title": "3 возрастной группы (30 - 34 года) (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 120,
+      "good": 140,
+      "excellent": 170,
+      "level3": 220,
+      "level2": 230,
+      "level1": 240,
+      "levelHighest": 270
+    },
+    {
+      "id": "rule_12",
+      "title": "Группа 12 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 110,
+      "good": 160,
+      "excellent": 180,
+      "level3": 180,
+      "level2": 190,
+      "level1": 200,
+      "levelHighest": 220
+    },
+    {
+      "id": "rule_13",
+      "title": "Группа 13 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 100,
+      "good": 150,
+      "excellent": 170,
+      "level3": 170,
+      "level2": 180,
+      "level1": 190,
+      "levelHighest": 210
+    },
+    {
+      "id": "rule_14",
+      "title": "4 возрастной группы (35 - 39 лет) (4 упр.)",
+      "exercisesCount": 4,
+      "minPerExercise": 30,
+      "satisfactory": 100,
+      "good": 120,
+      "excellent": 150,
+      "level3": 200,
+      "level2": 210,
+      "level1": 220,
+      "levelHighest": 250
+    },
+    {
+      "id": "rule_15",
+      "title": "Группа 15 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 140,
+      "good": 160,
+      "excellent": 170,
+      "level3": 160,
+      "level2": 170,
+      "level1": 180,
+      "levelHighest": 200
+    },
+    {
+      "id": "rule_16",
+      "title": "Группа 16 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 130,
+      "good": 150,
+      "excellent": 160,
+      "level3": 150,
+      "level2": 160,
+      "level1": 170,
+      "levelHighest": 190
+    },
+    {
+      "id": "rule_17",
+      "title": "5 возрастной группы (40 - 44 года) (5 упр.)",
+      "exercisesCount": 5,
+      "minPerExercise": 30,
+      "satisfactory": 110,
+      "good": 130,
+      "excellent": 150,
+      "level3": 180,
+      "level2": 200,
+      "level1": 220,
+      "levelHighest": 230
+    },
+    {
+      "id": "rule_18",
+      "title": "Группа 18 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 120,
+      "good": 140,
+      "excellent": 150,
+      "level3": 140,
+      "level2": 150,
+      "level1": 160,
+      "levelHighest": 170
+    },
+    {
+      "id": "rule_19",
+      "title": "Группа 19 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 110,
+      "good": 130,
+      "excellent": 140,
+      "level3": 130,
+      "level2": 140,
+      "level1": 150,
+      "levelHighest": 160
+    },
+    {
+      "id": "rule_20",
+      "title": "6 возрастной группы (45 - 49 лет) (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 100,
+      "good": 110,
+      "excellent": 130,
+      "level3": 140,
+      "level2": 150,
+      "level1": 160,
+      "levelHighest": 180
+    },
+    {
+      "id": "rule_21",
+      "title": "Группа 21 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 100,
+      "good": 120,
+      "excellent": 130,
+      "level3": 120,
+      "level2": 130,
+      "level1": 140,
+      "levelHighest": 150
+    },
+    {
+      "id": "rule_22",
+      "title": "Группа 22 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 100,
+      "good": 110,
+      "excellent": 120,
+      "level3": 100,
+      "level2": null,
+      "level1": null,
+      "levelHighest": 130
+    },
+    {
+      "id": "rule_23",
+      "title": "Военнослужащие, проходящие военную службу по призыву, - (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 120,
+      "good": 150,
+      "excellent": 160,
+      "level3": 160,
+      "level2": 170,
+      "level1": 200,
+      "levelHighest": 230
+    },
+    {
+      "id": "rule_24",
+      "title": "1 курса, - (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 180,
+      "good": 210,
+      "excellent": 240,
+      "level3": 240,
+      "level2": 250,
+      "level1": 270,
+      "levelHighest": 300
+    },
+    {
+      "id": "rule_25",
+      "title": "2 курса, - (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 250,
+      "good": 310,
+      "excellent": 350,
+      "level3": 350,
+      "level2": 360,
+      "level1": 370,
+      "levelHighest": 390
+    },
+    {
+      "id": "rule_26",
+      "title": "3 и последующих курсов, - (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 260,
+      "good": 320,
+      "excellent": 360,
+      "level3": 360,
+      "level2": 370,
+      "level1": 380,
+      "levelHighest": 400
+    },
+    {
+      "id": "rule_27",
+      "title": "1 возрастной группы (до 25 лет) (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 140,
+      "good": 180,
+      "excellent": 190,
+      "level3": 240,
+      "level2": 250,
+      "level1": 270,
+      "levelHighest": 300
+    },
+    {
+      "id": "rule_28",
+      "title": "Группа 28 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 130,
+      "good": 180,
+      "excellent": 200,
+      "level3": 200,
+      "level2": 210,
+      "level1": 220,
+      "levelHighest": 240
+    },
+    {
+      "id": "rule_29",
+      "title": "Группа 29 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 120,
+      "good": 170,
+      "excellent": 190,
+      "level3": 190,
+      "level2": 200,
+      "level1": 210,
+      "levelHighest": 230
+    },
+    {
+      "id": "rule_30",
+      "title": "2 возрастной группы (25 - 29 лет) (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 130,
+      "good": 160,
+      "excellent": 180,
+      "level3": 230,
+      "level2": 240,
+      "level1": 260,
+      "levelHighest": 290
+    },
+    {
+      "id": "rule_31",
+      "title": "Группа 31 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 120,
+      "good": 170,
+      "excellent": 190,
+      "level3": 190,
+      "level2": 200,
+      "level1": 210,
+      "levelHighest": 230
+    },
+    {
+      "id": "rule_32",
+      "title": "Группа 32 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 110,
+      "good": 160,
+      "excellent": 180,
+      "level3": 180,
+      "level2": 190,
+      "level1": 200,
+      "levelHighest": 220
+    },
+    {
+      "id": "rule_33",
+      "title": "3 возрастной группы (30 - 34 года) (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 120,
+      "good": 140,
+      "excellent": 170,
+      "level3": 220,
+      "level2": 230,
+      "level1": 240,
+      "levelHighest": 270
+    },
+    {
+      "id": "rule_34",
+      "title": "Группа 34 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 110,
+      "good": 160,
+      "excellent": 180,
+      "level3": 180,
+      "level2": 190,
+      "level1": 200,
+      "levelHighest": 220
+    },
+    {
+      "id": "rule_35",
+      "title": "Группа 35 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 100,
+      "good": 150,
+      "excellent": 170,
+      "level3": 170,
+      "level2": 180,
+      "level1": 190,
+      "levelHighest": 210
+    },
+    {
+      "id": "rule_36",
+      "title": "4 возрастной группы (35 - 39 лет) (4 упр.)",
+      "exercisesCount": 4,
+      "minPerExercise": 30,
+      "satisfactory": 100,
+      "good": 120,
+      "excellent": 150,
+      "level3": 200,
+      "level2": 210,
+      "level1": 220,
+      "levelHighest": 250
+    },
+    {
+      "id": "rule_37",
+      "title": "Группа 37 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 140,
+      "good": 160,
+      "excellent": 170,
+      "level3": 160,
+      "level2": 170,
+      "level1": 180,
+      "levelHighest": 200
+    },
+    {
+      "id": "rule_38",
+      "title": "Группа 38 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 130,
+      "good": 150,
+      "excellent": 160,
+      "level3": 150,
+      "level2": 160,
+      "level1": 170,
+      "levelHighest": 190
+    },
+    {
+      "id": "rule_39",
+      "title": "5 возрастной группы (40 - 44 года) (5 упр.)",
+      "exercisesCount": 5,
+      "minPerExercise": 30,
+      "satisfactory": 110,
+      "good": 130,
+      "excellent": 150,
+      "level3": 180,
+      "level2": 200,
+      "level1": 220,
+      "levelHighest": 230
+    },
+    {
+      "id": "rule_40",
+      "title": "Группа 40 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 120,
+      "good": 140,
+      "excellent": 150,
+      "level3": 140,
+      "level2": 150,
+      "level1": 160,
+      "levelHighest": 170
+    },
+    {
+      "id": "rule_41",
+      "title": "Группа 41 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 110,
+      "good": 130,
+      "excellent": 140,
+      "level3": 130,
+      "level2": 140,
+      "level1": 150,
+      "levelHighest": 160
+    },
+    {
+      "id": "rule_42",
+      "title": "6 возрастной группы (45 - 49 лет) (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 100,
+      "good": 110,
+      "excellent": 130,
+      "level3": 140,
+      "level2": 150,
+      "level1": 160,
+      "levelHighest": 180
+    },
+    {
+      "id": "rule_43",
+      "title": "Группа 43 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 100,
+      "good": 120,
+      "excellent": 130,
+      "level3": 120,
+      "level2": 130,
+      "level1": 140,
+      "levelHighest": 150
+    },
+    {
+      "id": "rule_44",
+      "title": "Группа 44 (3 упр.)",
+      "exercisesCount": 3,
+      "minPerExercise": 35,
+      "satisfactory": 100,
+      "good": 110,
+      "excellent": 120,
+      "level3": 100,
+      "level2": null,
+      "level1": null,
+      "levelHighest": 130
+    }
+  ]
+}
