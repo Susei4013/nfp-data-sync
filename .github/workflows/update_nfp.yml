@@ -1,4 +1,4 @@
-name: Sync NFP & Pension Data
+name: Sync NFP, Pension & NIS Data
 
 on:
   schedule:
@@ -49,17 +49,28 @@ jobs:
             python scripts/parse_pension.py
           fi
 
+      - name: Run NIS parser
+        id: nis
+        continue-on-error: true
+        run: |
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            python scripts/parse_nis.py --force
+          else
+            python scripts/parse_nis.py
+          fi
+
       - name: Commit and push updated JSONs
         run: |
           git config user.name "nfp-sync-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/nfp_data.json data/pension_constants.json
-          git diff --cached --quiet || git commit -m "chore: monthly sync NFP and pension data"
+          git add data/nfp_data.json data/pension_constants.json data/nis_constants.json
+          git diff --cached --quiet || git commit -m "chore: monthly sync NFP, pension and NIS data"
           git push
 
       - name: Check parser results
-        if: steps.nfp.outcome == 'failure' || steps.pension.outcome == 'failure'
+        if: steps.nfp.outcome == 'failure' || steps.pension.outcome == 'failure' || steps.nis.outcome == 'failure'
         run: |
           echo "NFP parser: ${{ steps.nfp.outcome }}"
           echo "Pension parser: ${{ steps.pension.outcome }}"
+          echo "NIS parser: ${{ steps.nis.outcome }}"
           exit 1
