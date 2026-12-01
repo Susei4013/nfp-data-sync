@@ -1,8 +1,8 @@
-name: Sync NFP-2023 Data
+name: Sync NFP & Pension Data
 
 on:
   schedule:
-    - cron: "0 6 * * 0" # Каждое воскресенье в 06:00 UTC
+    - cron: "0 6 1 * *" # 1-го числа каждого месяца в 06:00 UTC (09:00 МСК)
   workflow_dispatch:
     inputs:
       force:
@@ -30,6 +30,8 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run NFP parser
+        id: nfp
+        continue-on-error: true
         run: |
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
             python scripts/parse_nfp.py --force
@@ -37,10 +39,27 @@ jobs:
             python scripts/parse_nfp.py
           fi
 
-      - name: Commit and push updated JSON
+      - name: Run Pension parser
+        id: pension
+        continue-on-error: true
+        run: |
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            python scripts/parse_pension.py --force
+          else
+            python scripts/parse_pension.py
+          fi
+
+      - name: Commit and push updated JSONs
         run: |
           git config user.name "nfp-sync-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/nfp_data.json
-          git diff --cached --quiet || git commit -m "chore: update NFP-2023 dataset"
+          git add data/nfp_data.json data/pension_constants.json
+          git diff --cached --quiet || git commit -m "chore: monthly sync NFP and pension data"
           git push
+
+      - name: Check parser results
+        if: steps.nfp.outcome == 'failure' || steps.pension.outcome == 'failure'
+        run: |
+          echo "NFP parser: ${{ steps.nfp.outcome }}"
+          echo "Pension parser: ${{ steps.pension.outcome }}"
+          exit 1
